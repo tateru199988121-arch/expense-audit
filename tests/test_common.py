@@ -83,6 +83,7 @@ def test_parse_strict_number_types():
     ["serve", "--port", "65536", "--employees", EMPLOYEES, "--rates", RATES],
     ["serve", "--port", "abc", "--employees", EMPLOYEES, "--rates", RATES],
     ["serve", "--port", "８０８０", "--employees", EMPLOYEES, "--rates", RATES],
+    ["serve", "--port", "18080", "--employees", EMPLOYEES, "--rates", RATES, "--host", ""],
     ["audit", "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates", RATES],
     ["categorize", "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates", RATES],
 ])

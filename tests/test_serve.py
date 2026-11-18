@@ -100,6 +100,7 @@ def test_health(server):
 
 
 @pytest.mark.parametrize("method,path", [("GET", "/health/"), ("GET", "/nope"), ("POST", "/nope"),
+                                         ("GET", "//health"), ("POST", "//v1/categorize"),
                                          ("GET", "/v1/categorize/"), ("DELETE", "/x"), ("FOO", "/nope"),
                                          ("GET", "/HEALTH")])
 def test_not_found(server, method, path):
@@ -291,3 +292,49 @@ def test_serve_mock_invalid(tmp_path):
 def test_serve_port_unavailable(server):
     assert_error(run_cli("serve", "--port", str(server), "--employees", EMPLOYEES, "--rates", RATES,
                          env=mock_env(ROOT / "mock-llm.json"), timeout=20), "PORT_UNAVAILABLE", 1)
+
+
+def _start(port, extra=()):
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+         "--rates", str(RATES), *extra],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(ROOT / "mock-llm.json")), cwd=ROOT)
+    deadline = time.time() + 3
+    while time.time() < deadline:
+        try:
+            if req(port, "GET", "/health")[0] == 200:
+                return proc, time.time()
+        except OSError:
+            if proc.poll() is not None:
+                return proc, None
+            time.sleep(0.05)
+    return proc, None
+
+
+def test_restart_same_port_after_requests():
+    """驗收問題 2：處理過請求後停掉，馬上用同一個埠重啟要成功（TIME_WAIT 不得擋住）。"""
+    port = free_port()
+    p1, ok = _start(port)
+    assert ok, p1.stderr.read().decode() if p1.poll() is not None else "not started"
+    for _ in range(5):
+        req(port, "GET", "/health")
+    p1.terminate()
+    p1.communicate(timeout=10)
+    p2, ok = _start(port)
+    try:
+        assert ok, p2.stderr.read().decode() if p2.poll() is not None else "not started"
+    finally:
+        p2.terminate()
+        p2.communicate(timeout=10)
+
+
+def test_host_all_interfaces_starts_fast():
+    """--host 0.0.0.0 不得因反查主機名稱而延遲（Docker 也用這個）。"""
+    port = free_port()
+    t0 = time.time()
+    p, ok = _start(port, ["--host", "0.0.0.0"])
+    try:
+        assert ok and ok - t0 < 2.5
+    finally:
+        p.terminate()
+        p.communicate(timeout=10)

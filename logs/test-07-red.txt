@@ -1,0 +1,142 @@
+........................................................................ [ 47%]
+............................FFFFF.............................F......... [ 95%]
+.......                                                                  [100%]
+=================================== FAILURES ===================================
+__________ test_non_string_claim_id_echoed_as_original_json[1.5-1.5] ___________
+
+files = <function files.<locals>.make at 0x106aee160>, raw = '1.5'
+shown = '1.5'
+
+    @pytest.mark.parametrize("raw,shown", [("1.5", "1.5"), ("1e5", "1e5"), ("-0.0", "-0.0"), ("[2.0]", "[2.0]"),
+                                           ('{"a":1.5}', '{"a":1.5}'), ("12", "12")])
+    def test_non_string_claim_id_echoed_as_original_json(files, raw, shown):
+        """驗收問題 1：claim_id 原值存在但不是字串時照填原 JSON 值（浮點數不得讓程式失敗）。"""
+        line = json.dumps(claim(), ensure_ascii=False).replace('"claim_id": "C0001"', '"claim_id": ' + raw)
+        p = validate(*files([line]))
+>       assert p.returncode == 3, p.stderr.decode()
+E       AssertionError: ERROR INTERNAL: Object of type Decimal is not JSON serializable
+E         
+E       assert 1 == 3
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...oe0/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: Object of type Decimal is not JSON serializable\n').returncode
+
+tests/test_validate.py:419: AssertionError
+__________ test_non_string_claim_id_echoed_as_original_json[1e5-1e5] ___________
+
+files = <function files.<locals>.make at 0x1068853a0>, raw = '1e5'
+shown = '1e5'
+
+    @pytest.mark.parametrize("raw,shown", [("1.5", "1.5"), ("1e5", "1e5"), ("-0.0", "-0.0"), ("[2.0]", "[2.0]"),
+                                           ('{"a":1.5}', '{"a":1.5}'), ("12", "12")])
+    def test_non_string_claim_id_echoed_as_original_json(files, raw, shown):
+        """驗收問題 1：claim_id 原值存在但不是字串時照填原 JSON 值（浮點數不得讓程式失敗）。"""
+        line = json.dumps(claim(), ensure_ascii=False).replace('"claim_id": "C0001"', '"claim_id": ' + raw)
+        p = validate(*files([line]))
+>       assert p.returncode == 3, p.stderr.decode()
+E       AssertionError: ERROR INTERNAL: Object of type Decimal is not JSON serializable
+E         
+E       assert 1 == 3
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...oe1/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: Object of type Decimal is not JSON serializable\n').returncode
+
+tests/test_validate.py:419: AssertionError
+_________ test_non_string_claim_id_echoed_as_original_json[-0.0--0.0] __________
+
+files = <function files.<locals>.make at 0x106c1a160>, raw = '-0.0'
+shown = '-0.0'
+
+    @pytest.mark.parametrize("raw,shown", [("1.5", "1.5"), ("1e5", "1e5"), ("-0.0", "-0.0"), ("[2.0]", "[2.0]"),
+                                           ('{"a":1.5}', '{"a":1.5}'), ("12", "12")])
+    def test_non_string_claim_id_echoed_as_original_json(files, raw, shown):
+        """驗收問題 1：claim_id 原值存在但不是字串時照填原 JSON 值（浮點數不得讓程式失敗）。"""
+        line = json.dumps(claim(), ensure_ascii=False).replace('"claim_id": "C0001"', '"claim_id": ' + raw)
+        p = validate(*files([line]))
+>       assert p.returncode == 3, p.stderr.decode()
+E       AssertionError: ERROR INTERNAL: Object of type Decimal is not JSON serializable
+E         
+E       assert 1 == 3
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...oe2/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: Object of type Decimal is not JSON serializable\n').returncode
+
+tests/test_validate.py:419: AssertionError
+________ test_non_string_claim_id_echoed_as_original_json[[2.0]-[2.0]] _________
+
+files = <function files.<locals>.make at 0x106885670>, raw = '[2.0]'
+shown = '[2.0]'
+
+    @pytest.mark.parametrize("raw,shown", [("1.5", "1.5"), ("1e5", "1e5"), ("-0.0", "-0.0"), ("[2.0]", "[2.0]"),
+                                           ('{"a":1.5}', '{"a":1.5}'), ("12", "12")])
+    def test_non_string_claim_id_echoed_as_original_json(files, raw, shown):
+        """驗收問題 1：claim_id 原值存在但不是字串時照填原 JSON 值（浮點數不得讓程式失敗）。"""
+        line = json.dumps(claim(), ensure_ascii=False).replace('"claim_id": "C0001"', '"claim_id": ' + raw)
+        p = validate(*files([line]))
+>       assert p.returncode == 3, p.stderr.decode()
+E       AssertionError: ERROR INTERNAL: Object of type Decimal is not JSON serializable
+E         
+E       assert 1 == 3
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...oe3/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: Object of type Decimal is not JSON serializable\n').returncode
+
+tests/test_validate.py:419: AssertionError
+____ test_non_string_claim_id_echoed_as_original_json[{"a":1.5}-{"a":1.5}] _____
+
+files = <function files.<locals>.make at 0x1068851f0>, raw = '{"a":1.5}'
+shown = '{"a":1.5}'
+
+    @pytest.mark.parametrize("raw,shown", [("1.5", "1.5"), ("1e5", "1e5"), ("-0.0", "-0.0"), ("[2.0]", "[2.0]"),
+                                           ('{"a":1.5}', '{"a":1.5}'), ("12", "12")])
+    def test_non_string_claim_id_echoed_as_original_json(files, raw, shown):
+        """驗收問題 1：claim_id 原值存在但不是字串時照填原 JSON 值（浮點數不得讓程式失敗）。"""
+        line = json.dumps(claim(), ensure_ascii=False).replace('"claim_id": "C0001"', '"claim_id": ' + raw)
+        p = validate(*files([line]))
+>       assert p.returncode == 3, p.stderr.decode()
+E       AssertionError: ERROR INTERNAL: Object of type Decimal is not JSON serializable
+E         
+E       assert 1 == 3
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...oe4/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: Object of type Decimal is not JSON serializable\n').returncode
+
+tests/test_validate.py:419: AssertionError
+_______________________ test_usage_errors_exit_2[args13] _______________________
+
+args = ['serve', '--port', '18080', '--employees', PosixPath('/Users/tateru/Desktop/光寶/employees.csv'), '--rates', ...]
+
+    @pytest.mark.parametrize("args", [
+        [],
+        ["nope"],
+        ["validate"],
+        ["validate", "--expenses", EXPENSES, "--employees", EMPLOYEES],
+        ["validate", "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates", RATES, "--bogus", "x"],
+        ["validate", "--expenses", EXPENSES, "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates", RATES],
+        ["validate", "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates"],
+        ["validate", "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates", RATES, "stray"],
+        ["validate", "--help"],
+        ["serve", "--port", "0", "--employees", EMPLOYEES, "--rates", RATES],
+        ["serve", "--port", "65536", "--employees", EMPLOYEES, "--rates", RATES],
+        ["serve", "--port", "abc", "--employees", EMPLOYEES, "--rates", RATES],
+        ["serve", "--port", "８０８０", "--employees", EMPLOYEES, "--rates", RATES],
+        ["serve", "--port", "18080", "--employees", EMPLOYEES, "--rates", RATES, "--host", ""],
+        ["audit", "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates", RATES],
+        ["categorize", "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates", RATES],
+    ])
+    def test_usage_errors_exit_2(args):
+>       assert_error(run_cli(*args), "USAGE", 2)
+
+tests/test_common.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '18080', '--em... '--host', ''], returncode=4, stdout=b'', stderr=b'ERROR LLM_CONFIG_MISSING: LLM_API_KEY and LLM_MODEL are required\n')
+code = 'USAGE', exit_code = 2
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+>       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+E       AssertionError: (4, 'ERROR LLM_CONFIG_MISSING: LLM_API_KEY and LLM_MODEL are required
+E         ')
+E       assert 4 == 2
+E        +  where 4 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '18080', '--em... '--host', ''], returncode=4, stdout=b'', stderr=b'ERROR LLM_CONFIG_MISSING: LLM_API_KEY and LLM_MODEL are required\n').returncode
+
+tests/conftest.py:60: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_validate.py::test_non_string_claim_id_echoed_as_original_json[1.5-1.5]
+FAILED tests/test_validate.py::test_non_string_claim_id_echoed_as_original_json[1e5-1e5]
+FAILED tests/test_validate.py::test_non_string_claim_id_echoed_as_original_json[-0.0--0.0]
+FAILED tests/test_validate.py::test_non_string_claim_id_echoed_as_original_json[[2.0]-[2.0]]
+FAILED tests/test_validate.py::test_non_string_claim_id_echoed_as_original_json[{"a":1.5}-{"a":1.5}]
+FAILED tests/test_common.py::test_usage_errors_exit_2[args13] - AssertionErro...
+6 failed, 145 passed in 10.24s

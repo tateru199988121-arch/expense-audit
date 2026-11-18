@@ -408,3 +408,13 @@ def test_extreme_dates_do_not_crash(files):
     # 9999-12-31 23:00Z 在台北是 10000 年，超出 datetime 範圍：不得崩潰，當地日期必然不早於 spent_on
     assert errs(files, claim(spent_on="9999-12-31", submitted_at="9999-12-31T23:00:00Z")) == []
     assert errs(files, claim(spent_on="0001-01-01", submitted_at="0001-01-01T00:00:00Z")) == []
+
+
+@pytest.mark.parametrize("raw,shown", [("1.5", "1.5"), ("1e5", "1e5"), ("-0.0", "-0.0"), ("[2.0]", "[2.0]"),
+                                       ('{"a":1.5}', '{"a":1.5}'), ("12", "12")])
+def test_non_string_claim_id_echoed_as_original_json(files, raw, shown):
+    """驗收問題 1：claim_id 原值存在但不是字串時照填原 JSON 值（浮點數不得讓程式失敗）。"""
+    line = json.dumps(claim(), ensure_ascii=False).replace('"claim_id": "C0001"', '"claim_id": ' + raw)
+    p = validate(*files([line]))
+    assert p.returncode == 3, p.stderr.decode()
+    assert ('"rejected":[{"line":1,"claim_id":' + shown + ',"errors":["TYPE_ERROR:claim_id"]}]').encode() in p.stdout
