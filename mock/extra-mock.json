@@ -1,0 +1,32 @@
+{
+ "C1001": [
+  "```json\n{\"category\": \"office\", \"merchant\": \"誠品文具\", \"confidence\": 88}\n```"
+ ],
+ "C1002": [
+  "[\"transport\",\"台灣大車隊\",90]",
+  "{\"category\": \"transport\", \"merchant\": \"台灣大車隊\", \"confidence\": 90}"
+ ],
+ "C1003": [
+  "{\"category\":\"meal\",\"merchant\":null}",
+  "{\"category\": \"meal\", \"merchant\": null, \"confidence\": 85}"
+ ],
+ "C1004": [
+  "{\"category\":\"meal\",\"merchant\":null,\"confidence\":80,\"zz\":1,\"aa\":2}",
+  "{\"category\": \"meal\", \"merchant\": \"路易莎\", \"confidence\": 80}"
+ ],
+ "C1005": [
+  "這是軟體授權費用",
+  null,
+  "{\"category\": \"software\", \"merchant\": \"Adobe\", \"confidence\": 93}"
+ ],
+ "C1006": [
+  "```json\n{\"category\":\"lodging\"}",
+  "{\"category\":\"Lodging\",\"merchant\":null,\"confidence\":80}",
+  "{\"category\":\"lodging\",\"merchant\":null,\"confidence\":80.0}",
+  "{\"category\": \"lodging\", \"merchant\": \"第四次不得使用\", \"confidence\": 99}"
+ ],
+ "C1008": [
+  "{\"category\":\"transport\",\"merchant\":\"　\",\"confidence\":70}",
+  "{\"category\": \"transport\", \"merchant\": \"台灣高鐵\", \"confidence\": 30}"
+ ]
+}

@@ -1,0 +1,8 @@
+{"claim_id": "C1001", "rev": 1, "employee_id": "E001", "spent_on": "2026-11-02", "submitted_at": "2026-11-02T20:00:00+08:00", "amount": "500", "currency": "TWD", "description": "辦公室文具採購", "receipt_no": "X-1"}
+{"claim_id": "C1002", "rev": 1, "employee_id": "E001", "spent_on": "2026-11-03", "submitted_at": "2026-11-03T20:00:00+08:00", "amount": "500", "currency": "TWD", "description": "客戶拜訪計程車", "receipt_no": "X-2"}
+{"claim_id": "C1003", "rev": 1, "employee_id": "E001", "spent_on": "2026-11-04", "submitted_at": "2026-11-04T20:00:00+08:00", "amount": "500", "currency": "TWD", "description": "團隊午餐便當", "receipt_no": "X-3"}
+{"claim_id": "C1004", "rev": 1, "employee_id": "E002", "spent_on": "2026-11-02", "submitted_at": "2026-11-02T20:00:00+08:00", "amount": "500", "currency": "TWD", "description": "與客戶咖啡會談", "receipt_no": "X-4"}
+{"claim_id": "C1005", "rev": 1, "employee_id": "E002", "spent_on": "2026-11-03", "submitted_at": "2026-11-03T20:00:00+08:00", "amount": "500", "currency": "TWD", "description": "設計軟體年度授權", "receipt_no": "X-5"}
+{"claim_id": "C1006", "rev": 1, "employee_id": "E002", "spent_on": "2026-11-04", "submitted_at": "2026-11-04T20:00:00+08:00", "amount": "500", "currency": "TWD", "description": "台中出差飯店住宿", "receipt_no": "X-6"}
+{"claim_id": "C1007", "rev": 1, "employee_id": "E002", "spent_on": "2026-11-05", "submitted_at": "2026-11-05T20:00:00+08:00", "amount": "500", "currency": "TWD", "description": "雜支", "receipt_no": "X-7"}
+{"claim_id": "C1008", "rev": 1, "employee_id": "E001", "spent_on": "2026-11-06", "submitted_at": "2026-11-06T20:00:00+08:00", "amount": "500", "currency": "TWD", "description": "高鐵 台北→台中", "receipt_no": "X-8"}

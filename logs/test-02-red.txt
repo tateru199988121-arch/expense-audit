@@ -1,0 +1,3059 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 98%]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________ test_official_mock_exact ___________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_official_mock_exact0')
+
+    def test_official_mock_exact(tmp_path):
+        out = tmp_path / "categories.jsonl"
+        p = categorize(EXPENSES, out, env=mock_env())
+>       assert p.returncode == 5, p.stderr.decode()
+E       AssertionError: Traceback (most recent call last):
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+E             return _run_code(code, main_globals, None,
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+E             exec(code, run_globals)
+E           File "/Users/tateru/Desktop/光寶/expense/__main__.py", line 5, in <module>
+E             sys.exit(main(sys.argv[1:]))
+E           File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E             raise NotImplementedError
+E         NotImplementedError
+E         
+E       assert 1 == 5
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+
+tests/test_categorize.py:56: AssertionError
+__________________________ test_extra_mock_six_cases ___________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_extra_mock_six_cases0')
+
+    def test_extra_mock_six_cases(tmp_path):
+        out = tmp_path / "c.jsonl"
+        p = categorize(EXTRA_EXPENSES, out, env=mock_env(EXTRA_MOCK))
+>       assert p.returncode == 5, p.stderr.decode()
+E       AssertionError: Traceback (most recent call last):
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+E             return _run_code(code, main_globals, None,
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+E             exec(code, run_globals)
+E           File "/Users/tateru/Desktop/光寶/expense/__main__.py", line 5, in <module>
+E             sys.exit(main(sys.argv[1:]))
+E           File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E             raise NotImplementedError
+E         NotImplementedError
+E         
+E       assert 1 == 5
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+
+tests/test_categorize.py:69: AssertionError
+____________________ test_all_llm_success_exit_0_and_sorted ____________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_all_llm_success_exit_0_an0')
+
+    def test_all_llm_success_exit_0_and_sorted(tmp_path):
+        exp = write(tmp_path / "e.jsonl", jsonl([claim(claim_id="C0002", receipt_no="B"),
+                                                 claim(claim_id="C0001", receipt_no="A")]))
+        mock = write(tmp_path / "m.json", json.dumps({
+            "C0001": ['{"category":"meal","merchant":"x","confidence":50}'],
+            "C0002": ['{"category":"other","merchant":null,"confidence":49}']}))
+        out = tmp_path / "o.jsonl"
+        p = categorize(exp, out, env=mock_env(mock))
+>       assert p.returncode == 0, p.stderr.decode()
+E       AssertionError: Traceback (most recent call last):
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+E             return _run_code(code, main_globals, None,
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+E             exec(code, run_globals)
+E           File "/Users/tateru/Desktop/光寶/expense/__main__.py", line 5, in <module>
+E             sys.exit(main(sys.argv[1:]))
+E           File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E             raise NotImplementedError
+E         NotImplementedError
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+
+tests/test_categorize.py:93: AssertionError
+__________________ test_mock_key_exact_match_and_reproducible __________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_mock_key_exact_match_and_0')
+
+    def test_mock_key_exact_match_and_reproducible(tmp_path):
+        exp = write(tmp_path / "e.jsonl", jsonl([claim(claim_id="ｃ0001")]))
+        mock = write(tmp_path / "m.json", json.dumps({"c0001": ['{"category":"meal","merchant":null,"confidence":9}']}))
+        out = tmp_path / "o.jsonl"
+        p1 = categorize(exp, out, env=mock_env(mock))
+>       b1 = out.read_bytes()
+
+tests/test_categorize.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1249: in read_bytes
+    with self.open(mode='rb') as f:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1242: in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_mock_key_exact_match_and_0/o.jsonl')
+name = '/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_mock_key_exact_match_and_0/o.jsonl'
+flags = 16777216, mode = 438
+
+    def _opener(self, name, flags, mode=0o666):
+        # A stub for the opener argument to built-in open()
+>       return self._accessor.open(self, flags, mode)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_mock_key_exact_match_and_0/o.jsonl'
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1110: FileNotFoundError
+____________________ test_zero_effective_writes_empty_file _____________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_zero_effective_writes_emp0')
+
+    def test_zero_effective_writes_empty_file(tmp_path):
+        exp = write(tmp_path / "e.jsonl", "")
+        out = write(tmp_path / "o.jsonl", "old content\n")
+        p = categorize(exp, out, env=mock_env())
+>       assert p.returncode == 0
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+
+tests/test_categorize.py:118: AssertionError
+_____________________________ test_out_overwritten _____________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_out_overwritten0')
+
+    def test_out_overwritten(tmp_path):
+        out = write(tmp_path / "o.jsonl", "x" * 10000)
+>       assert categorize(EXPENSES, out, env=mock_env()).returncode == 5
+E       assert 1 == 5
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +    where CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n') = categorize(PosixPath('/Users/tateru/Desktop/光寶/expenses.jsonl'), PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_out_overwritten0/o.jsonl'), env={'EXPENSE_LLM': 'mock', 'EXPENSE_MOCK_FILE': '/Users/tateru/Desktop/光寶/mock-llm.json'})
+E        +      where {'EXPENSE_LLM': 'mock', 'EXPENSE_MOCK_FILE': '/Users/tateru/Desktop/光寶/mock-llm.json'} = mock_env()
+
+tests/test_categorize.py:126: AssertionError
+________________________ test_llm_config_missing_exit_4 ________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_llm_config_missing_exit_40')
+
+    def test_llm_config_missing_exit_4(tmp_path):
+        out = tmp_path / "o.jsonl"
+>       assert_error(categorize(EXPENSES, out), "LLM_CONFIG_MISSING", 4)
+
+tests/test_categorize.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+code = 'LLM_CONFIG_MISSING', exit_code = 4
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+>       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+E       AssertionError: (1, 'Traceback (most recent call last):
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E             raise NotImplementedError
+E         NotImplementedError
+E         ')
+E       assert 1 == 4
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+
+tests/conftest.py:60: AssertionError
+_____________________________ test_mock_invalid[{] _____________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_mock_invalid___0')
+content = '{'
+
+    @pytest.mark.parametrize("content", ["{", "[]", '{"C0001":"x"}', '{"C0001":[1]}', '{"C0001":[["a"]]}',
+                                         '{"C0001":[],"C0001":[]}', b"\xff"])
+    def test_mock_invalid(tmp_path, content):
+        mock = write(tmp_path / "m.json", content)
+        out = tmp_path / "o.jsonl"
+>       assert_error(categorize(EXPENSES, out, env=mock_env(mock)), "MOCK_INVALID", 1)
+
+tests/test_categorize.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+code = 'MOCK_INVALID', exit_code = 1
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+        assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+        assert proc.stdout == b""
+        lines = [l for l in proc.stderr.decode("utf-8", "replace").splitlines() if l.strip()]
+        assert lines, "stderr 不得是空的"
+        last = lines[-1]
+>       assert ERR_LINE.match(last), last
+E       AssertionError: NotImplementedError
+E       assert None
+E        +  where None = <built-in method match of re.Pattern object at 0x10687c270>('NotImplementedError')
+E        +    where <built-in method match of re.Pattern object at 0x10687c270> = re.compile('^ERROR [A-Z_]+: .+$').match
+
+tests/conftest.py:65: AssertionError
+____________________________ test_mock_invalid[[]] _____________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_mock_invalid____0')
+content = '[]'
+
+    @pytest.mark.parametrize("content", ["{", "[]", '{"C0001":"x"}', '{"C0001":[1]}', '{"C0001":[["a"]]}',
+                                         '{"C0001":[],"C0001":[]}', b"\xff"])
+    def test_mock_invalid(tmp_path, content):
+        mock = write(tmp_path / "m.json", content)
+        out = tmp_path / "o.jsonl"
+>       assert_error(categorize(EXPENSES, out, env=mock_env(mock)), "MOCK_INVALID", 1)
+
+tests/test_categorize.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+code = 'MOCK_INVALID', exit_code = 1
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+        assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+        assert proc.stdout == b""
+        lines = [l for l in proc.stderr.decode("utf-8", "replace").splitlines() if l.strip()]
+        assert lines, "stderr 不得是空的"
+        last = lines[-1]
+>       assert ERR_LINE.match(last), last
+E       AssertionError: NotImplementedError
+E       assert None
+E        +  where None = <built-in method match of re.Pattern object at 0x10687c270>('NotImplementedError')
+E        +    where <built-in method match of re.Pattern object at 0x10687c270> = re.compile('^ERROR [A-Z_]+: .+$').match
+
+tests/conftest.py:65: AssertionError
+_______________________ test_mock_invalid[{"C0001":"x"}] _______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_mock_invalid___C0001___x_0')
+content = '{"C0001":"x"}'
+
+    @pytest.mark.parametrize("content", ["{", "[]", '{"C0001":"x"}', '{"C0001":[1]}', '{"C0001":[["a"]]}',
+                                         '{"C0001":[],"C0001":[]}', b"\xff"])
+    def test_mock_invalid(tmp_path, content):
+        mock = write(tmp_path / "m.json", content)
+        out = tmp_path / "o.jsonl"
+>       assert_error(categorize(EXPENSES, out, env=mock_env(mock)), "MOCK_INVALID", 1)
+
+tests/test_categorize.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+code = 'MOCK_INVALID', exit_code = 1
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+        assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+        assert proc.stdout == b""
+        lines = [l for l in proc.stderr.decode("utf-8", "replace").splitlines() if l.strip()]
+        assert lines, "stderr 不得是空的"
+        last = lines[-1]
+>       assert ERR_LINE.match(last), last
+E       AssertionError: NotImplementedError
+E       assert None
+E        +  where None = <built-in method match of re.Pattern object at 0x10687c270>('NotImplementedError')
+E        +    where <built-in method match of re.Pattern object at 0x10687c270> = re.compile('^ERROR [A-Z_]+: .+$').match
+
+tests/conftest.py:65: AssertionError
+_______________________ test_mock_invalid[{"C0001":[1]}] _______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_mock_invalid___C0001___1_0')
+content = '{"C0001":[1]}'
+
+    @pytest.mark.parametrize("content", ["{", "[]", '{"C0001":"x"}', '{"C0001":[1]}', '{"C0001":[["a"]]}',
+                                         '{"C0001":[],"C0001":[]}', b"\xff"])
+    def test_mock_invalid(tmp_path, content):
+        mock = write(tmp_path / "m.json", content)
+        out = tmp_path / "o.jsonl"
+>       assert_error(categorize(EXPENSES, out, env=mock_env(mock)), "MOCK_INVALID", 1)
+
+tests/test_categorize.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+code = 'MOCK_INVALID', exit_code = 1
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+        assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+        assert proc.stdout == b""
+        lines = [l for l in proc.stderr.decode("utf-8", "replace").splitlines() if l.strip()]
+        assert lines, "stderr 不得是空的"
+        last = lines[-1]
+>       assert ERR_LINE.match(last), last
+E       AssertionError: NotImplementedError
+E       assert None
+E        +  where None = <built-in method match of re.Pattern object at 0x10687c270>('NotImplementedError')
+E        +    where <built-in method match of re.Pattern object at 0x10687c270> = re.compile('^ERROR [A-Z_]+: .+$').match
+
+tests/conftest.py:65: AssertionError
+_____________________ test_mock_invalid[{"C0001":[["a"]]}] _____________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_mock_invalid___C0001_____0')
+content = '{"C0001":[["a"]]}'
+
+    @pytest.mark.parametrize("content", ["{", "[]", '{"C0001":"x"}', '{"C0001":[1]}', '{"C0001":[["a"]]}',
+                                         '{"C0001":[],"C0001":[]}', b"\xff"])
+    def test_mock_invalid(tmp_path, content):
+        mock = write(tmp_path / "m.json", content)
+        out = tmp_path / "o.jsonl"
+>       assert_error(categorize(EXPENSES, out, env=mock_env(mock)), "MOCK_INVALID", 1)
+
+tests/test_categorize.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+code = 'MOCK_INVALID', exit_code = 1
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+        assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+        assert proc.stdout == b""
+        lines = [l for l in proc.stderr.decode("utf-8", "replace").splitlines() if l.strip()]
+        assert lines, "stderr 不得是空的"
+        last = lines[-1]
+>       assert ERR_LINE.match(last), last
+E       AssertionError: NotImplementedError
+E       assert None
+E        +  where None = <built-in method match of re.Pattern object at 0x10687c270>('NotImplementedError')
+E        +    where <built-in method match of re.Pattern object at 0x10687c270> = re.compile('^ERROR [A-Z_]+: .+$').match
+
+tests/conftest.py:65: AssertionError
+__________________ test_mock_invalid[{"C0001":[],"C0001":[]}] __________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_mock_invalid___C0001_____1')
+content = '{"C0001":[],"C0001":[]}'
+
+    @pytest.mark.parametrize("content", ["{", "[]", '{"C0001":"x"}', '{"C0001":[1]}', '{"C0001":[["a"]]}',
+                                         '{"C0001":[],"C0001":[]}', b"\xff"])
+    def test_mock_invalid(tmp_path, content):
+        mock = write(tmp_path / "m.json", content)
+        out = tmp_path / "o.jsonl"
+>       assert_error(categorize(EXPENSES, out, env=mock_env(mock)), "MOCK_INVALID", 1)
+
+tests/test_categorize.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+code = 'MOCK_INVALID', exit_code = 1
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+        assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+        assert proc.stdout == b""
+        lines = [l for l in proc.stderr.decode("utf-8", "replace").splitlines() if l.strip()]
+        assert lines, "stderr 不得是空的"
+        last = lines[-1]
+>       assert ERR_LINE.match(last), last
+E       AssertionError: NotImplementedError
+E       assert None
+E        +  where None = <built-in method match of re.Pattern object at 0x10687c270>('NotImplementedError')
+E        +    where <built-in method match of re.Pattern object at 0x10687c270> = re.compile('^ERROR [A-Z_]+: .+$').match
+
+tests/conftest.py:65: AssertionError
+___________________________ test_mock_invalid[\xff] ____________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_mock_invalid__xff_0')
+content = b'\xff'
+
+    @pytest.mark.parametrize("content", ["{", "[]", '{"C0001":"x"}', '{"C0001":[1]}', '{"C0001":[["a"]]}',
+                                         '{"C0001":[],"C0001":[]}', b"\xff"])
+    def test_mock_invalid(tmp_path, content):
+        mock = write(tmp_path / "m.json", content)
+        out = tmp_path / "o.jsonl"
+>       assert_error(categorize(EXPENSES, out, env=mock_env(mock)), "MOCK_INVALID", 1)
+
+tests/test_categorize.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+code = 'MOCK_INVALID', exit_code = 1
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+        assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+        assert proc.stdout == b""
+        lines = [l for l in proc.stderr.decode("utf-8", "replace").splitlines() if l.strip()]
+        assert lines, "stderr 不得是空的"
+        last = lines[-1]
+>       assert ERR_LINE.match(last), last
+E       AssertionError: NotImplementedError
+E       assert None
+E        +  where None = <built-in method match of re.Pattern object at 0x10687c270>('NotImplementedError')
+E        +    where <built-in method match of re.Pattern object at 0x10687c270> = re.compile('^ERROR [A-Z_]+: .+$').match
+
+tests/conftest.py:65: AssertionError
+___________________________ test_mock_file_not_found ___________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_mock_file_not_found0')
+
+    def test_mock_file_not_found(tmp_path):
+        out = tmp_path / "o.jsonl"
+>       assert_error(categorize(EXPENSES, out, env=mock_env(tmp_path / "nope.json")), "MOCK_INVALID", 1)
+
+tests/test_categorize.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+code = 'MOCK_INVALID', exit_code = 1
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+        assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+        assert proc.stdout == b""
+        lines = [l for l in proc.stderr.decode("utf-8", "replace").splitlines() if l.strip()]
+        assert lines, "stderr 不得是空的"
+        last = lines[-1]
+>       assert ERR_LINE.match(last), last
+E       AssertionError: NotImplementedError
+E       assert None
+E        +  where None = <built-in method match of re.Pattern object at 0x10687c270>('NotImplementedError')
+E        +    where <built-in method match of re.Pattern object at 0x10687c270> = re.compile('^ERROR [A-Z_]+: .+$').match
+
+tests/conftest.py:65: AssertionError
+____________________________ test_mock_valid_shapes ____________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_mock_valid_shapes0')
+
+    def test_mock_valid_shapes(tmp_path):
+        mock = write(tmp_path / "m.json", '﻿{"C0001":[null,"x"],"OTHER":[]}')
+        out = tmp_path / "o.jsonl"
+        p = categorize(EXPENSES, out, env=mock_env(mock))
+>       assert p.returncode == 5, p.stderr.decode()
+E       AssertionError: Traceback (most recent call last):
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+E             return _run_code(code, main_globals, None,
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+E             exec(code, run_globals)
+E           File "/Users/tateru/Desktop/光寶/expense/__main__.py", line 5, in <module>
+E             sys.exit(main(sys.argv[1:]))
+E           File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E             raise NotImplementedError
+E         NotImplementedError
+E         
+E       assert 1 == 5
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+
+tests/test_categorize.py:162: AssertionError
+_________________ test_check_order_input_then_llm_then_output __________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_check_order_input_then_ll0')
+
+    def test_check_order_input_then_llm_then_output(tmp_path):
+        missing_dir_out = tmp_path / "no" / "o.jsonl"
+        # 輸入檔錯誤先於 LLM 設定
+>       assert_error(categorize(tmp_path / "nope.jsonl", missing_dir_out), "FILE_NOT_FOUND", 1)
+
+tests/test_categorize.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+code = 'FILE_NOT_FOUND', exit_code = 1
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+        assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+        assert proc.stdout == b""
+        lines = [l for l in proc.stderr.decode("utf-8", "replace").splitlines() if l.strip()]
+        assert lines, "stderr 不得是空的"
+        last = lines[-1]
+>       assert ERR_LINE.match(last), last
+E       AssertionError: NotImplementedError
+E       assert None
+E        +  where None = <built-in method match of re.Pattern object at 0x10687c270>('NotImplementedError')
+E        +    where <built-in method match of re.Pattern object at 0x10687c270> = re.compile('^ERROR [A-Z_]+: .+$').match
+
+tests/conftest.py:65: AssertionError
+___________________________ test_output_is_directory ___________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_output_is_directory0')
+
+    def test_output_is_directory(tmp_path):
+>       assert_error(categorize(EXPENSES, tmp_path, env=mock_env()), "OUTPUT_UNWRITABLE", 1)
+
+tests/test_categorize.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+code = 'OUTPUT_UNWRITABLE', exit_code = 1
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+        assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+        assert proc.stdout == b""
+        lines = [l for l in proc.stderr.decode("utf-8", "replace").splitlines() if l.strip()]
+        assert lines, "stderr 不得是空的"
+        last = lines[-1]
+>       assert ERR_LINE.match(last), last
+E       AssertionError: NotImplementedError
+E       assert None
+E        +  where None = <built-in method match of re.Pattern object at 0x10687c270>('NotImplementedError')
+E        +    where <built-in method match of re.Pattern object at 0x10687c270> = re.compile('^ERROR [A-Z_]+: .+$').match
+
+tests/conftest.py:65: AssertionError
+___________________ test_exit_4_does_not_touch_existing_out ____________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_exit_4_does_not_touch_exi0')
+
+    def test_exit_4_does_not_touch_existing_out(tmp_path):
+        out = write(tmp_path / "o.jsonl", "keep\n")
+>       assert_error(categorize(EXPENSES, out), "LLM_CONFIG_MISSING", 4)
+
+tests/test_categorize.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+code = 'LLM_CONFIG_MISSING', exit_code = 4
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+>       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+E       AssertionError: (1, 'Traceback (most recent call last):
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E             raise NotImplementedError
+E         NotImplementedError
+E         ')
+E       assert 1 == 4
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+
+tests/conftest.py:60: AssertionError
+______________________ test_out_must_not_overwrite_input _______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_out_must_not_overwrite_in0')
+
+    def test_out_must_not_overwrite_input(tmp_path):
+        exp = write(tmp_path / "e.jsonl", jsonl([claim()]))
+        before = exp.read_bytes()
+>       assert_error(categorize(exp, exp, env=mock_env()), "OUTPUT_UNWRITABLE", 1)
+
+tests/test_categorize.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+code = 'OUTPUT_UNWRITABLE', exit_code = 1
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+        assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+        assert proc.stdout == b""
+        lines = [l for l in proc.stderr.decode("utf-8", "replace").splitlines() if l.strip()]
+        assert lines, "stderr 不得是空的"
+        last = lines[-1]
+>       assert ERR_LINE.match(last), last
+E       AssertionError: NotImplementedError
+E       assert None
+E        +  where None = <built-in method match of re.Pattern object at 0x10687c270>('NotImplementedError')
+E        +    where <built-in method match of re.Pattern object at 0x10687c270> = re.compile('^ERROR [A-Z_]+: .+$').match
+
+tests/conftest.py:65: AssertionError
+__________ test_real_mode_connection_error_falls_back_without_network __________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_real_mode_connection_erro0')
+
+    def test_real_mode_connection_error_falls_back_without_network(tmp_path):
+        """真實模式：連線失敗算 LLM_ERROR，重試 3 次後降級（連到本機關閉的埠，不需網路）。"""
+        exp = write(tmp_path / "e.jsonl", jsonl([claim(description="計程車")]))
+        out = tmp_path / "o.jsonl"
+        env = {"LLM_API_KEY": "test-key", "LLM_MODEL": "test-model", "LLM_PROVIDER": "openai",
+               "LLM_BASE_URL": "http://127.0.0.1:9/v1"}
+        p = categorize(exp, out, env=env)
+>       assert p.returncode == 5, p.stderr.decode()
+E       AssertionError: Traceback (most recent call last):
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+E             return _run_code(code, main_globals, None,
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+E             exec(code, run_globals)
+E           File "/Users/tateru/Desktop/光寶/expense/__main__.py", line 5, in <module>
+E             sys.exit(main(sys.argv[1:]))
+E           File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E             raise NotImplementedError
+E         NotImplementedError
+E         
+E       assert 1 == 5
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+
+tests/test_categorize.py:204: AssertionError
+_________________ test_check_response_failures[hello-NOT_JSON] _________________
+
+raw = 'hello', code = 'NOT_JSON'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = 'hello'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+___________________ test_check_response_failures[-NOT_JSON] ____________________
+
+raw = '', code = 'NOT_JSON'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = ''
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"meal","merchant":null,"confidence":NaN}-NOT_JSON] _
+
+raw = '{"category":"meal","merchant":null,"confidence":NaN}', code = 'NOT_JSON'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"meal","merchant":null,"confidence":NaN}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"meal","category":"meal","merchant":null,"confidence":1}-NOT_JSON] _
+
+raw = '{"category":"meal","category":"meal","merchant":null,"confidence":1}'
+code = 'NOT_JSON'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"meal","category":"meal","merchant":null,"confidence":1}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[```json\n{"category":"meal","merchant":"x","confidence":90}-NOT_JSON] _
+
+raw = '```json\n{"category":"meal","merchant":"x","confidence":90}'
+code = 'NOT_JSON'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '```json\n{"category":"meal","merchant":"x","confidence":90}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[```{"category":"meal","merchant":"x","confidence":90}```-NOT_JSON] _
+
+raw = '```{"category":"meal","merchant":"x","confidence":90}```'
+code = 'NOT_JSON'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '```{"category":"meal","merchant":"x","confidence":90}```'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[```js\n{"category":"meal","merchant":"x","confidence":90}\n```-NOT_JSON] _
+
+raw = '```js\n{"category":"meal","merchant":"x","confidence":90}\n```'
+code = 'NOT_JSON'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '```js\n{"category":"meal","merchant":"x","confidence":90}\n```'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_____________ test_check_response_failures[```json\n```-NOT_JSON] ______________
+
+raw = '```json\n```', code = 'NOT_JSON'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '```json\n```'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[```json\n{"category":"meal","merchant":"x","confidence":90}\n```\nmore-NOT_JSON] _
+
+raw = '```json\n{"category":"meal","merchant":"x","confidence":90}\n```\nmore'
+code = 'NOT_JSON'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '```json\n{"category":"meal","merchant":"x","confidence":90}\n```\nmore'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+____________ test_check_response_failures[[1,2]-SCHEMA_NOT_OBJECT] _____________
+
+raw = '[1,2]', code = 'SCHEMA_NOT_OBJECT'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '[1,2]'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+____________ test_check_response_failures["meal"-SCHEMA_NOT_OBJECT] ____________
+
+raw = '"meal"', code = 'SCHEMA_NOT_OBJECT'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '"meal"'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_____________ test_check_response_failures[null-SCHEMA_NOT_OBJECT] _____________
+
+raw = 'null', code = 'SCHEMA_NOT_OBJECT'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = 'null'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+______ test_check_response_failures[```json\n[1]\n```-SCHEMA_NOT_OBJECT] _______
+
+raw = '```json\n[1]\n```', code = 'SCHEMA_NOT_OBJECT'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '```json\n[1]\n```'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+___________ test_check_response_failures[{}-SCHEMA_MISSING:category] ___________
+
+raw = '{}', code = 'SCHEMA_MISSING:category'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"meal","confidence":1}-SCHEMA_MISSING:merchant] _
+
+raw = '{"category":"meal","confidence":1}', code = 'SCHEMA_MISSING:merchant'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"meal","confidence":1}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"meal","merchant":null}-SCHEMA_MISSING:confidence] _
+
+raw = '{"category":"meal","merchant":null}', code = 'SCHEMA_MISSING:confidence'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"meal","merchant":null}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"merchant":null,"confidence":1,"zz":1}-SCHEMA_MISSING:category] _
+
+raw = '{"merchant":null,"confidence":1,"zz":1}'
+code = 'SCHEMA_MISSING:category'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"merchant":null,"confidence":1,"zz":1}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}-SCHEMA_EXTRA:Ab] _
+
+raw = '{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}'
+code = 'SCHEMA_EXTRA:Ab'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"Meal","merchant":null,"confidence":1}-SCHEMA_INVALID:category] _
+
+raw = '{"category":"Meal","merchant":null,"confidence":1}'
+code = 'SCHEMA_INVALID:category'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"Meal","merchant":null,"confidence":1}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"approved","merchant":null,"confidence":1}-SCHEMA_INVALID:category] _
+
+raw = '{"category":"approved","merchant":null,"confidence":1}'
+code = 'SCHEMA_INVALID:category'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"approved","merchant":null,"confidence":1}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":["meal"],"merchant":null,"confidence":1}-SCHEMA_INVALID:category] _
+
+raw = '{"category":["meal"],"merchant":null,"confidence":1}'
+code = 'SCHEMA_INVALID:category'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":["meal"],"merchant":null,"confidence":1}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"meal","merchant":"","confidence":1}-SCHEMA_INVALID:merchant] _
+
+raw = '{"category":"meal","merchant":"","confidence":1}'
+code = 'SCHEMA_INVALID:merchant'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"meal","merchant":"","confidence":1}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"meal","merchant":" \\u3000 ","confidence":1}-SCHEMA_INVALID:merchant] _
+
+raw = '{"category":"meal","merchant":" \\u3000 ","confidence":1}'
+code = 'SCHEMA_INVALID:merchant'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"meal","merchant":" \\u3000 ","confidence":1}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"meal","merchant":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","confidence":1}-SCHEMA_INVALID:merchant] _
+
+raw = '{"category":"meal","merchant":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","confidence":1}'
+code = 'SCHEMA_INVALID:merchant'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"meal","merchant":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","confidence":1}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"meal","merchant":5,"confidence":1}-SCHEMA_INVALID:merchant] _
+
+raw = '{"category":"meal","merchant":5,"confidence":1}'
+code = 'SCHEMA_INVALID:merchant'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"meal","merchant":5,"confidence":1}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"meal","merchant":"x","confidence":"90"}-SCHEMA_INVALID:confidence] _
+
+raw = '{"category":"meal","merchant":"x","confidence":"90"}'
+code = 'SCHEMA_INVALID:confidence'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"meal","merchant":"x","confidence":"90"}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"meal","merchant":"x","confidence":90.0}-SCHEMA_INVALID:confidence] _
+
+raw = '{"category":"meal","merchant":"x","confidence":90.0}'
+code = 'SCHEMA_INVALID:confidence'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"meal","merchant":"x","confidence":90.0}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"meal","merchant":"x","confidence":9e1}-SCHEMA_INVALID:confidence] _
+
+raw = '{"category":"meal","merchant":"x","confidence":9e1}'
+code = 'SCHEMA_INVALID:confidence'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"meal","merchant":"x","confidence":9e1}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"meal","merchant":"x","confidence":true}-SCHEMA_INVALID:confidence] _
+
+raw = '{"category":"meal","merchant":"x","confidence":true}'
+code = 'SCHEMA_INVALID:confidence'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"meal","merchant":"x","confidence":true}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"meal","merchant":"x","confidence":-1}-SCHEMA_INVALID:confidence] _
+
+raw = '{"category":"meal","merchant":"x","confidence":-1}'
+code = 'SCHEMA_INVALID:confidence'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"meal","merchant":"x","confidence":-1}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"meal","merchant":"x","confidence":101}-SCHEMA_INVALID:confidence] _
+
+raw = '{"category":"meal","merchant":"x","confidence":101}'
+code = 'SCHEMA_INVALID:confidence'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"meal","merchant":"x","confidence":101}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"x","merchant":5,"confidence":101}-SCHEMA_INVALID:category] _
+
+raw = '{"category":"x","merchant":5,"confidence":101}'
+code = 'SCHEMA_INVALID:category'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"x","merchant":5,"confidence":101}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_failures[{"category":"meal","merchant":5,"confidence":101}-SCHEMA_INVALID:merchant] _
+
+raw = '{"category":"meal","merchant":5,"confidence":101}'
+code = 'SCHEMA_INVALID:merchant'
+
+    @pytest.mark.parametrize("raw,code", [
+        ("hello", "NOT_JSON"),
+        ("", "NOT_JSON"),
+        ('{"category":"meal","merchant":null,"confidence":NaN}', "NOT_JSON"),
+        ('{"category":"meal","category":"meal","merchant":null,"confidence":1}', "NOT_JSON"),
+        ("```json\n" + GOOD, "NOT_JSON"),                 # 缺結尾
+        ("```" + GOOD + "```", "NOT_JSON"),               # 只有一行
+        ("```js\n" + GOOD + "\n```", "NOT_JSON"),         # 語言標記不對
+        ("```json\n```", "NOT_JSON"),                     # 中間沒內容
+        ("```json\n" + GOOD + "\n```\nmore", "NOT_JSON"),
+        ("[1,2]", "SCHEMA_NOT_OBJECT"),
+        ('"meal"', "SCHEMA_NOT_OBJECT"),
+        ("null", "SCHEMA_NOT_OBJECT"),
+        ("```json\n[1]\n```", "SCHEMA_NOT_OBJECT"),
+        ("{}", "SCHEMA_MISSING:category"),
+        ('{"category":"meal","confidence":1}', "SCHEMA_MISSING:merchant"),
+        ('{"category":"meal","merchant":null}', "SCHEMA_MISSING:confidence"),
+        ('{"merchant":null,"confidence":1,"zz":1}', "SCHEMA_MISSING:category"),
+        ('{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}', "SCHEMA_EXTRA:Ab"),
+        ('{"category":"Meal","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"approved","merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":["meal"],"merchant":null,"confidence":1}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":"","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":" \\u3000 ","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"' + "a" * 61 + '","confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":5,"confidence":1}', "SCHEMA_INVALID:merchant"),
+        ('{"category":"meal","merchant":"x","confidence":"90"}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":90.0}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":9e1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":true}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":-1}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"meal","merchant":"x","confidence":101}', "SCHEMA_INVALID:confidence"),
+        ('{"category":"x","merchant":5,"confidence":101}', "SCHEMA_INVALID:category"),
+        ('{"category":"meal","merchant":5,"confidence":101}', "SCHEMA_INVALID:merchant"),
+    ])
+    def test_check_response_failures(raw, code):
+>       assert check_response(raw) == (None, code)
+
+tests/test_categorize.py:267: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"meal","merchant":5,"confidence":101}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_success[{"category":"meal","merchant":"x","confidence":90}-expected0] _
+
+raw = '{"category":"meal","merchant":"x","confidence":90}'
+expected = {'category': 'meal', 'confidence': 90, 'merchant': 'x'}
+
+    @pytest.mark.parametrize("raw,expected", [
+        (GOOD, {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("  \n" + GOOD + "\n ", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("```json\n" + GOOD + "\n```", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("  ```JSON  \n" + GOOD + "\n  ```  ", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("```\n{\n\"category\":\"office\",\n\"merchant\":null,\n\"confidence\":0}\n```",
+         {"category": "office", "merchant": None, "confidence": 0}),
+        ('{"confidence":100,"merchant":"  Ｌｏｎｄｏｎ　Ｃａｂ ","category":"transport"}',
+         {"category": "transport", "merchant": "London Cab", "confidence": 100}),
+        ('{"category":"software","merchant":"' + "a" * 60 + '","confidence":50}',
+         {"category": "software", "merchant": "a" * 60, "confidence": 50}),
+    ])
+    def test_check_response_success(raw, expected):
+>       assert check_response(raw) == (expected, None)
+
+tests/test_categorize.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"meal","merchant":"x","confidence":90}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_success[  \n{"category":"meal","merchant":"x","confidence":90}\n -expected1] _
+
+raw = '  \n{"category":"meal","merchant":"x","confidence":90}\n '
+expected = {'category': 'meal', 'confidence': 90, 'merchant': 'x'}
+
+    @pytest.mark.parametrize("raw,expected", [
+        (GOOD, {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("  \n" + GOOD + "\n ", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("```json\n" + GOOD + "\n```", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("  ```JSON  \n" + GOOD + "\n  ```  ", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("```\n{\n\"category\":\"office\",\n\"merchant\":null,\n\"confidence\":0}\n```",
+         {"category": "office", "merchant": None, "confidence": 0}),
+        ('{"confidence":100,"merchant":"  Ｌｏｎｄｏｎ　Ｃａｂ ","category":"transport"}',
+         {"category": "transport", "merchant": "London Cab", "confidence": 100}),
+        ('{"category":"software","merchant":"' + "a" * 60 + '","confidence":50}',
+         {"category": "software", "merchant": "a" * 60, "confidence": 50}),
+    ])
+    def test_check_response_success(raw, expected):
+>       assert check_response(raw) == (expected, None)
+
+tests/test_categorize.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '  \n{"category":"meal","merchant":"x","confidence":90}\n '
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_success[```json\n{"category":"meal","merchant":"x","confidence":90}\n```-expected2] _
+
+raw = '```json\n{"category":"meal","merchant":"x","confidence":90}\n```'
+expected = {'category': 'meal', 'confidence': 90, 'merchant': 'x'}
+
+    @pytest.mark.parametrize("raw,expected", [
+        (GOOD, {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("  \n" + GOOD + "\n ", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("```json\n" + GOOD + "\n```", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("  ```JSON  \n" + GOOD + "\n  ```  ", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("```\n{\n\"category\":\"office\",\n\"merchant\":null,\n\"confidence\":0}\n```",
+         {"category": "office", "merchant": None, "confidence": 0}),
+        ('{"confidence":100,"merchant":"  Ｌｏｎｄｏｎ　Ｃａｂ ","category":"transport"}',
+         {"category": "transport", "merchant": "London Cab", "confidence": 100}),
+        ('{"category":"software","merchant":"' + "a" * 60 + '","confidence":50}',
+         {"category": "software", "merchant": "a" * 60, "confidence": 50}),
+    ])
+    def test_check_response_success(raw, expected):
+>       assert check_response(raw) == (expected, None)
+
+tests/test_categorize.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '```json\n{"category":"meal","merchant":"x","confidence":90}\n```'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_success[  ```JSON  \n{"category":"meal","merchant":"x","confidence":90}\n  ```  -expected3] _
+
+raw = '  ```JSON  \n{"category":"meal","merchant":"x","confidence":90}\n  ```  '
+expected = {'category': 'meal', 'confidence': 90, 'merchant': 'x'}
+
+    @pytest.mark.parametrize("raw,expected", [
+        (GOOD, {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("  \n" + GOOD + "\n ", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("```json\n" + GOOD + "\n```", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("  ```JSON  \n" + GOOD + "\n  ```  ", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("```\n{\n\"category\":\"office\",\n\"merchant\":null,\n\"confidence\":0}\n```",
+         {"category": "office", "merchant": None, "confidence": 0}),
+        ('{"confidence":100,"merchant":"  Ｌｏｎｄｏｎ　Ｃａｂ ","category":"transport"}',
+         {"category": "transport", "merchant": "London Cab", "confidence": 100}),
+        ('{"category":"software","merchant":"' + "a" * 60 + '","confidence":50}',
+         {"category": "software", "merchant": "a" * 60, "confidence": 50}),
+    ])
+    def test_check_response_success(raw, expected):
+>       assert check_response(raw) == (expected, None)
+
+tests/test_categorize.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '  ```JSON  \n{"category":"meal","merchant":"x","confidence":90}\n  ```  '
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_success[```\n{\n"category":"office",\n"merchant":null,\n"confidence":0}\n```-expected4] _
+
+raw = '```\n{\n"category":"office",\n"merchant":null,\n"confidence":0}\n```'
+expected = {'category': 'office', 'confidence': 0, 'merchant': None}
+
+    @pytest.mark.parametrize("raw,expected", [
+        (GOOD, {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("  \n" + GOOD + "\n ", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("```json\n" + GOOD + "\n```", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("  ```JSON  \n" + GOOD + "\n  ```  ", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("```\n{\n\"category\":\"office\",\n\"merchant\":null,\n\"confidence\":0}\n```",
+         {"category": "office", "merchant": None, "confidence": 0}),
+        ('{"confidence":100,"merchant":"  Ｌｏｎｄｏｎ　Ｃａｂ ","category":"transport"}',
+         {"category": "transport", "merchant": "London Cab", "confidence": 100}),
+        ('{"category":"software","merchant":"' + "a" * 60 + '","confidence":50}',
+         {"category": "software", "merchant": "a" * 60, "confidence": 50}),
+    ])
+    def test_check_response_success(raw, expected):
+>       assert check_response(raw) == (expected, None)
+
+tests/test_categorize.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '```\n{\n"category":"office",\n"merchant":null,\n"confidence":0}\n```'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_success[{"confidence":100,"merchant":"  \uff2c\uff4f\uff4e\uff44\uff4f\uff4e\u3000\uff23\uff41\uff42 ","category":"transport"}-expected5] _
+
+raw = '{"confidence":100,"merchant":"  Ｌｏｎｄｏｎ\u3000Ｃａｂ ","category":"transport"}'
+expected = {'category': 'transport', 'confidence': 100, 'merchant': 'London Cab'}
+
+    @pytest.mark.parametrize("raw,expected", [
+        (GOOD, {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("  \n" + GOOD + "\n ", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("```json\n" + GOOD + "\n```", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("  ```JSON  \n" + GOOD + "\n  ```  ", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("```\n{\n\"category\":\"office\",\n\"merchant\":null,\n\"confidence\":0}\n```",
+         {"category": "office", "merchant": None, "confidence": 0}),
+        ('{"confidence":100,"merchant":"  Ｌｏｎｄｏｎ　Ｃａｂ ","category":"transport"}',
+         {"category": "transport", "merchant": "London Cab", "confidence": 100}),
+        ('{"category":"software","merchant":"' + "a" * 60 + '","confidence":50}',
+         {"category": "software", "merchant": "a" * 60, "confidence": 50}),
+    ])
+    def test_check_response_success(raw, expected):
+>       assert check_response(raw) == (expected, None)
+
+tests/test_categorize.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"confidence":100,"merchant":"  Ｌｏｎｄｏｎ\u3000Ｃａｂ ","category":"transport"}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_check_response_success[{"category":"software","merchant":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","confidence":50}-expected6] _
+
+raw = '{"category":"software","merchant":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","confidence":50}'
+expected = {'category': 'software', 'confidence': 50, 'merchant': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
+
+    @pytest.mark.parametrize("raw,expected", [
+        (GOOD, {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("  \n" + GOOD + "\n ", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("```json\n" + GOOD + "\n```", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("  ```JSON  \n" + GOOD + "\n  ```  ", {"category": "meal", "merchant": "x", "confidence": 90}),
+        ("```\n{\n\"category\":\"office\",\n\"merchant\":null,\n\"confidence\":0}\n```",
+         {"category": "office", "merchant": None, "confidence": 0}),
+        ('{"confidence":100,"merchant":"  Ｌｏｎｄｏｎ　Ｃａｂ ","category":"transport"}',
+         {"category": "transport", "merchant": "London Cab", "confidence": 100}),
+        ('{"category":"software","merchant":"' + "a" * 60 + '","confidence":50}',
+         {"category": "software", "merchant": "a" * 60, "confidence": 50}),
+    ])
+    def test_check_response_success(raw, expected):
+>       assert check_response(raw) == (expected, None)
+
+tests/test_categorize.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"category":"software","merchant":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","confidence":50}'
+
+    def check_response(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+        """依題目步驟 2–9 驗證一次原始回應。
+        通過回 ({"category", "merchant"(T-正規化或 None), "confidence"}, None)；失敗回 (None, 失敗代碼)。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:10: NotImplementedError
+_ test_fallback_category[\u6771\u4eac\u51fa\u5dee \u8a08\u7a0b\u8eca \u7fbd\u7530\u2192\u98ef\u5e97-transport] _
+
+desc = '東京出差 計程車 羽田→飯店', cat = 'transport'
+
+    @pytest.mark.parametrize("desc,cat", [
+        ("東京出差 計程車 羽田→飯店", "transport"),   # transport 排在 lodging 前
+        ("飯店早餐", "lodging"),
+        ("ＴＡＸＩ to airport", "transport"),          # NFKC + 小寫
+        ("Uber Eats lunch", "transport"),
+        ("Team LUNCH", "meal"),
+        ("研發部聚餐", "meal"),
+        ("年度 License 續約", "software"),
+        ("SaaS subscription", "software"),
+        ("影印紙", "office"),
+        ("碳粉匣 x2", "office"),
+        ("停車費", "other"),
+        ("", "other"),
+    ])
+    def test_fallback_category(desc, cat):
+>       assert fallback_category(desc) == cat
+
+tests/test_categorize.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+description = '東京出差 計程車 羽田→飯店'
+
+    def fallback_category(description: str) -> str:
+        """規則分類：T-正規化、ASCII 轉小寫後依關鍵字表由上到下比對。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:15: NotImplementedError
+___________ test_fallback_category[\u98ef\u5e97\u65e9\u9910-lodging] ___________
+
+desc = '飯店早餐', cat = 'lodging'
+
+    @pytest.mark.parametrize("desc,cat", [
+        ("東京出差 計程車 羽田→飯店", "transport"),   # transport 排在 lodging 前
+        ("飯店早餐", "lodging"),
+        ("ＴＡＸＩ to airport", "transport"),          # NFKC + 小寫
+        ("Uber Eats lunch", "transport"),
+        ("Team LUNCH", "meal"),
+        ("研發部聚餐", "meal"),
+        ("年度 License 續約", "software"),
+        ("SaaS subscription", "software"),
+        ("影印紙", "office"),
+        ("碳粉匣 x2", "office"),
+        ("停車費", "other"),
+        ("", "other"),
+    ])
+    def test_fallback_category(desc, cat):
+>       assert fallback_category(desc) == cat
+
+tests/test_categorize.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+description = '飯店早餐'
+
+    def fallback_category(description: str) -> str:
+        """規則分類：T-正規化、ASCII 轉小寫後依關鍵字表由上到下比對。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:15: NotImplementedError
+____ test_fallback_category[\uff34\uff21\uff38\uff29 to airport-transport] _____
+
+desc = 'ＴＡＸＩ to airport', cat = 'transport'
+
+    @pytest.mark.parametrize("desc,cat", [
+        ("東京出差 計程車 羽田→飯店", "transport"),   # transport 排在 lodging 前
+        ("飯店早餐", "lodging"),
+        ("ＴＡＸＩ to airport", "transport"),          # NFKC + 小寫
+        ("Uber Eats lunch", "transport"),
+        ("Team LUNCH", "meal"),
+        ("研發部聚餐", "meal"),
+        ("年度 License 續約", "software"),
+        ("SaaS subscription", "software"),
+        ("影印紙", "office"),
+        ("碳粉匣 x2", "office"),
+        ("停車費", "other"),
+        ("", "other"),
+    ])
+    def test_fallback_category(desc, cat):
+>       assert fallback_category(desc) == cat
+
+tests/test_categorize.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+description = 'ＴＡＸＩ to airport'
+
+    def fallback_category(description: str) -> str:
+        """規則分類：T-正規化、ASCII 轉小寫後依關鍵字表由上到下比對。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:15: NotImplementedError
+______________ test_fallback_category[Uber Eats lunch-transport] _______________
+
+desc = 'Uber Eats lunch', cat = 'transport'
+
+    @pytest.mark.parametrize("desc,cat", [
+        ("東京出差 計程車 羽田→飯店", "transport"),   # transport 排在 lodging 前
+        ("飯店早餐", "lodging"),
+        ("ＴＡＸＩ to airport", "transport"),          # NFKC + 小寫
+        ("Uber Eats lunch", "transport"),
+        ("Team LUNCH", "meal"),
+        ("研發部聚餐", "meal"),
+        ("年度 License 續約", "software"),
+        ("SaaS subscription", "software"),
+        ("影印紙", "office"),
+        ("碳粉匣 x2", "office"),
+        ("停車費", "other"),
+        ("", "other"),
+    ])
+    def test_fallback_category(desc, cat):
+>       assert fallback_category(desc) == cat
+
+tests/test_categorize.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+description = 'Uber Eats lunch'
+
+    def fallback_category(description: str) -> str:
+        """規則分類：T-正規化、ASCII 轉小寫後依關鍵字表由上到下比對。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:15: NotImplementedError
+___________________ test_fallback_category[Team LUNCH-meal] ____________________
+
+desc = 'Team LUNCH', cat = 'meal'
+
+    @pytest.mark.parametrize("desc,cat", [
+        ("東京出差 計程車 羽田→飯店", "transport"),   # transport 排在 lodging 前
+        ("飯店早餐", "lodging"),
+        ("ＴＡＸＩ to airport", "transport"),          # NFKC + 小寫
+        ("Uber Eats lunch", "transport"),
+        ("Team LUNCH", "meal"),
+        ("研發部聚餐", "meal"),
+        ("年度 License 續約", "software"),
+        ("SaaS subscription", "software"),
+        ("影印紙", "office"),
+        ("碳粉匣 x2", "office"),
+        ("停車費", "other"),
+        ("", "other"),
+    ])
+    def test_fallback_category(desc, cat):
+>       assert fallback_category(desc) == cat
+
+tests/test_categorize.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+description = 'Team LUNCH'
+
+    def fallback_category(description: str) -> str:
+        """規則分類：T-正規化、ASCII 轉小寫後依關鍵字表由上到下比對。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:15: NotImplementedError
+_________ test_fallback_category[\u7814\u767c\u90e8\u805a\u9910-meal] __________
+
+desc = '研發部聚餐', cat = 'meal'
+
+    @pytest.mark.parametrize("desc,cat", [
+        ("東京出差 計程車 羽田→飯店", "transport"),   # transport 排在 lodging 前
+        ("飯店早餐", "lodging"),
+        ("ＴＡＸＩ to airport", "transport"),          # NFKC + 小寫
+        ("Uber Eats lunch", "transport"),
+        ("Team LUNCH", "meal"),
+        ("研發部聚餐", "meal"),
+        ("年度 License 續約", "software"),
+        ("SaaS subscription", "software"),
+        ("影印紙", "office"),
+        ("碳粉匣 x2", "office"),
+        ("停車費", "other"),
+        ("", "other"),
+    ])
+    def test_fallback_category(desc, cat):
+>       assert fallback_category(desc) == cat
+
+tests/test_categorize.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+description = '研發部聚餐'
+
+    def fallback_category(description: str) -> str:
+        """規則分類：T-正規化、ASCII 轉小寫後依關鍵字表由上到下比對。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:15: NotImplementedError
+______ test_fallback_category[\u5e74\u5ea6 License \u7e8c\u7d04-software] ______
+
+desc = '年度 License 續約', cat = 'software'
+
+    @pytest.mark.parametrize("desc,cat", [
+        ("東京出差 計程車 羽田→飯店", "transport"),   # transport 排在 lodging 前
+        ("飯店早餐", "lodging"),
+        ("ＴＡＸＩ to airport", "transport"),          # NFKC + 小寫
+        ("Uber Eats lunch", "transport"),
+        ("Team LUNCH", "meal"),
+        ("研發部聚餐", "meal"),
+        ("年度 License 續約", "software"),
+        ("SaaS subscription", "software"),
+        ("影印紙", "office"),
+        ("碳粉匣 x2", "office"),
+        ("停車費", "other"),
+        ("", "other"),
+    ])
+    def test_fallback_category(desc, cat):
+>       assert fallback_category(desc) == cat
+
+tests/test_categorize.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+description = '年度 License 續約'
+
+    def fallback_category(description: str) -> str:
+        """規則分類：T-正規化、ASCII 轉小寫後依關鍵字表由上到下比對。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:15: NotImplementedError
+______________ test_fallback_category[SaaS subscription-software] ______________
+
+desc = 'SaaS subscription', cat = 'software'
+
+    @pytest.mark.parametrize("desc,cat", [
+        ("東京出差 計程車 羽田→飯店", "transport"),   # transport 排在 lodging 前
+        ("飯店早餐", "lodging"),
+        ("ＴＡＸＩ to airport", "transport"),          # NFKC + 小寫
+        ("Uber Eats lunch", "transport"),
+        ("Team LUNCH", "meal"),
+        ("研發部聚餐", "meal"),
+        ("年度 License 續約", "software"),
+        ("SaaS subscription", "software"),
+        ("影印紙", "office"),
+        ("碳粉匣 x2", "office"),
+        ("停車費", "other"),
+        ("", "other"),
+    ])
+    def test_fallback_category(desc, cat):
+>       assert fallback_category(desc) == cat
+
+tests/test_categorize.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+description = 'SaaS subscription'
+
+    def fallback_category(description: str) -> str:
+        """規則分類：T-正規化、ASCII 轉小寫後依關鍵字表由上到下比對。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:15: NotImplementedError
+______________ test_fallback_category[\u5f71\u5370\u7d19-office] _______________
+
+desc = '影印紙', cat = 'office'
+
+    @pytest.mark.parametrize("desc,cat", [
+        ("東京出差 計程車 羽田→飯店", "transport"),   # transport 排在 lodging 前
+        ("飯店早餐", "lodging"),
+        ("ＴＡＸＩ to airport", "transport"),          # NFKC + 小寫
+        ("Uber Eats lunch", "transport"),
+        ("Team LUNCH", "meal"),
+        ("研發部聚餐", "meal"),
+        ("年度 License 續約", "software"),
+        ("SaaS subscription", "software"),
+        ("影印紙", "office"),
+        ("碳粉匣 x2", "office"),
+        ("停車費", "other"),
+        ("", "other"),
+    ])
+    def test_fallback_category(desc, cat):
+>       assert fallback_category(desc) == cat
+
+tests/test_categorize.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+description = '影印紙'
+
+    def fallback_category(description: str) -> str:
+        """規則分類：T-正規化、ASCII 轉小寫後依關鍵字表由上到下比對。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:15: NotImplementedError
+_____________ test_fallback_category[\u78b3\u7c89\u5323 x2-office] _____________
+
+desc = '碳粉匣 x2', cat = 'office'
+
+    @pytest.mark.parametrize("desc,cat", [
+        ("東京出差 計程車 羽田→飯店", "transport"),   # transport 排在 lodging 前
+        ("飯店早餐", "lodging"),
+        ("ＴＡＸＩ to airport", "transport"),          # NFKC + 小寫
+        ("Uber Eats lunch", "transport"),
+        ("Team LUNCH", "meal"),
+        ("研發部聚餐", "meal"),
+        ("年度 License 續約", "software"),
+        ("SaaS subscription", "software"),
+        ("影印紙", "office"),
+        ("碳粉匣 x2", "office"),
+        ("停車費", "other"),
+        ("", "other"),
+    ])
+    def test_fallback_category(desc, cat):
+>       assert fallback_category(desc) == cat
+
+tests/test_categorize.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+description = '碳粉匣 x2'
+
+    def fallback_category(description: str) -> str:
+        """規則分類：T-正規化、ASCII 轉小寫後依關鍵字表由上到下比對。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:15: NotImplementedError
+_______________ test_fallback_category[\u505c\u8eca\u8cbb-other] _______________
+
+desc = '停車費', cat = 'other'
+
+    @pytest.mark.parametrize("desc,cat", [
+        ("東京出差 計程車 羽田→飯店", "transport"),   # transport 排在 lodging 前
+        ("飯店早餐", "lodging"),
+        ("ＴＡＸＩ to airport", "transport"),          # NFKC + 小寫
+        ("Uber Eats lunch", "transport"),
+        ("Team LUNCH", "meal"),
+        ("研發部聚餐", "meal"),
+        ("年度 License 續約", "software"),
+        ("SaaS subscription", "software"),
+        ("影印紙", "office"),
+        ("碳粉匣 x2", "office"),
+        ("停車費", "other"),
+        ("", "other"),
+    ])
+    def test_fallback_category(desc, cat):
+>       assert fallback_category(desc) == cat
+
+tests/test_categorize.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+description = '停車費'
+
+    def fallback_category(description: str) -> str:
+        """規則分類：T-正規化、ASCII 轉小寫後依關鍵字表由上到下比對。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:15: NotImplementedError
+________________________ test_fallback_category[-other] ________________________
+
+desc = '', cat = 'other'
+
+    @pytest.mark.parametrize("desc,cat", [
+        ("東京出差 計程車 羽田→飯店", "transport"),   # transport 排在 lodging 前
+        ("飯店早餐", "lodging"),
+        ("ＴＡＸＩ to airport", "transport"),          # NFKC + 小寫
+        ("Uber Eats lunch", "transport"),
+        ("Team LUNCH", "meal"),
+        ("研發部聚餐", "meal"),
+        ("年度 License 續約", "software"),
+        ("SaaS subscription", "software"),
+        ("影印紙", "office"),
+        ("碳粉匣 x2", "office"),
+        ("停車費", "other"),
+        ("", "other"),
+    ])
+    def test_fallback_category(desc, cat):
+>       assert fallback_category(desc) == cat
+
+tests/test_categorize.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+description = ''
+
+    def fallback_category(description: str) -> str:
+        """規則分類：T-正規化、ASCII 轉小寫後依關鍵字表由上到下比對。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+expense/classify.py:15: NotImplementedError
+=========================== short test summary info ============================
+FAILED tests/test_categorize.py::test_official_mock_exact - AssertionError: T...
+FAILED tests/test_categorize.py::test_extra_mock_six_cases - AssertionError: ...
+FAILED tests/test_categorize.py::test_all_llm_success_exit_0_and_sorted - Ass...
+FAILED tests/test_categorize.py::test_mock_key_exact_match_and_reproducible
+FAILED tests/test_categorize.py::test_zero_effective_writes_empty_file - asse...
+FAILED tests/test_categorize.py::test_out_overwritten - assert 1 == 5
+FAILED tests/test_categorize.py::test_llm_config_missing_exit_4 - AssertionEr...
+FAILED tests/test_categorize.py::test_mock_invalid[{] - AssertionError: NotIm...
+FAILED tests/test_categorize.py::test_mock_invalid[[]] - AssertionError: NotI...
+FAILED tests/test_categorize.py::test_mock_invalid[{"C0001":"x"}] - Assertion...
+FAILED tests/test_categorize.py::test_mock_invalid[{"C0001":[1]}] - Assertion...
+FAILED tests/test_categorize.py::test_mock_invalid[{"C0001":[["a"]]}] - Asser...
+FAILED tests/test_categorize.py::test_mock_invalid[{"C0001":[],"C0001":[]}]
+FAILED tests/test_categorize.py::test_mock_invalid[\xff] - AssertionError: No...
+FAILED tests/test_categorize.py::test_mock_file_not_found - AssertionError: N...
+FAILED tests/test_categorize.py::test_mock_valid_shapes - AssertionError: Tra...
+FAILED tests/test_categorize.py::test_check_order_input_then_llm_then_output
+FAILED tests/test_categorize.py::test_output_is_directory - AssertionError: N...
+FAILED tests/test_categorize.py::test_exit_4_does_not_touch_existing_out - As...
+FAILED tests/test_categorize.py::test_out_must_not_overwrite_input - Assertio...
+FAILED tests/test_categorize.py::test_real_mode_connection_error_falls_back_without_network
+FAILED tests/test_categorize.py::test_check_response_failures[hello-NOT_JSON]
+FAILED tests/test_categorize.py::test_check_response_failures[-NOT_JSON] - No...
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"meal","merchant":null,"confidence":NaN}-NOT_JSON]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"meal","category":"meal","merchant":null,"confidence":1}-NOT_JSON]
+FAILED tests/test_categorize.py::test_check_response_failures[```json\n{"category":"meal","merchant":"x","confidence":90}-NOT_JSON]
+FAILED tests/test_categorize.py::test_check_response_failures[```{"category":"meal","merchant":"x","confidence":90}```-NOT_JSON]
+FAILED tests/test_categorize.py::test_check_response_failures[```js\n{"category":"meal","merchant":"x","confidence":90}\n```-NOT_JSON]
+FAILED tests/test_categorize.py::test_check_response_failures[```json\n```-NOT_JSON]
+FAILED tests/test_categorize.py::test_check_response_failures[```json\n{"category":"meal","merchant":"x","confidence":90}\n```\nmore-NOT_JSON]
+FAILED tests/test_categorize.py::test_check_response_failures[[1,2]-SCHEMA_NOT_OBJECT]
+FAILED tests/test_categorize.py::test_check_response_failures["meal"-SCHEMA_NOT_OBJECT]
+FAILED tests/test_categorize.py::test_check_response_failures[null-SCHEMA_NOT_OBJECT]
+FAILED tests/test_categorize.py::test_check_response_failures[```json\n[1]\n```-SCHEMA_NOT_OBJECT]
+FAILED tests/test_categorize.py::test_check_response_failures[{}-SCHEMA_MISSING:category]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"meal","confidence":1}-SCHEMA_MISSING:merchant]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"meal","merchant":null}-SCHEMA_MISSING:confidence]
+FAILED tests/test_categorize.py::test_check_response_failures[{"merchant":null,"confidence":1,"zz":1}-SCHEMA_MISSING:category]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"meal","merchant":null,"confidence":1,"zz":1,"Ab":2,"aa":3}-SCHEMA_EXTRA:Ab]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"Meal","merchant":null,"confidence":1}-SCHEMA_INVALID:category]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"approved","merchant":null,"confidence":1}-SCHEMA_INVALID:category]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":["meal"],"merchant":null,"confidence":1}-SCHEMA_INVALID:category]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"meal","merchant":"","confidence":1}-SCHEMA_INVALID:merchant]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"meal","merchant":" \\u3000 ","confidence":1}-SCHEMA_INVALID:merchant]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"meal","merchant":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","confidence":1}-SCHEMA_INVALID:merchant]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"meal","merchant":5,"confidence":1}-SCHEMA_INVALID:merchant]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"meal","merchant":"x","confidence":"90"}-SCHEMA_INVALID:confidence]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"meal","merchant":"x","confidence":90.0}-SCHEMA_INVALID:confidence]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"meal","merchant":"x","confidence":9e1}-SCHEMA_INVALID:confidence]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"meal","merchant":"x","confidence":true}-SCHEMA_INVALID:confidence]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"meal","merchant":"x","confidence":-1}-SCHEMA_INVALID:confidence]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"meal","merchant":"x","confidence":101}-SCHEMA_INVALID:confidence]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"x","merchant":5,"confidence":101}-SCHEMA_INVALID:category]
+FAILED tests/test_categorize.py::test_check_response_failures[{"category":"meal","merchant":5,"confidence":101}-SCHEMA_INVALID:merchant]
+FAILED tests/test_categorize.py::test_check_response_success[{"category":"meal","merchant":"x","confidence":90}-expected0]
+FAILED tests/test_categorize.py::test_check_response_success[  \n{"category":"meal","merchant":"x","confidence":90}\n -expected1]
+FAILED tests/test_categorize.py::test_check_response_success[```json\n{"category":"meal","merchant":"x","confidence":90}\n```-expected2]
+FAILED tests/test_categorize.py::test_check_response_success[  ```JSON  \n{"category":"meal","merchant":"x","confidence":90}\n  ```  -expected3]
+FAILED tests/test_categorize.py::test_check_response_success[```\n{\n"category":"office",\n"merchant":null,\n"confidence":0}\n```-expected4]
+FAILED tests/test_categorize.py::test_check_response_success[{"confidence":100,"merchant":"  \uff2c\uff4f\uff4e\uff44\uff4f\uff4e\u3000\uff23\uff41\uff42 ","category":"transport"}-expected5]
+FAILED tests/test_categorize.py::test_check_response_success[{"category":"software","merchant":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","confidence":50}-expected6]
+FAILED tests/test_categorize.py::test_fallback_category[\u6771\u4eac\u51fa\u5dee \u8a08\u7a0b\u8eca \u7fbd\u7530\u2192\u98ef\u5e97-transport]
+FAILED tests/test_categorize.py::test_fallback_category[\u98ef\u5e97\u65e9\u9910-lodging]
+FAILED tests/test_categorize.py::test_fallback_category[\uff34\uff21\uff38\uff29 to airport-transport]
+FAILED tests/test_categorize.py::test_fallback_category[Uber Eats lunch-transport]
+FAILED tests/test_categorize.py::test_fallback_category[Team LUNCH-meal] - No...
+FAILED tests/test_categorize.py::test_fallback_category[\u7814\u767c\u90e8\u805a\u9910-meal]
+FAILED tests/test_categorize.py::test_fallback_category[\u5e74\u5ea6 License \u7e8c\u7d04-software]
+FAILED tests/test_categorize.py::test_fallback_category[SaaS subscription-software]
+FAILED tests/test_categorize.py::test_fallback_category[\u5f71\u5370\u7d19-office]
+FAILED tests/test_categorize.py::test_fallback_category[\u78b3\u7c89\u5323 x2-office]
+FAILED tests/test_categorize.py::test_fallback_category[\u505c\u8eca\u8cbb-other]
+FAILED tests/test_categorize.py::test_fallback_category[-other] - NotImplemen...
+73 failed, 1 deselected in 0.95s
