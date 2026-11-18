@@ -214,7 +214,7 @@ EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock/extra-mock.json .venv/bin/python -m expe
 | B1 | 網頁介面 `GET /` | 完成 | `tests/test_web.py`；瀏覽器實測：成功表格、400／422 顯示狀態碼與 `error`／`details`、`<img onerror>` 與 `<script>` 只以純文字顯示 |
 | B2 | `categorize --cache-dir <目錄>` | 完成 | `tests/test_bonus.py`（`test_cache_*`）；見下方實測 |
 | B3 | `categorize --workers <N>`（1–16） | 完成 | `tests/test_bonus.py`（`test_workers_*`）；`--workers 16` 輸出與 `sample-output/` 逐位元組相同 |
-| B4 | 大檔串流 | （待填） | `scripts/bench_big.py` |
+| B4 | 大檔串流 | 完成 | `scripts/bench_big.py`：100 萬行／332 MB → 28.8 秒、峰值 RSS 117 MB；另測 100 萬行／327 MB、99 萬筆被拒 → 28.3 秒、35 MB（macOS，`/usr/bin/time -l`） |
 | B5 | 容器化 | 已附 Dockerfile，**本機沒有 Docker，未實際 build／run** | 以 Dockerfile 會複製的檔案在空目錄模擬容器指令，`GET /health` 回 200 |
 
 **B1**：`serve` 啟動後用瀏覽器開 `http://127.0.0.1:<port>/`。貼上申請 JSON、選填 Idempotency-Key、送出。所有文字都用 `textContent` 建 DOM，不用 `innerHTML`。
@@ -228,6 +228,12 @@ EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock-llm.json .venv/bin/python -m expense cat
 第一次 `"llm_calls":16`，第二次 `"llm_calls":6`（8 筆 llm 結果命中；C0010、C0015 是 fallback 不快取，各再呼叫 3 次），兩次輸出檔逐位元組相同，stdout 只差 `llm_calls`。
 
 **B3**：`ThreadPoolExecutor` 平行處理，結果依 claim_id 順序收集後才寫檔；mock 每個 claim_id 各自計位置並有鎖，所以任何 N 的結果都和 N=1 相同。
+
+**B4**：逐行讀 binary；自身有效的 `claim_id` 最多 10,000 種（`^C\d{4}$`），去重時每個 claim_id 只保留目前最大版本的那一組（其餘成員只存行號與內容雜湊）；被拒紀錄當下序列化寫進暫存檔，最後依行號與去重結果合併、串流寫到 stdout。
+
+```bash
+.venv/bin/python scripts/bench_big.py "$(mktemp -d)" 1000000
+```
 
 **B5**：
 

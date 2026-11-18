@@ -40,6 +40,7 @@ def _prepare_output(path, inputs):
 def run_categorize(options):
     paths = [options[key] for key in ("expenses", "employees", "rates")]
     validation = load_all(*paths)
+    validation.close()
     llm = make_llm(os.environ)
     if os.environ.get("EXPENSE_LLM") == "mock":
         paths.append(os.environ["EXPENSE_MOCK_FILE"])

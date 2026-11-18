@@ -28,7 +28,11 @@ def main(argv):
             summary, exit_code = run_audit(options)
         elif command == "validate":
             result = load_all(options["expenses"], options["employees"], options["rates"])
-            summary, exit_code = result.summary(), result.exit_code
+            try:
+                result.write_summary(sys.stdout.buffer)
+                return result.exit_code
+            finally:
+                result.close()
         else:
             raise ExpenseError("INTERNAL", 1, "not implemented")
         output = (dumps(summary) + "\n").encode("utf-8")

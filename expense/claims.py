@@ -1,9 +1,10 @@
-"""Single-record and cross-file validation, followed by batch deduplication."""
+"""Single-record and cross-file validation, followed by streaming deduplication."""
 
-from collections import defaultdict
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from decimal import Decimal
+from hashlib import blake2b
+from sys import intern
 from typing import Optional
 from zoneinfo import ZoneInfo
 
@@ -25,6 +26,8 @@ _PATTERNS = {"claim_id": CLAIM_ID, "employee_id": EMPLOYEE_ID,
 
 @dataclass
 class Claim:
+    __slots__ = FIELDS + ("employee", "rate", "amount_text", "submitted_at_text", "line")
+
     claim_id: str
     rev: int
     employee_id: str
@@ -38,10 +41,18 @@ class Claim:
     rate: Decimal
     amount_text: str
     submitted_at_text: str
-    line: int = 0
+    line: int
 
     def content_key(self):
         return tuple(getattr(self, field) for field in FIELDS)
+
+    def content_digest(self):
+        # Decimal repr preserves trailing zeroes, although equality does not.
+        # Timestamp offsets likewise must not distinguish the same instant.
+        key = list(self.content_key())
+        key[4] = self.submitted_at.astimezone(timezone.utc).isoformat()
+        key[5] = str(self.amount.normalize())
+        return blake2b(repr(tuple(key)).encode("utf-8"), digest_size=16).digest()
 
 
 def _error_key(error):
@@ -125,44 +136,81 @@ def check_claim(obj, employees, rates):
             errors.append("SUBMITTED_BEFORE_SPENT")
     if errors:
         return None, errors
-    return Claim(employee=employee, rate=rate, **values), []
+    return Claim(employee=employee, rate=rate, line=0, **values), []
+
+
+class Group:
+    """Keep one full claim and compact peers at the current highest revision."""
+
+    __slots__ = ("rev", "first", "digest", "members")
+
+    def __init__(self, claim):
+        self.rev = claim.rev
+        self.first = claim
+        self.digest = None
+        self.members = []
+
+
+class ClaimGroups:
+    def __init__(self):
+        self.groups = {}
+        self.rejected = []
+
+    def _reject_group(self, group, code):
+        claim = group.first
+        self.rejected.append((claim.line, claim.claim_id, code))
+        # Release each digest as its rejection is added, avoiding two full
+        # representations of a large same-revision group at finalization.
+        while group.members:
+            line, _ = group.members.pop()
+            self.rejected.append((line, claim.claim_id, code))
+
+    def add(self, claim):
+        claim.claim_id = intern(claim.claim_id)
+        group = self.groups.get(claim.claim_id)
+        if group is None:
+            self.groups[claim.claim_id] = Group(claim)
+        elif claim.rev > group.rev:
+            self._reject_group(group, "SUPERSEDED")
+            self.groups[claim.claim_id] = Group(claim)
+        elif claim.rev < group.rev:
+            self.rejected.append((claim.line, claim.claim_id, "SUPERSEDED"))
+        else:
+            if group.digest is None:
+                group.digest = group.first.content_digest()
+            group.members.append((claim.line, claim.content_digest()))
+
+    def finish(self):
+        """Consume the groups and return winners and compact rejection tuples."""
+        winners = []
+        while self.groups:
+            _, group = self.groups.popitem()
+            if any(digest != group.digest for _, digest in group.members):
+                self._reject_group(group, "REVISION_CONFLICT")
+            else:
+                winners.append(group.first)
+                while group.members:
+                    line, _ = group.members.pop()
+                    self.rejected.append((line, group.first.claim_id, "DUPLICATE_REVISION"))
+        effective = []
+        receipts = set()
+        for claim in sorted(winners, key=lambda claim: claim.line):
+            key = (claim.employee_id, claim.receipt_no)
+            if claim.receipt_no is not None and key in receipts:
+                self.rejected.append((claim.line, claim.claim_id, "DUPLICATE_RECEIPT"))
+            else:
+                effective.append(claim)
+                if claim.receipt_no is not None:
+                    receipts.add(key)
+        self.rejected.sort(key=lambda item: item[0])
+        return effective, self.rejected
 
 
 def deduplicate(claims):
-    """Return effective claims in line order and rejected batch records."""
-    groups = defaultdict(list)
-    for claim in claims:
-        groups[claim.claim_id].append(claim)
-    rejected = []
-
-    def reject(claim, code):
-        rejected.append({"line": claim.line, "claim_id": claim.claim_id, "errors": [code]})
-
-    version_winners = []
-    for group in groups.values():
-        highest = max(claim.rev for claim in group)
-        latest = []
-        for claim in group:
-            if claim.rev < highest:
-                reject(claim, "SUPERSEDED")
-            else:
-                latest.append(claim)
-        latest.sort(key=lambda claim: claim.line)
-        if any(claim.content_key() != latest[0].content_key() for claim in latest[1:]):
-            for claim in latest:
-                reject(claim, "REVISION_CONFLICT")
-        else:
-            version_winners.append(latest[0])
-            for claim in latest[1:]:
-                reject(claim, "DUPLICATE_REVISION")
-    effective = []
-    receipts = set()
-    for claim in sorted(version_winners, key=lambda claim: claim.line):
-        key = (claim.employee_id, claim.receipt_no)
-        if claim.receipt_no is not None and key in receipts:
-            reject(claim, "DUPLICATE_RECEIPT")
-        else:
-            effective.append(claim)
-            if claim.receipt_no is not None:
-                receipts.add(key)
-    return effective, sorted(rejected, key=lambda item: item["line"])
+    """Compatibility helper; production loading feeds ClaimGroups directly."""
+    groups = ClaimGroups()
+    for claim in sorted(claims, key=lambda claim: claim.line):
+        groups.add(claim)
+    effective, rejected = groups.finish()
+    return effective, [{"line": line, "claim_id": claim_id, "errors": [code]}
+                       for line, claim_id, code in rejected]

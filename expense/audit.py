@@ -139,5 +139,6 @@ def run_audit(options):
 
     validation = load_all(options["expenses"], options["employees"], options["rates"],
                           preflight=preflight)
+    validation.close()
     report = build_report(validation.effective, categories)
     return report, 6 if report["violations"] else 0
