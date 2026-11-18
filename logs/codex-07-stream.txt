@@ -1,0 +1,2627 @@
+2026-11-18T11:32:01.644790Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-11-18T11:32:01.667274Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+OpenAI Codex v0.169.0
+--------
+workdir: /Users/tateru/Desktop/光寶
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a1ee6d-8271-71d2-946d-7b89d72998b8
+--------
+user
+# Codex 任務單 07：第一次驗收抓到的問題
+
+## 要讓哪些測試變綠
+
+- `tests/test_validate.py::test_non_string_claim_id_echoed_as_original_json`
+- `tests/test_common.py::test_usage_errors_exit_2`（新增 `--host ""` 那組）
+- `tests/test_serve.py` 的 `test_not_found[GET-//health]`、`test_not_found[POST-//v1/categorize]`、`test_restart_same_port_after_requests`、`test_host_all_interfaces_starts_fast`（綁 port，你的沙箱跑不了，Claude 在外面跑；請照下面設計寫）
+- 其他測試維持全綠：`.venv/bin/python -m pytest -q --ignore=tests/test_serve.py --ignore=tests/test_web.py`
+
+## 問題與修法（照做）
+
+1. **浮點數 claim_id 讓 validate 崩潰**（`ERROR INTERNAL: Object of type Decimal is not JSON serializable`）。題目：claim_id「原值存在但不是字串時，照填原 JSON 值」。
+   - `expense/jsonparse.py`：`parse_float` 改成回傳 `class JSONNumber(Decimal)` 的實例，額外保存原始 token 文字（`parse_float` 收到的就是原始字串，例如 `"1e5"`、`"-0.0"`）。它仍是 Decimal 子類，所以 `type(v) is int` 型別檢查不受影響。
+   - `expense/jsonout.py`：`dumps` 遇到 `JSONNumber`（含巢狀在 list／dict 裡）要原樣輸出原始文字。做法：自己寫一個遞迴序列化，或先把物件轉換後用 `json.JSONEncoder` 搭配佔位字串替換——**最簡單可靠：自己寫遞迴 `dumps`**：dict → `{` + `,`.join(json.dumps(k, ensure_ascii=False) + ":" + dumps(v)) + `}`；list 同理；JSONNumber → 原始文字；其餘用 `json.dumps(v, ensure_ascii=False)`。注意 bool 要在 int 之前判斷（json.dumps 本來就對）。輸出必須和現有測試逐位元組相同。
+2. **serve 停掉後馬上重啟同一埠失敗**（TIME_WAIT）：`expense/server.py` 的 `allow_reuse_address = True`。SO_REUSEADDR 在 macOS／Linux 都**不會**讓第二個程序綁到正在 listen 的埠（那是 SO_REUSEPORT），所以 `test_serve_port_unavailable` 仍會正確失敗。不要設 SO_REUSEPORT。
+3. **`--host 0.0.0.0` 啟動慢約 5 秒**：`HTTPServer.server_bind` 會呼叫 `socket.getfqdn(host)` 反查。在 `ExpenseHTTPServer` 覆寫 `server_bind`：呼叫 `socketserver.TCPServer.server_bind(self)`，再設 `self.server_name = host`、`self.server_port = port`（不做 getfqdn）。
+4. **`GET //health` 回 200**：Python 3.9 的 `BaseHTTPRequestHandler.parse_request` 會把開頭的多個 `/` 收成一個。路由要用**原始請求列**的路徑：`self.requestline.split(" ")[1]`（若取不到就退回 `self.path`），再去掉 `?` 之後的 query 做完全比對。
+5. **`--host ""`**：`expense/args.py` 對 `--host` 的值做 T-正規化前的檢查：空字串或只有空白 → USAGE。
+6. **非法請求列（例如 `GARBAGE`）回 Python 預設 HTML 400**：在 handler 覆寫 `send_error(code, message=None, explain=None)`，改回 JSON：`Content-Type: application/json; charset=utf-8`、body `dumps({"error": "BAD_REQUEST", "details": []})`，狀態碼沿用 code（若 code ≥ 500 改 400，任何情況都不得回 5xx）。`Connection: close`。
+
+## 可以改／不准改
+
+- 可以改：`expense/` 底下任何檔案
+- 不准改：`tests/`、`data/`、`mock/`、`sample-output/`、根目錄資料檔、`requirements.txt`、`pytest.ini`、`README.md`、`scripts/`
+- 只用標準庫；相容 Python 3.9
+
+## 完成條件
+
+```bash
+.venv/bin/python -m pytest -q --ignore=tests/test_serve.py --ignore=tests/test_web.py
+```
+
+全綠（`tests/test_web.py`、`tests/test_bonus.py` 的 B1／B2 紅燈是之後任務的，**不用管 test_bonus.py 的失敗**，只要你沒讓原本綠的變紅）。一律用 `.venv/bin/python`。
+
+不要 commit，完成後回報改了哪些檔案與測試輸出。
+
+2026-11-18T11:32:06.819608Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-11-18T11:32:12.636854Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+codex
+我會先檢查現有實作與專案規範，依照六項指定修法修改 `expense/`，再用 `.venv/bin/python` 執行指定測試；綁埠測試留給外部驗證。
+
+exec
+/bin/zsh -lc "pwd; rg --files -g AGENTS.md -g '"'!data/**'"' -g '"'!mock/**'"' -g '"'!sample-output/**'"' -g '"'!node_modules/**'"' -g '"'!*lock*'"' -g '"'!*.csv'"' -g '"'!*.json'"' -g '"'!*.jsonl'"' -g '"'!*.xlsx'"' -g '"'!*.pdf'"' -g '"'!*.png'"' -g '"'!*.jpg'"' -g '"'!*.jpeg'"' . expense tests .agents .codex 2>/dev/null" in /Users/tateru/Desktop/光寶
+ exited 2 in 0ms:
+/Users/tateru/Desktop/光寶
+
+exec
+/bin/zsh -lc 'git status --short' in /Users/tateru/Desktop/光寶
+ succeeded in 0ms:
+?? logs/codex-01-stream.txt
+?? logs/codex-02-stream.txt
+?? logs/codex-03-stream.txt
+?? logs/codex-04-fix-stream.txt
+?? logs/codex-04-stream.txt
+?? logs/codex-07-stream.txt
+?? logs/codex-07.md
+
+2026-11-18T11:32:18.987511Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+exec
+/bin/zsh -lc "rg --files -g AGENTS.md -g '"'!logs/**'"' -g '"'!.venv/**'"' -g '"'!.git/**'"' /Users/tateru/Desktop /Users/tateru/.codex 2>/dev/null" in /Users/tateru/Desktop/光寶
+ exited 1 in 0ms:
+exec
+/bin/zsh -lc "ls -la; rg --files expense tests; sed -n '1,240p' expense/jsonparse.py; sed -n '1,240p' expense/jsonout.py; sed -n '1,300p' expense/args.py; sed -n '1,340p' expense/server.py" in /Users/tateru/Desktop/光寶
+ succeeded in 0ms:
+total 176
+drwxr-xr-x@ 29 tateru  staff    928 Nov 18 19:17 .
+drwx------@ 16 tateru  staff    512 Nov 17 20:57 ..
+-rw-------@  1 tateru  staff    646 Nov 18 18:50 .env
+-rw-r--r--@  1 tateru  staff    304 Nov 18 19:02 .env.example
+drwxr-xr-x@ 12 tateru  staff    384 Nov 18 19:32 .git
+-rw-r--r--@  1 tateru  staff     74 Nov 17 21:38 .gitignore
+drwxr-xr-x@  6 tateru  staff    192 Nov 18 18:53 .pytest_cache
+drwxr-xr-x@  6 tateru  staff    192 Nov 17 21:12 .venv
+-rw-r--r--@  1 tateru  staff  10600 Nov 17 22:47 CLAUDE.md
+-rw-r--r--@  1 tateru  staff  15972 Nov 18 19:32 README.md
+drwxr-xr-x@  3 tateru  staff     96 Nov 18 18:23 data
+drwxr-xr-x@  4 tateru  staff    128 Nov 18 19:17 dist
+-rw-r--r--@  1 tateru  staff    433 Nov 18 18:53 employees.csv
+drwxr-xr-x@ 21 tateru  staff    672 Nov 18 19:12 expense
+-rw-r--r--@  1 tateru  staff   5113 Nov 18 18:53 expenses.jsonl
+drwxr-xr-x@ 11 tateru  staff    352 Nov 18 19:31 handoff
+drwxr-xr-x@ 27 tateru  staff    864 Nov 18 19:31 logs
+drwxr-xr-x@  4 tateru  staff    128 Nov 18 18:54 mock
+-rw-r--r--@  1 tateru  staff   1452 Nov 18 18:53 mock-llm.json
+-rwxr-xr-x@  1 tateru  staff   2633 Nov 18 19:03 package.sh
+-rw-r--r--@  1 tateru  staff    131 Nov 17 21:14 pytest.ini
+-rw-r--r--@  1 tateru  staff    164 Nov 18 18:53 rates.csv
+-rw-------@  1 tateru  staff    464 Nov 18 18:50 requirements.txt
+drwxr-xr-x@  7 tateru  staff    224 Nov 18 19:10 sample-output
+drwxr-xr-x@  6 tateru  staff    192 Nov 18 19:19 scripts
+drwxr-xr-x@  4 tateru  staff    128 Nov 18 18:24 templates
+drwxr-xr-x@ 12 tateru  staff    384 Nov 18 19:18 tests
+-rw-r--r--@  1 tateru  staff   6467 Nov 18 19:17 todo.md
+-rw-r--r--@  1 tateru  staff   6076 Nov 17 22:46 檢討-2026-11-17-模擬考.md
+tests/test_serve.py
+tests/test_validate.py
+tests/test_audit.py
+tests/test_web.py
+tests/test_delivery.py
+tests/test_bonus.py
+tests/test_common.py
+tests/conftest.py
+tests/test_categorize.py
+expense/jsonout.py
+expense/classify.py
+expense/audit.py
+expense/readers.py
+expense/server.py
+expense/llm.py
+expense/__init__.py
+expense/claims.py
+expense/formats.py
+expense/cli.py
+expense/categorize_cmd.py
+expense/text.py
+expense/rates.py
+expense/__main__.py
+expense/commands.py
+expense/jsonparse.py
+expense/errors.py
+expense/employees.py
+expense/args.py
+"""共用規則 C 的嚴格 JSON 解析。"""
+
+import json
+from decimal import Decimal
+
+
+class JSONParseError(ValueError):
+    pass
+
+
+def _object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise JSONParseError("duplicate object key")
+        result[key] = value
+    return result
+
+
+def _constant(value):
+    raise JSONParseError("invalid JSON constant: " + value)
+
+
+def parse_strict(data):
+    """data 是 bytes 或 str。語法錯、非 UTF-8、NaN/Infinity、重複鍵都丟 JSONParseError。
+    整數為 int，帶小數點或指數的數字為 decimal.Decimal。不檢查頂層型別。"""
+    try:
+        if isinstance(data, bytes):
+            data = data.decode("utf-8", errors="strict")
+        return json.loads(data, object_pairs_hook=_object, parse_constant=_constant,
+                          parse_float=Decimal)
+    except (ValueError, UnicodeError, RecursionError) as exc:
+        raise JSONParseError(str(exc)) from exc
+"""G4 JSON 輸出。"""
+
+import json
+
+
+def dumps(obj) -> str:
+    """回傳不含結尾換行的 JSON 字串。"""
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+"""Strict option/value parsing shared by all four commands."""
+
+import re
+
+from expense.errors import ExpenseError
+
+
+_REQUIRED = {
+    "validate": ("expenses", "employees", "rates"),
+    "categorize": ("expenses", "employees", "rates", "out"),
+    "audit": ("expenses", "employees", "rates", "categories"),
+    "serve": ("port", "employees", "rates"),
+}
+_OPTIONAL = {"validate": (), "categorize": ("cache-dir", "workers"),
+             "audit": (), "serve": ("host",)}
+
+
+def _usage(message):
+    raise ExpenseError("USAGE", 2, message)
+
+
+def parse_args(argv):
+    if not argv or argv[0] not in _REQUIRED:
+        _usage("expected validate, categorize, audit, or serve")
+    command = argv[0]
+    allowed = _REQUIRED[command] + _OPTIONAL[command]
+    options = {}
+    index = 1
+    while index < len(argv):
+        option = argv[index]
+        if not option.startswith("--") or option[2:] not in allowed:
+            _usage("unknown option: " + option)
+        key = option[2:]
+        if key in options:
+            _usage("duplicate option: " + option)
+        if index + 1 == len(argv):
+            _usage("missing value for " + option)
+        options[key] = argv[index + 1]
+        index += 2
+    for key in _REQUIRED[command]:
+        if key not in options:
+            _usage("missing --" + key)
+    for key, maximum in (("workers", 16), ("port", 65535)):
+        if key in options:
+            value = options[key]
+            if re.fullmatch(r"[0-9]+", value) is None:
+                _usage("invalid --" + key)
+            # Strip zeroes before bounding the length, avoiding int limits.
+            digits = value.lstrip("0")
+            if not digits or len(digits) > len(str(maximum)) or int(digits) > maximum:
+                _usage("--{} must be between 1 and {}".format(key, maximum))
+            options[key] = int(digits)
+    if command == "serve":
+        options.setdefault("host", "127.0.0.1")
+    return command, options
+"""HTTP transport and a socket-independent application for single claims."""
+
+import os
+import re
+import signal
+import sys
+import threading
+from dataclasses import dataclass, field
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Optional
+
+from expense.claims import check_claim
+from expense.classify import categorize_claim
+from expense.employees import HEADER as EMPLOYEE_HEADER, validate_employees
+from expense.errors import ExpenseError
+from expense.jsonout import dumps
+from expense.jsonparse import JSONParseError, parse_strict
+from expense.llm import make_llm
+from expense.rates import HEADER as RATE_HEADER, validate_rates
+from expense.readers import read_csv
+
+
+JSON_TYPE = "application/json; charset=utf-8"
+MAX_BODY = 65536
+_KEY = re.compile(r"[A-Za-z0-9_-]{1,64}", re.ASCII)
+_ROUTES = {"/health": "GET", "/v1/categorize": "POST"}
+
+
+def _response(status, obj, headers=()):
+    return status, [("Content-Type", JSON_TYPE)] + list(headers), dumps(obj).encode("utf-8")
+
+
+def _error(status, code, details=(), headers=()):
+    return _response(status, {"error": code, "details": list(details)}, headers)
+
+
+def _unexpected(exc):
+    message = str(exc).replace("\r", " ").replace("\n", " ")
+    print("request failed: {}: {}".format(type(exc).__name__, message), file=sys.stderr)
+    return _error(400, "INVALID_JSON")
+
+
+def _json_content_type(value):
+    if value is None:
+        return False
+    parts = value.split(";")
+    if parts[0].strip().lower() != "application/json":
+        return False
+    charset_seen = False
+    for part in parts[1:]:
+        name, separator, value = part.strip().partition("=")
+        if (not separator or name.strip().lower() != "charset"
+                or value.strip().lower() != "utf-8" or charset_seen):
+            return False
+        charset_seen = True
+    return True
+
+
+@dataclass
+class Entry:
+    body_bytes: bytes
+    event: threading.Event = field(default_factory=threading.Event)
+    status: Optional[int] = None
+    body: Optional[bytes] = None
+
+
+class IdempotencyStore:
+    def __init__(self):
+        self._entries = {}
+        self._lock = threading.Lock()
+
+    def reserve(self, key, body):
+        """Return (entry, is_processor), without holding a lock during work."""
+        with self._lock:
+            if key in self._entries:
+                return self._entries[key], False
+            entry = Entry(body)
+            self._entries[key] = entry
+            return entry, True
+
+
+class App:
+    def __init__(self, employees, rates, llm):
+        self.employees = employees
+        self.rates = rates
+        self.llm = llm
+        self.idempotency = IdempotencyStore()
+
+    def handle(self, method, path, headers, read_body):
+        """Return (status, headers, bytes), using read_body(n) instead of a socket.
+
+        Only the injected reader and LLM, and this app's idempotency store,
+        have side effects; routing and response creation need no HTTP server.
+        """
+        try:
+            return self._handle(method, path, headers, read_body)
+        except Exception as exc:
+            return _unexpected(exc)
+
+    def _handle(self, method, path, headers, read_body):
+        allowed = _ROUTES.get(path.split("?", 1)[0])
+        if allowed is None:
+            return _error(404, "NOT_FOUND")
+        if method != allowed:
+            return _error(405, "METHOD_NOT_ALLOWED", headers=[("Allow", allowed)])
+        if method == "GET":
+            return _response(200, {"status": "ok"})
+
+        headers = {name.lower(): value for name, value in headers.items()}
+        try:
+            length = max(0, int(headers.get("content-length", "0")))
+        except (TypeError, ValueError):
+            length = 0
+        if length > MAX_BODY:
+            # Drain in bounded chunks before closing, even for rejected media.
+            try:
+                remaining = length
+                while remaining:
+                    chunk = read_body(min(remaining, MAX_BODY))
+                    if not chunk:
+                        break
+                    remaining -= len(chunk)
+            except OSError:
+                pass
+            return _error(413, "PAYLOAD_TOO_LARGE", headers=[("Connection", "close")])
+        if not _json_content_type(headers.get("content-type")):
+            return _error(415, "UNSUPPORTED_MEDIA_TYPE")
+        key = headers.get("idempotency-key")
+        if key is not None and _KEY.fullmatch(key) is None:
+            return _error(400, "INVALID_IDEMPOTENCY_KEY")
+
+        chunks = []
+        remaining = length
+        try:
+            while remaining:
+                chunk = read_body(remaining)
+                if not chunk:
+                    return _error(400, "INVALID_JSON")
+                chunks.append(chunk)
+                remaining -= len(chunk)
+        except OSError:
+            return _error(400, "INVALID_JSON")
+        body = b"".join(chunks)
+
+        if key is None:
+            return self._process_body(body)
+        entry, processor = self.idempotency.reserve(key, body)
+        if not processor:
+            if body != entry.body_bytes:
+                return _error(409, "IDEMPOTENCY_CONFLICT",
+                              headers=[("Idempotent-Replayed", "false")])
+            entry.event.wait()
+            return entry.status, [("Content-Type", JSON_TYPE),
+                                  ("Idempotent-Replayed", "true")], entry.body
+
+        # Publish even unexpected processing failures, so waiters always finish.
+        try:
+            status, response_headers, response_body = self._process_body(body)
+        except Exception as exc:
+            status, response_headers, response_body = _unexpected(exc)
+        entry.status, entry.body = status, response_body
+        entry.event.set()
+        return status, response_headers + [("Idempotent-Replayed", "false")], response_body
+
+    def _process_body(self, body):
+        try:
+            obj = parse_strict(body)
+        except JSONParseError:
+            return _error(400, "INVALID_JSON")
+        if not isinstance(obj, dict):
+            return _error(400, "NOT_AN_OBJECT")
+        claim, errors = check_claim(obj, self.employees, self.rates)
+        if errors:
+            return _error(422, "VALIDATION_FAILED", errors)
+        return _response(200, categorize_claim(claim, self.llm))
+
+
+class RequestHandler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.0"
+
+    def __getattr__(self, name):
+        if name.startswith("do_"):
+            return self._dispatch
+        raise AttributeError(name)
+
+    def _dispatch(self):
+        self.connection.settimeout(10)
+        status, headers, body = self.server.app.handle(
+            self.command, self.path, self.headers, self.rfile.read)
+        try:
+            self.send_response(status)
+            for name, value in headers:
+                self.send_header(name, value)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+
+class ExpenseHTTPServer(ThreadingHTTPServer):
+    daemon_threads = True
+    allow_reuse_address = False
+    request_queue_size = 128
+
+
+def _terminate(signum, frame):
+    raise KeyboardInterrupt
+
+
+def run_serve(options):
+    employees = validate_employees(read_csv(options["employees"], EMPLOYEE_HEADER))
+    rates = validate_rates(read_csv(options["rates"], RATE_HEADER))
+    llm = make_llm(os.environ)
+    app = App(employees, rates, llm)
+    host, port = options.get("host", "127.0.0.1"), options["port"]
+    try:
+        server = ExpenseHTTPServer((host, port), RequestHandler)
+    except OSError as exc:
+        raise ExpenseError("PORT_UNAVAILABLE", 1, "cannot bind {}:{}: {}".format(host, port, exc)) from exc
+    server.app = app
+    previous_sigterm = None
+    try:
+        if threading.current_thread() is threading.main_thread():
+            previous_sigterm = signal.signal(signal.SIGTERM, _terminate)
+        print("listening on http://{}:{}".format(host, port), file=sys.stderr, flush=True)
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+        if previous_sigterm is not None:
+            signal.signal(signal.SIGTERM, previous_sigterm)
+    return 0
+
+exec
+/bin/zsh -lc 'for p in /AGENTS.md /Users/AGENTS.md /Users/tateru/AGENTS.md /Users/tateru/Desktop/AGENTS.md /Users/tateru/Desktop/光寶/AGENTS.md; do if [ -f "$p" ]; then cat "$p"; fi; done; find expense -name AGENTS.md; sed -n '"'1,260p' tests/test_validate.py; sed -n '1,240p' tests/test_common.py; sed -n '1,360p' tests/test_serve.py; cat tests/test_bonus.py; sed -n '1,220p' expense/commands.py; cat expense/text.py; rg -n 'Decimal|dumps\\(|parse_strict|host' expense tests/test_delivery.py" in /Users/tateru/Desktop/光寶
+ succeeded in 0ms:
+"""功能 1：validate。共用規則 A（員工）、B（匯率）、C（申請、跨檔、去重）。"""
+import json
+
+import pytest
+
+from conftest import (DROP, EMPLOYEES, EXPENSES, RATES, claim, jsonl, out_json, validate, write,
+                      EMP_HEADER)
+
+OFFICIAL_EXPECTED = {
+    "expenses": {
+        "total_lines": 24, "blank_lines": 1, "records": 23, "effective": 10,
+        "rejected": [
+            # 時區換日：+08:00 08:00 在洛杉磯是前一天（11/05）→ 早於 spent_on
+            {"line": 5, "claim_id": "C0005", "errors": ["SUBMITTED_BEFORE_SPENT"]},
+            {"line": 7, "claim_id": "C0007", "errors": ["NO_RATE"]},
+            {"line": 13, "claim_id": "C0010", "errors": ["SUPERSEDED"]},
+            {"line": 14, "claim_id": "C0011", "errors": ["DUPLICATE_REVISION"]},
+            {"line": 15, "claim_id": "C0012", "errors": ["REVISION_CONFLICT"]},
+            {"line": 16, "claim_id": "C0013", "errors": ["DUPLICATE_RECEIPT"]},
+            {"line": 17, "claim_id": "C0012", "errors": ["REVISION_CONFLICT"]},
+            {"line": 18, "claim_id": "C0014", "errors": ["MISSING_FIELD:submitted_at", "TYPE_ERROR:amount"]},
+            {"line": 20, "claim_id": "C0016", "errors": ["INACTIVE_EMPLOYEE"]},
+            {"line": 21, "claim_id": "C0017", "errors": ["UNKNOWN_EMPLOYEE"]},
+            {"line": 22, "claim_id": "C0018", "errors": ["INVALID_FORMAT:submitted_at", "INVALID_FORMAT:currency",
+                                                         "OUT_OF_RANGE:amount"]},
+            {"line": 23, "claim_id": None, "errors": ["INVALID_JSON"]},
+            {"line": 24, "claim_id": "C0003", "errors": ["INVALID_FORMAT:spent_on"]},
+        ],
+    },
+    "employees": {
+        "rows": 9, "usable": 5,
+        "rejected": [
+            {"row": 6, "employee_id": "E005", "errors": ["EMP_INVALID_TZ"]},
+            {"row": 8, "employee_id": "E007", "errors": ["EMP_DUPLICATE_ID"]},
+            {"row": 9, "employee_id": "E007", "errors": ["EMP_DUPLICATE_ID"]},
+            {"row": 10, "employee_id": "E008", "errors": ["EMP_INVALID_ACTIVE"]},
+        ],
+    },
+    "rates": {
+        "rows": 6, "usable": 3,
+        "rejected": [
+            {"row": 3, "errors": ["RATE_DUPLICATE"]},
+            {"row": 4, "errors": ["RATE_DUPLICATE"]},
+            {"row": 7, "errors": ["RATE_INVALID_VALUE"]},
+        ],
+    },
+}
+
+
+def test_official_data_exact_output():
+    p = validate(EXPENSES, EMPLOYEES, RATES)
+    assert p.returncode == 3, p.stderr.decode()
+    assert out_json(p) == OFFICIAL_EXPECTED
+    # 鍵序逐位元組
+    assert p.stdout.startswith(b'{"expenses":{"total_lines":24,"blank_lines":1,"records":23,"effective":10,'
+                               b'"rejected":[{"line":5,"claim_id":"C0005","errors":')
+
+
+def test_all_valid_exit_0(files):
+    p = validate(*files([claim()]))
+    assert p.returncode == 0
+    assert out_json(p)["expenses"]["effective"] == 1
+
+
+def errs(files, rec, **kw):
+    p = validate(*files([rec], **kw))
+    o = out_json(p)
+    rej = o["expenses"]["rejected"]
+    if not rej:
+        assert p.returncode == 0
+        return []
+    assert p.returncode == 3
+    return rej[0]["errors"]
+
+
+# ---------- 單筆階段 ----------
+
+@pytest.mark.parametrize("line", ['{"claim_id":"C0001"', "[1,2]", '"str"', "null", '{"rev":NaN}',
+                                  '{"claim_id":"C0001","claim_id":"C0002"}', "1"])
+def test_invalid_json_lines(files, line):
+    p = validate(*files([line]))
+    o = out_json(p)
+    assert o["expenses"]["rejected"] == [{"line": 1, "claim_id": None, "errors": ["INVALID_JSON"]}]
+
+
+def test_non_utf8_line_is_invalid_json(tmp_path, files):
+    exp, emp, rate = files([claim()])
+    write(exp, b'{"claim_id":"C0002","x":"\xff"}\n' + exp.read_bytes())
+    o = out_json(validate(exp, emp, rate))
+    assert o["expenses"]["rejected"] == [{"line": 1, "claim_id": None, "errors": ["INVALID_JSON"]}]
+    assert o["expenses"]["effective"] == 1
+
+
+def test_missing_fields_in_field_order(files):
+    assert errs(files, {"rev": 1}) == [
+        "MISSING_FIELD:claim_id", "MISSING_FIELD:employee_id", "MISSING_FIELD:spent_on",
+        "MISSING_FIELD:submitted_at", "MISSING_FIELD:amount", "MISSING_FIELD:currency",
+        "MISSING_FIELD:description"]
+
+
+@pytest.mark.parametrize("field,value", [
+    ("claim_id", 1), ("rev", True), ("rev", "1"), ("rev", 1.0), ("rev", None), ("employee_id", None),
+    ("amount", 300), ("currency", ["TWD"]), ("description", {"a": 1}), ("receipt_no", 5),
+    ("spent_on", None), ("submitted_at", False),
+])
+def test_type_errors(files, field, value):
+    assert errs(files, claim(**{field: value})) == ["TYPE_ERROR:" + field]
+
+
+def test_rev_exponent_is_type_error(files):
+    line = json.dumps(claim(), ensure_ascii=False).replace('"rev": 1', '"rev": 1e0')
+    assert errs(files, line) == ["TYPE_ERROR:rev"]
+
+
+def test_claim_id_reported_value(files):
+    p = validate(*files([claim(claim_id=" ｃ１２ "), claim(claim_id=123), claim(claim_id=DROP),
+                         claim(claim_id=None)]))
+    rej = out_json(p)["expenses"]["rejected"]
+    assert [r["claim_id"] for r in rej] == ["C12", 123, None, None]
+    assert rej[0]["errors"] == ["INVALID_FORMAT:claim_id"]
+    assert rej[1]["errors"] == ["TYPE_ERROR:claim_id"]
+    assert rej[2]["errors"] == ["MISSING_FIELD:claim_id"]
+
+
+@pytest.mark.parametrize("field,value,code", [
+    ("claim_id", "C00012", "INVALID_FORMAT"),
+    ("claim_id", "C００１", "INVALID_FORMAT"),
+    ("claim_id", "C٠٠٠١", "INVALID_FORMAT"),  # 非 ASCII 數字
+    ("employee_id", "E01", "INVALID_FORMAT"),
+    ("spent_on", "2026-02-29", "INVALID_FORMAT"),
+    ("spent_on", "2026/11/02", "INVALID_FORMAT"),
+    ("spent_on", "2026-11-2", "INVALID_FORMAT"),
+    ("submitted_at", "2026-11-03T09:00:00.5+08:00", "INVALID_FORMAT"),
+    ("submitted_at", "2026-11-03t09:00:00Z", "INVALID_FORMAT"),
+    ("submitted_at", "2026-11-03T09:00:00z", "INVALID_FORMAT"),
+    ("submitted_at", "2026-11-03T24:00:00Z", "INVALID_FORMAT"),
+    ("submitted_at", "2026-11-03T09:00:60Z", "INVALID_FORMAT"),
+    ("submitted_at", "2026-11-03T09:00:00+14:01", "INVALID_FORMAT"),
+    ("submitted_at", "2026-11-03T09:00:00+08:60", "INVALID_FORMAT"),
+    ("submitted_at", "2026-11-03T09:00:00+0800", "INVALID_FORMAT"),
+    ("amount", "1.234", "INVALID_FORMAT"),
+    ("amount", "-5", "INVALID_FORMAT"),
+    ("amount", "1e3", "INVALID_FORMAT"),
+    ("amount", ".5", "INVALID_FORMAT"),
+    ("amount", "", "INVALID_FORMAT"),
+    ("currency", "US", "INVALID_FORMAT"),
+    ("currency", "US$", "INVALID_FORMAT"),
+    ("amount", "0", "OUT_OF_RANGE"),
+    ("amount", "0.00", "OUT_OF_RANGE"),
+    ("amount", "1000000.01", "OUT_OF_RANGE"),
+    ("rev", 0, "OUT_OF_RANGE"),
+    ("rev", 1000, "OUT_OF_RANGE"),
+    ("rev", -1, "OUT_OF_RANGE"),
+    ("description", "", "LENGTH_OUT_OF_RANGE"),
+    ("description", "　 ", "LENGTH_OUT_OF_RANGE"),
+    ("description", "字" * 201, "LENGTH_OUT_OF_RANGE"),
+    ("receipt_no", " ", "LENGTH_OUT_OF_RANGE"),
+    ("receipt_no", "R" * 41, "LENGTH_OUT_OF_RANGE"),
+])
+def test_single_stage_codes(files, field, value, code):
+    assert errs(files, claim(**{field: value})) == [code + ":" + field]
+
+
+@pytest.mark.parametrize("field,value", [
+    ("amount", "1000000"), ("amount", "0.01"), ("amount", "１２．５"), ("rev", 999),
+    ("description", "字" * 200), ("description", "👨‍👩‍👧" * 40),  # 每個 5 code points → 200
+    ("receipt_no", "R" * 40), ("receipt_no", None), ("receipt_no", DROP),
+    ("submitted_at", "2026-11-03T09:00:00+14:00"), ("submitted_at", "2026-11-03T09:00:00-14:00"),
+    ("spent_on", " 2026-11-02 "), ("currency", " twd "), ("employee_id", "ｅ００１"),
+    ("spent_on", "2026-11-02"),
+])
+def test_single_stage_valid_boundaries(files, field, value):
+    assert errs(files, claim(**{field: value})) == []
+
+
+def test_emoji_length_over_boundary(files):
+    assert errs(files, claim(description="👨‍👩‍👧" * 40 + "a")) == ["LENGTH_OUT_OF_RANGE:description"]
+
+
+def test_error_order_code_then_field(files):
+    rec = claim(claim_id=5, rev="x", spent_on="bad", amount="0", description="", currency=DROP)
+    assert errs(files, rec) == ["MISSING_FIELD:currency", "TYPE_ERROR:claim_id", "TYPE_ERROR:rev",
+                                "INVALID_FORMAT:spent_on", "LENGTH_OUT_OF_RANGE:description",
+                                "OUT_OF_RANGE:amount"]
+
+
+def test_extra_fields_ignored(files):
+    assert errs(files, claim(note={"x": [1, 2]}, approved_by="system")) == []
+
+
+# ---------- 跨檔階段 ----------
+
+def test_cross_file_codes(files):
+    assert errs(files, claim(employee_id="E999")) == ["UNKNOWN_EMPLOYEE"]
+    assert errs(files, claim(employee_id="E006")) == ["INACTIVE_EMPLOYEE"]
+    assert errs(files, claim(currency="GBP")) == ["NO_RATE"]
+    # 跨檔代碼全部列出
+    assert errs(files, claim(employee_id="E006", currency="GBP",
+                             submitted_at="2026-11-01T09:00:00+08:00")) == [
+        "INACTIVE_EMPLOYEE", "NO_RATE", "SUBMITTED_BEFORE_SPENT"]
+    # UNKNOWN_EMPLOYEE 時不檢查 SUBMITTED_BEFORE_SPENT
+    assert errs(files, claim(employee_id="E999", submitted_at="2026-11-01T09:00:00+08:00")) == [
+        "UNKNOWN_EMPLOYEE"]
+
+
+def test_cross_stage_skipped_when_single_stage_fails(files):
+    assert errs(files, claim(employee_id="E999", amount="0")) == ["OUT_OF_RANGE:amount"]
+
+
+def test_rate_lookup_effective_date_boundaries(files):
+    rates = ["EUR,2026-11-10,34.70"]
+    assert errs(files, claim(currency="EUR", spent_on="2026-11-09", submitted_at="2026-11-12T00:00:00Z"),
+                rate_rows=rates) == ["NO_RATE"]
+    assert errs(files, claim(currency="EUR", spent_on="2026-11-10", submitted_at="2026-11-12T00:00:00Z"),
+                rate_rows=rates) == []
+    assert errs(files, claim(currency="EUR", spent_on="2026-11-11", submitted_at="2026-11-12T00:00:00Z"),
+                rate_rows=rates) == []
+    # TWD 不查表
+    assert errs(files, claim(), rate_rows=[]) == []
+
+
+def test_unusable_rate_rows_not_used(files):
+    rates = ["USD,2026-10-01,32.1", "USD,2026-10-01,32.2", "USD,2026-09-01,0"]
+    assert errs(files, claim(currency="USD"), rate_rows=rates) == ["NO_RATE"]
+
+
+@pytest.mark.parametrize("submitted,expected", [
+    ("2026-11-01T16:00:00Z", []),                          # 台北 11/02 00:00
+    ("2026-11-01T15:59:59Z", ["SUBMITTED_BEFORE_SPENT"]),  # 台北 11/01 23:59
+    ("2026-11-02T00:00:00+08:00", []),
+    ("2026-11-02T00:30:00+09:00", ["SUBMITTED_BEFORE_SPENT"]),
+])
+def test_submitted_before_spent_timezone(files, submitted, expected):
+    assert errs(files, claim(spent_on="2026-11-02", submitted_at=submitted)) == expected
+
+
+def test_dst_boundary_los_angeles(files):
+    # 2026-11-01 洛杉磯 DST 結束；11/01 07:30Z = 00:30 PDT（11/01）
+    assert errs(files, claim(employee_id="E003", spent_on="2026-11-01",
+                             submitted_at="2026-11-01T07:30:00Z")) == []
+    # 11/02 07:30Z = 11/01 23:30 PST → 早於 11/02
+    assert errs(files, claim(employee_id="E003", spent_on="2026-11-02",
+                             submitted_at="2026-11-02T07:30:00Z")) == ["SUBMITTED_BEFORE_SPENT"]
+
+
+# ---------- 去重階段 ----------
+
+def lines_errors(files, rows, **kw):
+    o = out_json(validate(*files(rows, **kw)))
+    return o["expenses"]["effective"], {r["line"]: r["errors"] for r in o["expenses"]["rejected"]}
+
+
+def test_superseded_regardless_of_order(files):
+    eff, rej = lines_errors(files, [claim(rev=3), claim(rev=1), claim(rev=2)])
+    assert eff == 1 and rej == {2: ["SUPERSEDED"], 3: ["SUPERSEDED"]}
+
+
+def test_invalid_higher_rev_keeps_lower(files):
+    eff, rej = lines_errors(files, [claim(rev=1), claim(rev=2, spent_on="2026-11-31")])
+    assert eff == 1 and rej == {2: ["INVALID_FORMAT:spent_on"]}
+"""通用規定 G2–G7、G11：參數、stdout/stderr、JSON 輸出、正規化、讀檔。"""
+import hashlib
+import json
+from decimal import Decimal
+
+import pytest
+
+from conftest import (EMP_HEADER, EMPLOYEES, EXPENSES, RATE_HEADER, RATES, assert_error,
+                      claim, jsonl, out_json, run_cli, validate, write)
+from expense.jsonout import dumps
+from expense.jsonparse import JSONParseError, parse_strict
+from expense.text import id_norm, t_norm
+
+
+# ---------- G5 正規化 ----------
+
+def test_t_norm_nfkc_and_whitespace():
+    assert t_norm("　ＡＢＣ　１２３　") == "ABC 123"
+    assert t_norm("a\t\n  b") == "a b"
+    assert t_norm("　\u0085x ") == "x"
+    assert t_norm("碳粉匣　x2") == "碳粉匣 x2"
+    assert t_norm("") == ""
+    assert t_norm(" 　 ") == ""
+
+
+def test_t_norm_keeps_non_whitespace_controls():
+    # U+001C–U+001F 不是 White_Space（Python 的 isspace 會誤判）
+    assert t_norm("\x1fa\x1f") == "\x1fa\x1f"
+    # U+200B 不是 White_Space
+    assert t_norm("​a") == "​a"
+
+
+def test_id_norm_upper_ascii_only():
+    assert id_norm(" ｃ００１５ ") == "C0015"
+    assert id_norm("r-1002 ") == "R-1002"
+    assert id_norm("é") == "é"  # 非 ASCII 不轉大寫
+
+
+# ---------- G4 JSON 輸出 ----------
+
+def test_dumps_compact_utf8_and_escapes():
+    assert dumps({"a": 1, "b": [True, False, None], "c": "中文/斜線"}) == \
+        '{"a":1,"b":[true,false,null],"c":"中文/斜線"}'
+    assert dumps("\"\\\b\t\n\f\r\x01\x1f") == '"\\"\\\\\\b\\t\\n\\f\\r\\u0001\\u001f"'
+
+
+def test_dumps_keeps_key_order():
+    assert dumps({"z": 1, "a": 2}) == '{"z":1,"a":2}'
+
+
+# ---------- 嚴格 JSON 解析（共用規則 C） ----------
+
+@pytest.mark.parametrize("bad", [
+    '{"a":1', '{"a":NaN}', '{"a":Infinity}', '{"a":-Infinity}', '{"a":1,"a":2}',
+    '{"x":{"b":1,"b":2}}', b'{"a":"\xff"}', "", "   ",
+])
+def test_parse_strict_rejects(bad):
+    with pytest.raises(JSONParseError):
+        parse_strict(bad)
+
+
+def test_parse_strict_number_types():
+    obj = parse_strict('{"i":1,"f":1.0,"e":1e0,"n":null,"t":true}')
+    assert type(obj["i"]) is int
+    assert isinstance(obj["f"], Decimal) and isinstance(obj["e"], Decimal)
+    assert obj["n"] is None and obj["t"] is True
+    assert parse_strict(b"[1]") == [1]  # 頂層型別不在這裡檢查
+
+
+# ---------- G2 參數錯誤 ----------
+
+@pytest.mark.parametrize("args", [
+    [],
+    ["nope"],
+    ["validate"],
+    ["validate", "--expenses", EXPENSES, "--employees", EMPLOYEES],
+    ["validate", "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates", RATES, "--bogus", "x"],
+    ["validate", "--expenses", EXPENSES, "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates", RATES],
+    ["validate", "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates"],
+    ["validate", "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates", RATES, "stray"],
+    ["validate", "--help"],
+    ["serve", "--port", "0", "--employees", EMPLOYEES, "--rates", RATES],
+    ["serve", "--port", "65536", "--employees", EMPLOYEES, "--rates", RATES],
+    ["serve", "--port", "abc", "--employees", EMPLOYEES, "--rates", RATES],
+    ["serve", "--port", "８０８０", "--employees", EMPLOYEES, "--rates", RATES],
+    ["serve", "--port", "18080", "--employees", EMPLOYEES, "--rates", RATES, "--host", ""],
+    ["audit", "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates", RATES],
+    ["categorize", "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates", RATES],
+])
+def test_usage_errors_exit_2(args):
+    assert_error(run_cli(*args), "USAGE", 2)
+
+
+def test_usage_checked_before_files():
+    assert_error(run_cli("validate", "--expenses", "/no/such", "--employees", "/no/such"), "USAGE", 2)
+
+
+# ---------- G9 檔案層級錯誤與檢查順序 ----------
+
+def test_file_not_found(tmp_path):
+    assert_error(validate(tmp_path / "missing.jsonl", EMPLOYEES, RATES), "FILE_NOT_FOUND", 1)
+    assert_error(validate(EXPENSES, tmp_path / "missing.csv", RATES), "FILE_NOT_FOUND", 1)
+    assert_error(validate(EXPENSES, EMPLOYEES, tmp_path / "missing.csv"), "FILE_NOT_FOUND", 1)
+
+
+def test_files_checked_in_option_order(tmp_path):
+    bad_emp = write(tmp_path / "e.csv", "wrong,header\n")
+    # expenses 不存在先報；employees 標題錯在 rates 不存在之前
+    assert_error(validate(tmp_path / "x", bad_emp, tmp_path / "y"), "FILE_NOT_FOUND", 1)
+    assert_error(validate(EXPENSES, bad_emp, tmp_path / "y"), "BAD_HEADER", 1)
+
+
+def test_directory_is_unreadable(tmp_path):
+    assert_error(validate(tmp_path, EMPLOYEES, RATES), "FILE_UNREADABLE", 1)
+
+
+@pytest.mark.parametrize("content", ["", "\n", "employee_id,name\n", "Employee_id,name,department,tz,active\n",
+                                     "employee_id,name,department,tz,active \n"])
+def test_employees_bad_header(tmp_path, content):
+    emp = write(tmp_path / "e.csv", content)
+    assert_error(validate(EXPENSES, emp, RATES), "BAD_HEADER", 1)
+
+
+def test_rates_bad_header(tmp_path):
+    rate = write(tmp_path / "r.csv", "currency,date,twd_per_unit\n")
+    assert_error(validate(EXPENSES, EMPLOYEES, rate), "BAD_HEADER", 1)
+
+
+def test_csv_non_utf8_is_unreadable(tmp_path):
+    emp = write(tmp_path / "e.csv", (EMP_HEADER + "\nE001,\xff\n").encode("latin-1"))
+    assert_error(validate(EXPENSES, emp, RATES), "FILE_UNREADABLE", 1)
+    rate = write(tmp_path / "r.csv", (RATE_HEADER + "\n").encode() + b"USD,2026-10-01,3\xff\n")
+    assert_error(validate(EXPENSES, EMPLOYEES, rate), "FILE_UNREADABLE", 1)
+
+
+# ---------- G6 讀檔：BOM、CRLF、檔尾無換行、空白行 ----------
+
+def test_bom_crlf_no_trailing_newline(tmp_path):
+    rec = json.dumps(claim(), ensure_ascii=False)
+    exp = write(tmp_path / "x.jsonl", ("﻿" + rec + "\r\n\r\n 　\r\n" + rec.replace("C0001", "C0002")
+                                        .replace('"receipt_no": null', '"receipt_no": "Z"')).encode("utf-8"))
+    emp = write(tmp_path / "e.csv", ("﻿" + EMP_HEADER + "\r\nE001,陳怡安,業務部,Asia/Taipei,true").encode())
+    rate = write(tmp_path / "r.csv", (RATE_HEADER + "\r\n").encode())
+    p = validate(exp, emp, rate)
+    assert p.returncode == 0, p.stderr.decode()
+    o = out_json(p)
+    assert o["expenses"] == {"total_lines": 4, "blank_lines": 2, "records": 2, "effective": 2, "rejected": []}
+    assert o["employees"] == {"rows": 1, "usable": 1, "rejected": []}
+    assert o["rates"] == {"rows": 0, "usable": 0, "rejected": []}
+
+
+def test_empty_and_blank_only_expenses(tmp_path):
+    for content, total, blank in [("", 0, 0), ("\n\n", 2, 2), (" \t", 1, 1)]:
+        exp = write(tmp_path / "x.jsonl", content)
+        o = out_json(validate(exp, EMPLOYEES, RATES))
+        assert o["expenses"] == {"total_lines": total, "blank_lines": blank, "records": 0,
+                                 "effective": 0, "rejected": []}
+
+
+# ---------- G3 / G11 ----------
+
+def test_stdout_only_json_and_reproducible(tmp_path):
+    before = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in (EXPENSES, EMPLOYEES, RATES)}
+    a = validate(EXPENSES, EMPLOYEES, RATES)
+    b = validate(EXPENSES, EMPLOYEES, RATES)
+    assert a.stdout == b.stdout and a.returncode == b.returncode == 3
+    out_json(a)
+    after = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in (EXPENSES, EMPLOYEES, RATES)}
+    assert before == after, "輸入檔不得被修改"
+"""功能 4：serve。狀態碼判定順序、錯誤格式、冪等鍵（重放、衝突、並行）。
+伺服器測試會綁本機埠，由 Claude 在沙箱外執行。"""
+import http.client
+import json
+import socket
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import pytest
+
+from conftest import (EMPLOYEES, RATES, ROOT, assert_error, base_env, claim, mock_env, run_cli, write)
+
+JSON_CT = "application/json; charset=utf-8"
+
+
+def free_port():
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    port = s.getsockname()[1]
+    s.close()
+    return port
+
+
+def good(conf):
+    return json.dumps({"category": "meal", "merchant": "店", "confidence": conf})
+
+
+MOCK = {
+    "C0001": [good(10), good(20), good(30)],
+    "C0002": [good(i) for i in range(1, 40)],
+    "C0003": ["not json", good(70)],
+    "C0004": [good(41), good(42)],
+    "C0005": [good(51), good(52)],
+}
+
+
+@pytest.fixture(scope="module")
+def server(tmp_path_factory):
+    d = tmp_path_factory.mktemp("srv")
+    mock = write(d / "mock.json", json.dumps(MOCK))
+    port = free_port()
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+         "--rates", str(RATES)],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+    deadline = time.time() + 15
+    while time.time() < deadline:
+        try:
+            c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+            c.request("GET", "/health")
+            if c.getresponse().status == 200:
+                break
+        except OSError:
+            time.sleep(0.1)
+    else:
+        proc.kill()
+        raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+    yield port
+    proc.terminate()
+    out, _ = proc.communicate(timeout=10)
+    assert out == b"", "serve 不得在 stdout 輸出"
+
+
+def req(port, method, path, body=None, headers=None, ct=JSON_CT):
+    h = dict(headers or {})
+    if ct is not None and method == "POST":
+        h.setdefault("Content-Type", ct)
+    if isinstance(body, (dict, list)):
+        body = json.dumps(body, ensure_ascii=False).encode()
+    elif isinstance(body, str):
+        body = body.encode()
+    c = http.client.HTTPConnection("127.0.0.1", port, timeout=30)
+    c.request(method, path, body=body, headers=h)
+    r = c.getresponse()
+    data = r.read()
+    c.close()
+    return r.status, {k.lower(): v for k, v in r.getheaders()}, data
+
+
+def err_body(code, details=()):
+    return json.dumps({"error": code, "details": list(details)}, separators=(",", ":")).encode()
+
+
+def post(port, body, key=None, ct=JSON_CT, headers=None):
+    h = dict(headers or {})
+    if key is not None:
+        h["Idempotency-Key"] = key
+    return req(port, "POST", "/v1/categorize", body, h, ct=ct)
+
+
+# ---------- 端點與 404/405 ----------
+
+def test_health(server):
+    s, h, b = req(server, "GET", "/health")
+    assert (s, b) == (200, b'{"status":"ok"}')
+    assert h["content-type"] == JSON_CT
+    assert req(server, "GET", "/health?x=1")[0] == 200
+
+
+@pytest.mark.parametrize("method,path", [("GET", "/health/"), ("GET", "/nope"), ("POST", "/nope"),
+                                         ("GET", "//health"), ("POST", "//v1/categorize"),
+                                         ("GET", "/v1/categorize/"), ("DELETE", "/x"), ("FOO", "/nope"),
+                                         ("GET", "/HEALTH")])
+def test_not_found(server, method, path):
+    s, h, b = req(server, method, path)
+    assert (s, b) == (404, err_body("NOT_FOUND"))
+    assert h["content-type"] == JSON_CT
+
+
+@pytest.mark.parametrize("method,path,allow", [
+    ("POST", "/health", "GET"), ("PUT", "/health", "GET"), ("DELETE", "/health", "GET"),
+    ("PATCH", "/health", "GET"), ("FOO", "/health", "GET"),
+    ("GET", "/v1/categorize", "POST"), ("PUT", "/v1/categorize", "POST"), ("DELETE", "/v1/categorize", "POST"),
+    ("GET", "/v1/categorize?a=1", "POST"),
+])
+def test_method_not_allowed(server, method, path, allow):
+    s, h, b = req(server, method, path, body=b"{}" if method != "GET" else None)
+    assert (s, b) == (405, err_body("METHOD_NOT_ALLOWED"))
+    assert h["allow"] == allow
+
+
+# ---------- 413 / 415 / 400 判定順序 ----------
+
+def test_payload_too_large_before_content_type(server):
+    body = b" " * 65537
+    s, h, b = post(server, body, ct="text/plain", key="bad key!")
+    assert (s, b) == (413, err_body("PAYLOAD_TOO_LARGE"))
+
+
+def test_body_exactly_65536_accepted(server):
+    raw = json.dumps(claim(claim_id="C0009", receipt_no="Z")).encode()
+    raw = raw + b" " * (65536 - len(raw))
+    assert len(raw) == 65536
+    s, h, b = post(server, raw)
+    assert s == 200, b
+    assert json.loads(b)["source"] == "fallback"
+
+
+@pytest.mark.parametrize("ct", [None, "text/plain", "application/jsonx", "application/json; charset=latin-1",
+                                "application/json; foo=bar", "application/json; charset=utf-8; foo=bar",
+                                "application/*", "text/json"])
+def test_unsupported_media_type(server, ct):
+    s, h, b = post(server, claim(), ct=ct, key="bad key!")
+    assert (s, b) == (415, err_body("UNSUPPORTED_MEDIA_TYPE"))
+
+
+@pytest.mark.parametrize("ct", ["application/json", "APPLICATION/JSON", "application/json;charset=UTF-8",
+                                "Application/Json ; Charset = utf-8"])
+def test_accepted_media_types(server, ct):
+    s, h, b = post(server, "[]", ct=ct)
+    assert (s, b) == (400, err_body("NOT_AN_OBJECT"))
+
+
+@pytest.mark.parametrize("key", ["", "has space", "a" * 65, "中文", "a.b", "a/b"])
+def test_invalid_idempotency_key(server, key):
+    # http.client 只能送 latin-1 標頭字串；非 ASCII 鍵用 UTF-8 位元組送出
+    s, h, b = post(server, "not json", key=key.encode("utf-8") if not key.isascii() else key)
+    assert (s, b) == (400, err_body("INVALID_IDEMPOTENCY_KEY"))
+    assert "idempotent-replayed" not in h
+
+
+@pytest.mark.parametrize("body", [b"", b"{", b'{"a":NaN}', b'{"a":1,"a":2}', b'{"a":"\xff"}', b"   "])
+def test_invalid_json(server, body):
+    s, h, b = post(server, body)
+    assert (s, b) == (400, err_body("INVALID_JSON"))
+
+
+@pytest.mark.parametrize("body", [b"[1]", b'"x"', b"null", b"3"])
+def test_not_an_object(server, body):
+    assert post(server, body)[:3:2] == (400, err_body("NOT_AN_OBJECT"))
+
+
+def test_validation_failed_details(server):
+    rec = claim(submitted_at=None, amount=300)
+    del rec["submitted_at"]
+    s, h, b = post(server, rec)
+    assert (s, b) == (422, err_body("VALIDATION_FAILED", ["MISSING_FIELD:submitted_at", "TYPE_ERROR:amount"]))
+    s, h, b = post(server, claim(employee_id="E006", currency="GBP", submitted_at="2026-11-01T00:00:00Z"))
+    assert (s, b) == (422, err_body("VALIDATION_FAILED", ["INACTIVE_EMPLOYEE", "NO_RATE", "SUBMITTED_BEFORE_SPENT"]))
+    assert h["content-type"] == JSON_CT
+
+
+# ---------- 200 ----------
+
+def test_success_body_and_retry(server):
+    s, h, b = post(server, claim(claim_id=" ｃ0003 "))
+    assert s == 200 and h["content-type"] == JSON_CT
+    assert b == ('{"claim_id":"C0003","category":"meal","merchant":"店","confidence":70,"needs_review":false,'
+                 '"source":"llm","attempts":2,"failures":["NOT_JSON"]}').encode()
+    assert "idempotent-replayed" not in h
+
+
+def test_no_dedup_stage(server):
+    # 不做去重：同一筆送兩次都會分類（mock 位置跨請求累計）
+    a = json.loads(post(server, claim(claim_id="C0004"))[2])
+    b = json.loads(post(server, claim(claim_id="C0004"))[2])
+    assert (a["confidence"], b["confidence"]) == (41, 42)
+
+
+# ---------- 冪等 ----------
+
+def test_idempotent_replay_does_not_advance_mock(server):
+    body = json.dumps(claim(claim_id="C0001")).encode()
+    s1, h1, b1 = post(server, body, key="key-A_1")
+    assert s1 == 200 and h1["idempotent-replayed"] == "false"
+    assert json.loads(b1)["confidence"] == 10
+    s2, h2, b2 = post(server, body, key="key-A_1")
+    assert (s2, b2) == (s1, b1) and h2["idempotent-replayed"] == "true"
+    # 重放沒有推進 mock：下一個新請求拿到第 2 個元素
+    s3, h3, b3 = post(server, body)
+    assert json.loads(b3)["confidence"] == 20
+    # 鍵區分大小寫
+    s4, h4, b4 = post(server, body, key="KEY-A_1")
+    assert h4["idempotent-replayed"] == "false" and json.loads(b4)["confidence"] == 30
+
+
+def test_idempotency_conflict_keeps_original(server):
+    body = json.dumps(claim(claim_id="C0005")).encode()
+    s1, _, b1 = post(server, body, key="conflict-1")
+    s2, h2, b2 = post(server, body + b" ", key="conflict-1")
+    assert (s2, b2) == (409, err_body("IDEMPOTENCY_CONFLICT"))
+    assert h2["idempotent-replayed"] == "false"
+    s3, h3, b3 = post(server, body, key="conflict-1")
+    assert (s3, b3) == (s1, b1) and h3["idempotent-replayed"] == "true"
+
+
+def test_idempotency_records_4xx_after_step_7(server):
+    s1, h1, b1 = post(server, b"{bad", key="k-json")
+    assert s1 == 400 and h1["idempotent-replayed"] == "false"
+    s2, h2, b2 = post(server, b"{bad", key="k-json")
+    assert (s2, b2) == (400, b1) and h2["idempotent-replayed"] == "true"
+    s3, h3, _ = post(server, claim(claim_id="C0009", receipt_no="x"), key="k-json")
+    assert s3 == 409
+    s4, h4, b4 = post(server, claim(employee_id="E999"), key="k-422")
+    s5, h5, b5 = post(server, claim(employee_id="E999"), key="k-422")
+    assert s4 == s5 == 422 and b4 == b5 and h5["idempotent-replayed"] == "true"
+
+
+def test_idempotency_not_recorded_before_step_7(server):
+    body = claim(claim_id="C0009", receipt_no="y")
+    s1, h1, _ = post(server, body, key="k-415", ct="text/plain")
+    assert s1 == 415
+    s2, h2, _ = post(server, body, key="k-415")
+    assert s2 == 200 and h2["idempotent-replayed"] == "false"
+
+
+def test_concurrent_same_key_processed_once(server):
+    body = json.dumps(claim(claim_id="C0002")).encode()
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        results = list(ex.map(lambda _: post(server, body, key="parallel-1"), range(12)))
+    assert len({(s, b) for s, h, b in results}) == 1
+    assert results[0][0] == 200
+    assert sorted(h["idempotent-replayed"] for s, h, b in results) == ["false"] + ["true"] * 11
+    # 只處理一次 → mock 只推進一格
+    nxt = json.loads(post(server, body)[2])
+    assert nxt["confidence"] == json.loads(results[0][2])["confidence"] + 1
+
+
+def test_many_concurrent_requests_never_5xx(server):
+    bodies = [b"", b"{", b"[1]", json.dumps(claim(employee_id="E999")).encode(),
+              json.dumps(claim(claim_id="C0009", receipt_no="z")).encode()]
+
+    def one(i):
+        return post(server, bodies[i % len(bodies)], key=None if i % 2 else "load-%d" % (i % 7))[0]
+
+    with ThreadPoolExecutor(max_workers=20) as ex:
+        statuses = list(ex.map(one, range(100)))
+    assert all(s < 500 for s in statuses)
+    assert req(server, "GET", "/health")[0] == 200
+
+
+# ---------- 啟動失敗 ----------
+
+def test_serve_llm_config_missing():
+    assert_error(run_cli("serve", "--port", str(free_port()), "--employees", EMPLOYEES, "--rates", RATES),
+                 "LLM_CONFIG_MISSING", 4)
+
+
+def test_serve_file_errors_before_llm(tmp_path):
+    assert_error(run_cli("serve", "--port", str(free_port()), "--employees", tmp_path / "x", "--rates", RATES),
+                 "FILE_NOT_FOUND", 1)
+
+
+def test_serve_mock_invalid(tmp_path):
+    bad = write(tmp_path / "m.json", "[]")
+    assert_error(run_cli("serve", "--port", str(free_port()), "--employees", EMPLOYEES, "--rates", RATES,
+                         env=mock_env(bad)), "MOCK_INVALID", 1)
+
+
+def test_serve_port_unavailable(server):
+    assert_error(run_cli("serve", "--port", str(server), "--employees", EMPLOYEES, "--rates", RATES,
+                         env=mock_env(ROOT / "mock-llm.json"), timeout=20), "PORT_UNAVAILABLE", 1)
+
+
+def _start(port, extra=()):
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+         "--rates", str(RATES), *extra],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(ROOT / "mock-llm.json")), cwd=ROOT)
+    deadline = time.time() + 3
+    while time.time() < deadline:
+        try:
+            if req(port, "GET", "/health")[0] == 200:
+                return proc, time.time()
+        except OSError:
+            if proc.poll() is not None:
+                return proc, None
+            time.sleep(0.05)
+    return proc, None
+
+
+def test_restart_same_port_after_requests():
+    """驗收問題 2：處理過請求後停掉，馬上用同一個埠重啟要成功（TIME_WAIT 不得擋住）。"""
+    port = free_port()
+    p1, ok = _start(port)
+    assert ok, p1.stderr.read().decode() if p1.poll() is not None else "not started"
+    for _ in range(5):
+        req(port, "GET", "/health")
+    p1.terminate()
+    p1.communicate(timeout=10)
+    p2, ok = _start(port)
+    try:
+        assert ok, p2.stderr.read().decode() if p2.poll() is not None else "not started"
+    finally:
+        p2.terminate()
+        p2.communicate(timeout=10)
+
+
+def test_host_all_interfaces_starts_fast():
+    """--host 0.0.0.0 不得因反查主機名稱而延遲（Docker 也用這個）。"""
+    port = free_port()
+    t0 = time.time()
+    p, ok = _start(port, ["--host", "0.0.0.0"])
+    try:
+        assert ok and ok - t0 < 2.5
+    finally:
+        p.terminate()
+        p.communicate(timeout=10)
+"""加分項 B2（--cache-dir）、B3（--workers）。"""
+import json
+
+import pytest
+
+from conftest import (EMPLOYEES, EXPENSES, MOCK, RATES, ROOT, assert_error, claim, jsonl, mock_env, out_json,
+                      run_cli, write)
+
+EXTRA_EXPENSES = ROOT / "mock" / "extra-expenses.jsonl"
+EXTRA_MOCK = ROOT / "mock" / "extra-mock.json"
+
+
+def categorize(exp, out, mock=MOCK, extra=(), env=None):
+    e = mock_env(mock)
+    e.update(env or {})
+    return run_cli("categorize", "--expenses", exp, "--employees", EMPLOYEES, "--rates", RATES, "--out", out,
+                   *extra, env=e)
+
+
+# ---------- B3 --workers ----------
+
+@pytest.mark.parametrize("exp,mock", [(EXPENSES, MOCK), (EXTRA_EXPENSES, EXTRA_MOCK)])
+def test_workers_identical_output(tmp_path, exp, mock):
+    base_out = tmp_path / "w1.jsonl"
+    base = categorize(exp, base_out, mock)
+    for n in ("1", "2", "4", "16"):
+        out = tmp_path / ("w%s.jsonl" % n)
+        p = categorize(exp, out, mock, extra=["--workers", n])
+        assert (p.returncode, p.stdout) == (base.returncode, base.stdout)
+        assert out.read_bytes() == base_out.read_bytes()
+
+
+def test_workers_many_claims_identical(tmp_path):
+    rows = [claim(claim_id="C%04d" % i, receipt_no="R%d" % i, description="計程車" if i % 2 else "午餐")
+            for i in range(1, 61)]
+    exp = write(tmp_path / "e.jsonl", jsonl(rows))
+    mock = write(tmp_path / "m.json", json.dumps({
+        "C%04d" % i: (["bad", '{"category":"meal","merchant":null,"confidence":%d}' % i] if i % 3 else [None])
+        for i in range(1, 61)}))
+    outs = []
+    for n in ("1", "8", "16"):
+        out = tmp_path / ("o%s.jsonl" % n)
+        p = categorize(exp, out, mock, extra=["--workers", n])
+        outs.append((p.returncode, p.stdout, out.read_bytes()))
+    assert outs[0] == outs[1] == outs[2]
+
+
+@pytest.mark.parametrize("n", ["0", "17", "-1", "x", "1.5", "", "１"])
+def test_workers_out_of_range_usage(tmp_path, n):
+    out = tmp_path / "o.jsonl"
+    assert_error(categorize(EXPENSES, out, extra=["--workers", n]), "USAGE", 2)
+    assert not out.exists()
+
+
+# ---------- B2 --cache-dir ----------
+
+def test_cache_second_run_hits(tmp_path):
+    cache = tmp_path / "cache"
+    out1, out2 = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+    p1 = categorize(EXPENSES, out1, extra=["--cache-dir", cache])
+    p2 = categorize(EXPENSES, out2, extra=["--cache-dir", cache])
+    o1, o2 = out_json(p1), out_json(p2)
+    assert p1.returncode == p2.returncode == 5
+    assert o1["llm_calls"] == 16
+    # 8 筆 llm 結果命中快取；C0010、C0015 是 fallback 不得快取，各再呼叫 3 次
+    assert o2["llm_calls"] == 6
+    o1.pop("llm_calls"), o2.pop("llm_calls")
+    assert o1 == o2
+    assert out1.read_bytes() == out2.read_bytes()
+    # 和不用快取的輸出逐位元組相同
+    out3 = tmp_path / "c.jsonl"
+    p3 = categorize(EXPENSES, out3)
+    assert out3.read_bytes() == out1.read_bytes()
+    assert p3.stdout == p1.stdout
+
+
+def test_cache_hit_does_not_use_mock(tmp_path):
+    cache = tmp_path / "cache"
+    exp = write(tmp_path / "e.jsonl", jsonl([claim()]))
+    m1 = write(tmp_path / "m1.json", json.dumps({"C0001": ['{"category":"meal","merchant":"x","confidence":80}']}))
+    m2 = write(tmp_path / "m2.json", json.dumps({}))
+    out = tmp_path / "o.jsonl"
+    assert categorize(exp, out, m1, extra=["--cache-dir", cache]).returncode == 0
+    first = out.read_bytes()
+    p = categorize(exp, out, m2, extra=["--cache-dir", cache])
+    assert p.returncode == 0 and out_json(p)["llm_calls"] == 0
+    assert out.read_bytes() == first
+
+
+@pytest.mark.parametrize("field,value", [("description", "晚餐"), ("amount", "101"), ("currency", "USD"),
+                                         ("rev", 2)])
+def test_cache_key_fields_miss(tmp_path, field, value):
+    cache = tmp_path / "cache"
+    exp = write(tmp_path / "e.jsonl", jsonl([claim()]))
+    resp = ['{"category":"meal","merchant":"x","confidence":80}']
+    m1 = write(tmp_path / "m1.json", json.dumps({"C0001": resp}))
+    out = tmp_path / "o.jsonl"
+    assert categorize(exp, out, m1, extra=["--cache-dir", cache]).returncode == 0
+    exp2 = write(tmp_path / "e2.jsonl", jsonl([claim(**{field: value})]))
+    p = categorize(exp2, out, m1, extra=["--cache-dir", cache])
+    assert out_json(p)["llm_calls"] == 1
+
+
+def test_cache_key_model_name(tmp_path):
+    """真實模式的模型名稱不同不得命中 mock 的快取（真實呼叫連到本機關閉的埠 → LLM_ERROR）。"""
+    cache = tmp_path / "cache"
+    exp = write(tmp_path / "e.jsonl", jsonl([claim()]))
+    m1 = write(tmp_path / "m1.json", json.dumps({"C0001": ['{"category":"meal","merchant":"x","confidence":80}']}))
+    out = tmp_path / "o.jsonl"
+    assert categorize(exp, out, m1, extra=["--cache-dir", cache]).returncode == 0
+    env = {"LLM_API_KEY": "k", "LLM_MODEL": "m", "LLM_BASE_URL": "http://127.0.0.1:9/v1"}
+    p = run_cli("categorize", "--expenses", exp, "--employees", EMPLOYEES, "--rates", RATES, "--out", out,
+                "--cache-dir", cache, env=env)
+    assert p.returncode == 5 and out_json(p)["llm_calls"] == 3
+
+
+def test_cache_normalized_claim_id_hits(tmp_path):
+    cache = tmp_path / "cache"
+    m1 = write(tmp_path / "m1.json", json.dumps({"C0001": ['{"category":"meal","merchant":"x","confidence":80}']}))
+    out = tmp_path / "o.jsonl"
+    categorize(write(tmp_path / "e.jsonl", jsonl([claim()])), out, m1, extra=["--cache-dir", cache])
+    p = categorize(write(tmp_path / "e2.jsonl", jsonl([claim(claim_id=" ｃ0001", description=" 午餐 ")])), out,
+                   m1, extra=["--cache-dir", cache])
+    assert out_json(p)["llm_calls"] == 0
+
+
+def test_cache_with_workers_identical(tmp_path):
+    cache = tmp_path / "cache"
+    a, b = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+    categorize(EXPENSES, a, extra=["--cache-dir", cache, "--workers", "8"])
+    p = categorize(EXPENSES, b, extra=["--cache-dir", cache, "--workers", "8"])
+    assert a.read_bytes() == b.read_bytes() and out_json(p)["llm_calls"] == 6
+
+
+def test_cache_dir_created_and_corrupt_entries_ignored(tmp_path):
+    cache = tmp_path / "new" / "cache"
+    out = tmp_path / "o.jsonl"
+    assert categorize(EXPENSES, out, extra=["--cache-dir", cache]).returncode == 5
+    assert cache.is_dir()
+    for f in cache.rglob("*"):
+        if f.is_file():
+            f.write_bytes(b"garbage")
+    p = categorize(EXPENSES, out, extra=["--cache-dir", cache])
+    assert p.returncode == 5 and out_json(p)["llm_calls"] == 16
+    assert "Traceback" not in p.stderr.decode()
+"""Load reusable validated data and build the validate command's report."""
+
+from dataclasses import dataclass
+from typing import List
+
+from expense.claims import Claim, check_claim, deduplicate, reported_claim_id
+from expense.employees import HEADER as EMPLOYEE_HEADER, EmployeesResult, validate_employees
+from expense.jsonparse import JSONParseError, parse_strict
+from expense.rates import HEADER as RATE_HEADER, RatesResult, validate_rates
+from expense.readers import binary_lines, open_input, read_csv
+from expense.text import is_blank
+
+
+@dataclass
+class ValidationResult:
+    effective: List[Claim]
+    rejected: List[dict]
+    total_lines: int
+    blank_lines: int
+    employees: EmployeesResult
+    rates: RatesResult
+
+    @property
+    def records(self):
+        return self.total_lines - self.blank_lines
+
+    @property
+    def exit_code(self):
+        return 3 if self.rejected or self.employees.rejected or self.rates.rejected else 0
+
+    def summary(self):
+        return {
+            "expenses": {"total_lines": self.total_lines, "blank_lines": self.blank_lines,
+                         "records": self.records, "effective": len(self.effective),
+                         "rejected": self.rejected},
+            "employees": self.employees.summary(),
+            "rates": self.rates.summary(),
+        }
+
+
+def load_all(expenses_path, employees_path, rates_path, *, preflight=None):
+    """Preflight input files in spec order, then run all validation stages.
+
+    Keep expenses open while checking both CSVs so no expense content needs to
+    be buffered or reparsed. Each expense line is independently decoded.
+    An optional preflight checks command-specific inputs after the CSVs and
+    before any record validation.
+    """
+    with open_input(expenses_path) as stream:
+        employee_rows = read_csv(employees_path, EMPLOYEE_HEADER)
+        rate_rows = read_csv(rates_path, RATE_HEADER)
+        if preflight is not None:
+            preflight()
+        employees = validate_employees(employee_rows)
+        rates = validate_rates(rate_rows)
+        candidates = []
+        rejected = []
+        total_lines = 0
+        blank_lines = 0
+        for number, raw in binary_lines(stream):
+            total_lines = number
+            try:
+                line = raw.decode("utf-8", errors="strict")
+                if is_blank(line):
+                    blank_lines += 1
+                    continue
+                obj = parse_strict(line)
+                if not isinstance(obj, dict):
+                    raise JSONParseError("expected an object")
+            except (UnicodeError, JSONParseError):
+                rejected.append({"line": number, "claim_id": None, "errors": ["INVALID_JSON"]})
+                continue
+            claim, errors = check_claim(obj, employees, rates)
+            if errors:
+                rejected.append({"line": number, "claim_id": reported_claim_id(obj), "errors": errors})
+            else:
+                claim.line = number
+                candidates.append(claim)
+    effective, duplicate_rejections = deduplicate(candidates)
+    rejected.extend(duplicate_rejections)
+    rejected.sort(key=lambda item: item["line"])
+    return ValidationResult(effective, rejected, total_lines, blank_lines, employees, rates)
+"""G5 文字正規化。"""
+
+import re
+import unicodedata
+
+
+WHITE_SPACE = ("\u0009\u000a\u000b\u000c\u000d\u0020\u0085\u00a0\u1680"
+               "\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
+               "\u2028\u2029\u202f\u205f\u3000")
+_SPACE_RUN = re.compile("[" + WHITE_SPACE + "]+")
+_ASCII_UPPER = str.maketrans("abcdefghijklmnopqrstuvwxyz", "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+
+
+def is_blank(s: str) -> bool:
+    """Test physical-line whitespace, before any normalization."""
+    return all(char in WHITE_SPACE for char in s)
+
+
+def t_norm(s: str) -> str:
+    return _SPACE_RUN.sub(" ", unicodedata.normalize("NFKC", s).strip(WHITE_SPACE))
+
+
+def id_norm(s: str) -> str:
+    return t_norm(s).translate(_ASCII_UPPER)
+expense/rates.py:7:from decimal import Decimal
+expense/rates.py:19:    rates: Dict[str, List[Tuple[date, Decimal]]]
+expense/rates.py:25:            return Decimal(1)
+expense/rates.py:28:        index = bisect_right(entries, (spent_on, Decimal("Infinity"))) - 1
+expense/rates.py:52:        rate = Decimal(value) if RATE_VALUE.fullmatch(value) else None
+expense/commands.py:8:from expense.jsonparse import JSONParseError, parse_strict
+expense/commands.py:67:                obj = parse_strict(line)
+expense/llm.py:7:from expense.jsonparse import JSONParseError, parse_strict
+expense/llm.py:24:            responses = parse_strict(content)
+expense/jsonparse.py:4:from decimal import Decimal
+expense/jsonparse.py:24:def parse_strict(data):
+expense/jsonparse.py:26:    整數為 int，帶小數點或指數的數字為 decimal.Decimal。不檢查頂層型別。"""
+expense/jsonparse.py:31:                          parse_float=Decimal)
+expense/claims.py:6:from decimal import Decimal
+expense/claims.py:33:    amount: Decimal
+expense/claims.py:38:    rate: Decimal
+expense/claims.py:102:            values[field] = Decimal(value)
+expense/jsonout.py:6:def dumps(obj) -> str:
+expense/jsonout.py:8:    return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+expense/args.py:15:             "audit": (), "serve": ("host",)}
+expense/args.py:54:        options.setdefault("host", "127.0.0.1")
+expense/classify.py:5:from expense.jsonparse import JSONParseError, parse_strict
+expense/classify.py:40:        obj = parse_strict(content)
+expense/classify.py:77:    user = "<claim>\n" + dumps({
+expense/categorize_cmd.py:52:                    stream.write(dumps(row) + "\n")
+expense/audit.py:5:from decimal import Decimal, ROUND_HALF_UP
+expense/audit.py:12:from expense.jsonparse import JSONParseError, parse_strict
+expense/audit.py:39:            obj = parse_strict(line)
+expense/audit.py:87:        amount_twd = int((claim.amount * claim.rate).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+expense/cli.py:34:        output = (dumps(summary) + "\n").encode("utf-8")
+expense/server.py:17:from expense.jsonparse import JSONParseError, parse_strict
+expense/server.py:30:    return status, [("Content-Type", JSON_TYPE)] + list(headers), dumps(obj).encode("utf-8")
+expense/server.py:167:            obj = parse_strict(body)
+expense/server.py:216:    host, port = options.get("host", "127.0.0.1"), options["port"]
+expense/server.py:218:        server = ExpenseHTTPServer((host, port), RequestHandler)
+expense/server.py:220:        raise ExpenseError("PORT_UNAVAILABLE", 1, "cannot bind {}:{}: {}".format(host, port, exc)) from exc
+expense/server.py:226:        print("listening on http://{}:{}".format(host, port), file=sys.stderr, flush=True)
+
+exec
+/bin/zsh -lc '.venv/bin/python -m pytest -q --ignore=tests/test_serve.py --ignore=tests/test_web.py' in /Users/tateru/Desktop/光寶
+exec
+/bin/zsh -lc "sed -n '320,400p' tests/test_validate.py; sed -n '1,100p' tests/test_serve.py; .venv/bin/python - <<'PY'
+import inspect
+from http.server import BaseHTTPRequestHandler
+print(inspect.getsource(BaseHTTPRequestHandler.parse_request))
+print(inspect.getsource(BaseHTTPRequestHandler.send_error))
+PY" in /Users/tateru/Desktop/光寶
+ succeeded in 0ms:
+
+
+def test_employee_row_checks(files):
+    r = emp_result(files, [
+        "E001,陳怡安,業務部,Asia/Taipei,true",
+        "E002,a,b,asia/taipei,true",          # 時區區分大小寫
+        "E003,a,b,US/Pacific,True",           # Link 名稱 OK；active 區分大小寫
+        "x,,  ,UTC+8,yes",
+        "E004,too,many,cols,true,extra",
+        "E005,\"Lee, Daniel\",研發部,Asia/Singapore,false",
+        "Ｅ００６,n,d,UTC,　true　",
+        "E006,n,d,UTC,true",
+        "bad,n,d,UTC,true",
+        "BAD,n,d,UTC,true",
+        "E007," + "名" * 51 + ",d,UTC,true",
+        "E008," + "名" * 50 + "," + "部" * 31 + ",UTC,true",
+    ])
+    assert r["rows"] == 12
+    assert r["usable"] == 2  # E001、E005
+    assert r["rejected"] == [
+        {"row": 3, "employee_id": "E002", "errors": ["EMP_INVALID_TZ"]},
+        {"row": 4, "employee_id": "E003", "errors": ["EMP_INVALID_ACTIVE"]},
+        {"row": 5, "employee_id": "X", "errors": ["EMP_INVALID_ID", "EMP_INVALID_NAME", "EMP_INVALID_DEPARTMENT",
+                                                   "EMP_INVALID_TZ", "EMP_INVALID_ACTIVE"]},
+        {"row": 6, "employee_id": None, "errors": ["EMP_BAD_ROW"]},
+        {"row": 8, "employee_id": "E006", "errors": ["EMP_DUPLICATE_ID"]},
+        {"row": 9, "employee_id": "E006", "errors": ["EMP_DUPLICATE_ID"]},
+        {"row": 10, "employee_id": "BAD", "errors": ["EMP_INVALID_ID"]},
+        {"row": 11, "employee_id": "BAD", "errors": ["EMP_INVALID_ID"]},
+        {"row": 12, "employee_id": "E007", "errors": ["EMP_INVALID_NAME"]},
+        {"row": 13, "employee_id": "E008", "errors": ["EMP_INVALID_DEPARTMENT"]},
+    ]
+
+
+def test_employee_blank_rows_skipped_but_counted(files, tmp_path):
+    exp, emp, rate = files([])
+    write(emp, EMP_HEADER + "\n\n \nE001,a,b,UTC,true\nE001\n")
+    r = out_json(validate(exp, emp, rate))["employees"]
+    assert r == {"rows": 2, "usable": 1, "rejected": [{"row": 5, "employee_id": None, "errors": ["EMP_BAD_ROW"]}]}
+
+
+def test_duplicate_with_other_errors_still_reported(files):
+    r = emp_result(files, ["E001,a,b,Bad/Zone,true", "e001,a,b,UTC,true"])
+    assert r["usable"] == 0
+    assert r["rejected"] == [
+        {"row": 2, "employee_id": "E001", "errors": ["EMP_INVALID_TZ", "EMP_DUPLICATE_ID"]},
+        {"row": 3, "employee_id": "E001", "errors": ["EMP_DUPLICATE_ID"]},
+    ]
+
+
+def test_inactive_employee_is_usable(files):
+    assert emp_result(files, ["E006,a,b,UTC,false"]) == {"rows": 1, "usable": 1, "rejected": []}
+
+
+# ---------- 匯率檔 ----------
+
+def test_rate_row_checks(files):
+    r = out_json(validate(*files([], rate_rows=[
+        "USD,2026-10-01,32.10",
+        "twd,2026-10-01,1",
+        "US,2026-02-30,abc",
+        "JPY,2026-10-01,0.000000",
+        "JPY,2026-10-02,1.1234567",
+        "ｊｐｙ,2026-10-03,０.５",
+        "EUR,2026-11-01",
+        "usd ,2026-10-01,9",
+        "EUR,2026-11-02,1.",
+    ])))["rates"]
+    assert r["rows"] == 9 and r["usable"] == 1  # ｊｐｙ 2026-10-03
+    assert r["rejected"] == [
+        {"row": 2, "errors": ["RATE_DUPLICATE"]},
+        {"row": 3, "errors": ["RATE_INVALID_CURRENCY"]},
+        {"row": 4, "errors": ["RATE_INVALID_CURRENCY", "RATE_INVALID_DATE", "RATE_INVALID_VALUE"]},
+        {"row": 5, "errors": ["RATE_INVALID_VALUE"]},
+        {"row": 6, "errors": ["RATE_INVALID_VALUE"]},
+        {"row": 8, "errors": ["RATE_BAD_ROW"]},
+        {"row": 9, "errors": ["RATE_DUPLICATE"]},
+        {"row": 10, "errors": ["RATE_INVALID_VALUE"]},
+    ]
+
+
+"""功能 4：serve。狀態碼判定順序、錯誤格式、冪等鍵（重放、衝突、並行）。
+伺服器測試會綁本機埠，由 Claude 在沙箱外執行。"""
+import http.client
+import json
+import socket
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import pytest
+
+from conftest import (EMPLOYEES, RATES, ROOT, assert_error, base_env, claim, mock_env, run_cli, write)
+
+JSON_CT = "application/json; charset=utf-8"
+
+
+def free_port():
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    port = s.getsockname()[1]
+    s.close()
+    return port
+
+
+def good(conf):
+    return json.dumps({"category": "meal", "merchant": "店", "confidence": conf})
+
+
+MOCK = {
+    "C0001": [good(10), good(20), good(30)],
+    "C0002": [good(i) for i in range(1, 40)],
+    "C0003": ["not json", good(70)],
+    "C0004": [good(41), good(42)],
+    "C0005": [good(51), good(52)],
+}
+
+
+@pytest.fixture(scope="module")
+def server(tmp_path_factory):
+    d = tmp_path_factory.mktemp("srv")
+    mock = write(d / "mock.json", json.dumps(MOCK))
+    port = free_port()
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+         "--rates", str(RATES)],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+    deadline = time.time() + 15
+    while time.time() < deadline:
+        try:
+            c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+            c.request("GET", "/health")
+            if c.getresponse().status == 200:
+                break
+        except OSError:
+            time.sleep(0.1)
+    else:
+        proc.kill()
+        raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+    yield port
+    proc.terminate()
+    out, _ = proc.communicate(timeout=10)
+    assert out == b"", "serve 不得在 stdout 輸出"
+
+
+def req(port, method, path, body=None, headers=None, ct=JSON_CT):
+    h = dict(headers or {})
+    if ct is not None and method == "POST":
+        h.setdefault("Content-Type", ct)
+    if isinstance(body, (dict, list)):
+        body = json.dumps(body, ensure_ascii=False).encode()
+    elif isinstance(body, str):
+        body = body.encode()
+    c = http.client.HTTPConnection("127.0.0.1", port, timeout=30)
+    c.request(method, path, body=body, headers=h)
+    r = c.getresponse()
+    data = r.read()
+    c.close()
+    return r.status, {k.lower(): v for k, v in r.getheaders()}, data
+
+
+def err_body(code, details=()):
+    return json.dumps({"error": code, "details": list(details)}, separators=(",", ":")).encode()
+
+
+def post(port, body, key=None, ct=JSON_CT, headers=None):
+    h = dict(headers or {})
+    if key is not None:
+        h["Idempotency-Key"] = key
+    return req(port, "POST", "/v1/categorize", body, h, ct=ct)
+
+
+# ---------- 端點與 404/405 ----------
+
+def test_health(server):
+    s, h, b = req(server, "GET", "/health")
+    assert (s, b) == (200, b'{"status":"ok"}')
+    assert h["content-type"] == JSON_CT
+    assert req(server, "GET", "/health?x=1")[0] == 200
+
+    def parse_request(self):
+        """Parse a request (internal).
+
+        The request should be stored in self.raw_requestline; the results
+        are in self.command, self.path, self.request_version and
+        self.headers.
+
+        Return True for success, False for failure; on failure, any relevant
+        error response has already been sent back.
+
+        """
+        self.command = None  # set in case of error on the first line
+        self.request_version = version = self.default_request_version
+        self.close_connection = True
+        requestline = str(self.raw_requestline, 'iso-8859-1')
+        requestline = requestline.rstrip('\r\n')
+        self.requestline = requestline
+        words = requestline.split()
+        if len(words) == 0:
+            return False
+
+        if len(words) >= 3:  # Enough to determine protocol version
+            version = words[-1]
+            try:
+                if not version.startswith('HTTP/'):
+                    raise ValueError
+                base_version_number = version.split('/', 1)[1]
+                version_number = base_version_number.split(".")
+                # RFC 2145 section 3.1 says there can be only one "." and
+                #   - major and minor numbers MUST be treated as
+                #      separate integers;
+                #   - HTTP/2.4 is a lower version than HTTP/2.13, which in
+                #      turn is lower than HTTP/12.3;
+                #   - Leading zeros MUST be ignored by recipients.
+                if len(version_number) != 2:
+                    raise ValueError
+                version_number = int(version_number[0]), int(version_number[1])
+            except (ValueError, IndexError):
+                self.send_error(
+                    HTTPStatus.BAD_REQUEST,
+                    "Bad request version (%r)" % version)
+                return False
+            if version_number >= (1, 1) and self.protocol_version >= "HTTP/1.1":
+                self.close_connection = False
+            if version_number >= (2, 0):
+                self.send_error(
+                    HTTPStatus.HTTP_VERSION_NOT_SUPPORTED,
+                    "Invalid HTTP version (%s)" % base_version_number)
+                return False
+            self.request_version = version
+
+        if not 2 <= len(words) <= 3:
+            self.send_error(
+                HTTPStatus.BAD_REQUEST,
+                "Bad request syntax (%r)" % requestline)
+            return False
+        command, path = words[:2]
+        if len(words) == 2:
+            self.close_connection = True
+            if command != 'GET':
+                self.send_error(
+                    HTTPStatus.BAD_REQUEST,
+                    "Bad HTTP/0.9 request type (%r)" % command)
+                return False
+        self.command, self.path = command, path
+
+        # gh-87389: The purpose of replacing '//' with '/' is to protect
+        # against open redirect attacks possibly triggered if the path starts
+        # with '//' because http clients treat //path as an absolute URI
+        # without scheme (similar to http://path) rather than a path.
+        if self.path.startswith('//'):
+            self.path = '/' + self.path.lstrip('/')  # Reduce to a single /
+
+        # Examine the headers and look for a Connection directive.
+        try:
+            self.headers = http.client.parse_headers(self.rfile,
+                                                     _class=self.MessageClass)
+        except http.client.LineTooLong as err:
+            self.send_error(
+                HTTPStatus.REQUEST_HEADER_FIELDS_TOO_LARGE,
+                "Line too long",
+                str(err))
+            return False
+        except http.client.HTTPException as err:
+            self.send_error(
+                HTTPStatus.REQUEST_HEADER_FIELDS_TOO_LARGE,
+                "Too many headers",
+                str(err)
+            )
+            return False
+
+        conntype = self.headers.get('Connection', "")
+        if conntype.lower() == 'close':
+            self.close_connection = True
+        elif (conntype.lower() == 'keep-alive' and
+              self.protocol_version >= "HTTP/1.1"):
+            self.close_connection = False
+        # Examine the headers and look for an Expect directive
+        expect = self.headers.get('Expect', "")
+        if (expect.lower() == "100-continue" and
+                self.protocol_version >= "HTTP/1.1" and
+                self.request_version >= "HTTP/1.1"):
+            if not self.handle_expect_100():
+                return False
+        return True
+
+    def send_error(self, code, message=None, explain=None):
+        """Send and log an error reply.
+
+        Arguments are
+        * code:    an HTTP error code
+                   3 digits
+        * message: a simple optional 1 line reason phrase.
+                   *( HTAB / SP / VCHAR / %x80-FF )
+                   defaults to short entry matching the response code
+        * explain: a detailed message defaults to the long entry
+                   matching the response code.
+
+        This sends an error response (so it must be called before any
+        output has been generated), logs the error, and finally sends
+        a piece of HTML explaining the error to the user.
+
+        """
+
+        try:
+            shortmsg, longmsg = self.responses[code]
+        except KeyError:
+            shortmsg, longmsg = '???', '???'
+        if message is None:
+            message = shortmsg
+        if explain is None:
+            explain = longmsg
+        self.log_error("code %d, message %s", code, message)
+        self.send_response(code, message)
+        self.send_header('Connection', 'close')
+
+        # Message body is omitted for cases described in:
+        #  - RFC7230: 3.3. 1xx, 204(No Content), 304(Not Modified)
+        #  - RFC7231: 6.3.6. 205(Reset Content)
+        body = None
+        if (code >= 200 and
+            code not in (HTTPStatus.NO_CONTENT,
+                         HTTPStatus.RESET_CONTENT,
+                         HTTPStatus.NOT_MODIFIED)):
+            # HTML encode to prevent Cross Site Scripting attacks
+            # (see bug #1100201)
+            content = (self.error_message_format % {
+                'code': code,
+                'message': html.escape(message, quote=False),
+                'explain': html.escape(explain, quote=False)
+            })
+            body = content.encode('UTF-8', 'replace')
+            self.send_header("Content-Type", self.error_content_type)
+            self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+
+        if self.command != 'HEAD' and body:
+            self.wfile.write(body)
+
+
+codex
+已確認浮點數輸出、空白 host、路由正規化與伺服器綁定設定的問題。另有一點要處理：`GARBAGE` 會讓標準庫沿用 HTTP/0.9，省略狀態列與標頭；我會在 JSON 錯誤回應中補上 HTTP/1.0，確保能收到 400 與正確的 Content-Type。
+
+ exited 1 in 20533ms:
+........................................................FF.....FFF...... [ 23%]
+........................................................................ [ 47%]
+.......................F................................................ [ 71%]
+........................................................................ [ 95%]
+.........FFFFF.                                                          [100%]
+=================================== FAILURES ===================================
+__________________________ test_cache_second_run_hits __________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-104/test_cache_second_run_hits0')
+
+    def test_cache_second_run_hits(tmp_path):
+        cache = tmp_path / "cache"
+        out1, out2 = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+        p1 = categorize(EXPENSES, out1, extra=["--cache-dir", cache])
+        p2 = categorize(EXPENSES, out2, extra=["--cache-dir", cache])
+        o1, o2 = out_json(p1), out_json(p2)
+        assert p1.returncode == p2.returncode == 5
+        assert o1["llm_calls"] == 16
+        # 8 筆 llm 結果命中快取；C0010、C0015 是 fallback 不得快取，各再呼叫 3 次
+>       assert o2["llm_calls"] == 6
+E       assert 16 == 6
+
+tests/test_bonus.py:66: AssertionError
+_______________________ test_cache_hit_does_not_use_mock _______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-104/test_cache_hit_does_not_use_mo0')
+
+    def test_cache_hit_does_not_use_mock(tmp_path):
+        cache = tmp_path / "cache"
+        exp = write(tmp_path / "e.jsonl", jsonl([claim()]))
+        m1 = write(tmp_path / "m1.json", json.dumps({"C0001": ['{"category":"meal","merchant":"x","confidence":80}']}))
+        m2 = write(tmp_path / "m2.json", json.dumps({}))
+        out = tmp_path / "o.jsonl"
+        assert categorize(exp, out, m1, extra=["--cache-dir", cache]).returncode == 0
+        first = out.read_bytes()
+        p = categorize(exp, out, m2, extra=["--cache-dir", cache])
+>       assert p.returncode == 0 and out_json(p)["llm_calls"] == 0
+E       assert (5 == 0)
+E        +  where 5 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...returncode=5, stdout=b'{"effective":1,"rejected":0,"llm":0,"fallback":1,"needs_review":1,"llm_calls":3}\n', stderr=b'').returncode
+
+tests/test_bonus.py:86: AssertionError
+_____________________ test_cache_normalized_claim_id_hits ______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-104/test_cache_normalized_claim_id0')
+
+    def test_cache_normalized_claim_id_hits(tmp_path):
+        cache = tmp_path / "cache"
+        m1 = write(tmp_path / "m1.json", json.dumps({"C0001": ['{"category":"meal","merchant":"x","confidence":80}']}))
+        out = tmp_path / "o.jsonl"
+        categorize(write(tmp_path / "e.jsonl", jsonl([claim()])), out, m1, extra=["--cache-dir", cache])
+        p = categorize(write(tmp_path / "e2.jsonl", jsonl([claim(claim_id=" ｃ0001", description=" 午餐 ")])), out,
+                       m1, extra=["--cache-dir", cache])
+>       assert out_json(p)["llm_calls"] == 0
+E       assert 1 == 0
+
+tests/test_bonus.py:124: AssertionError
+______________________ test_cache_with_workers_identical _______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-104/test_cache_with_workers_identi0')
+
+    def test_cache_with_workers_identical(tmp_path):
+        cache = tmp_path / "cache"
+        a, b = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+        categorize(EXPENSES, a, extra=["--cache-dir", cache, "--workers", "8"])
+        p = categorize(EXPENSES, b, extra=["--cache-dir", cache, "--workers", "8"])
+>       assert a.read_bytes() == b.read_bytes() and out_json(p)["llm_calls"] == 6
+E       assert (b'{"claim_id"...LM_ERROR"]}\n' == b'{"claim_id"...LM_ERROR"]}\n'
+E         
+E         Use -v to get more diff and 16 == 6)
+
+tests/test_bonus.py:132: AssertionError
+______________ test_cache_dir_created_and_corrupt_entries_ignored ______________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-104/test_cache_dir_created_and_cor0')
+
+    def test_cache_dir_created_and_corrupt_entries_ignored(tmp_path):
+        cache = tmp_path / "new" / "cache"
+        out = tmp_path / "o.jsonl"
+        assert categorize(EXPENSES, out, extra=["--cache-dir", cache]).returncode == 5
+>       assert cache.is_dir()
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-104/test_cache_dir_created_and_cor0/new/cache').is_dir
+
+tests/test_bonus.py:139: AssertionError
+_______________________ test_usage_errors_exit_2[args13] _______________________
+
+args = ['serve', '--port', '18080', '--employees', PosixPath('/Users/tateru/Desktop/光寶/employees.csv'), '--rates', ...]
+
+    @pytest.mark.parametrize("args", [
+        [],
+        ["nope"],
+        ["validate"],
+        ["validate", "--expenses", EXPENSES, "--employees", EMPLOYEES],
+        ["validate", "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates", RATES, "--bogus", "x"],
+        ["validate", "--expenses", EXPENSES, "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates", RATES],
+        ["validate", "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates"],
+        ["validate", "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates", RATES, "stray"],
+        ["validate", "--help"],
+        ["serve", "--port", "0", "--employees", EMPLOYEES, "--rates", RATES],
+        ["serve", "--port", "65536", "--employees", EMPLOYEES, "--rates", RATES],
+        ["serve", "--port", "abc", "--employees", EMPLOYEES, "--rates", RATES],
+        ["serve", "--port", "８０８０", "--employees", EMPLOYEES, "--rates", RATES],
+        ["serve", "--port", "18080", "--employees", EMPLOYEES, "--rates", RATES, "--host", ""],
+        ["audit", "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates", RATES],
+        ["categorize", "--expenses", EXPENSES, "--employees", EMPLOYEES, "--rates", RATES],
+    ])
+    def test_usage_errors_exit_2(args):
+>       assert_error(run_cli(*args), "USAGE", 2)
+
+tests/test_common.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '18080', '--em... '--host', ''], returncode=4, stdout=b'', stderr=b'ERROR LLM_CONFIG_MISSING: LLM_API_KEY and LLM_MODEL are required\n')
+code = 'USAGE', exit_code = 2
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+>       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+E       AssertionError: (4, 'ERROR LLM_CONFIG_MISSING: LLM_API_KEY and LLM_MODEL are required
+E         ')
+E       assert 4 == 2
+E        +  where 4 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '18080', '--em... '--host', ''], returncode=4, stdout=b'', stderr=b'ERROR LLM_CONFIG_MISSING: LLM_API_KEY and LLM_MODEL are required\n').returncode
+
+tests/conftest.py:60: AssertionError
+__________ test_non_string_claim_id_echoed_as_original_json[1.5-1.5] ___________
+
+files = <function files.<locals>.make at 0x106220820>, raw = '1.5'
+shown = '1.5'
+
+    @pytest.mark.parametrize("raw,shown", [("1.5", "1.5"), ("1e5", "1e5"), ("-0.0", "-0.0"), ("[2.0]", "[2.0]"),
+                                           ('{"a":1.5}', '{"a":1.5}'), ("12", "12")])
+    def test_non_string_claim_id_echoed_as_original_json(files, raw, shown):
+        """驗收問題 1：claim_id 原值存在但不是字串時照填原 JSON 值（浮點數不得讓程式失敗）。"""
+        line = json.dumps(claim(), ensure_ascii=False).replace('"claim_id": "C0001"', '"claim_id": ' + raw)
+        p = validate(*files([line]))
+>       assert p.returncode == 3, p.stderr.decode()
+E       AssertionError: ERROR INTERNAL: Object of type Decimal is not JSON serializable
+E         
+E       assert 1 == 3
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...oe0/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: Object of type Decimal is not JSON serializable\n').returncode
+
+tests/test_validate.py:419: AssertionError
+__________ test_non_string_claim_id_echoed_as_original_json[1e5-1e5] ___________
+
+files = <function files.<locals>.make at 0x1061775e0>, raw = '1e5'
+shown = '1e5'
+
+    @pytest.mark.parametrize("raw,shown", [("1.5", "1.5"), ("1e5", "1e5"), ("-0.0", "-0.0"), ("[2.0]", "[2.0]"),
+                                           ('{"a":1.5}', '{"a":1.5}'), ("12", "12")])
+    def test_non_string_claim_id_echoed_as_original_json(files, raw, shown):
+        """驗收問題 1：claim_id 原值存在但不是字串時照填原 JSON 值（浮點數不得讓程式失敗）。"""
+        line = json.dumps(claim(), ensure_ascii=False).replace('"claim_id": "C0001"', '"claim_id": ' + raw)
+        p = validate(*files([line]))
+>       assert p.returncode == 3, p.stderr.decode()
+E       AssertionError: ERROR INTERNAL: Object of type Decimal is not JSON serializable
+E         
+E       assert 1 == 3
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...oe1/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: Object of type Decimal is not JSON serializable\n').returncode
+
+tests/test_validate.py:419: AssertionError
+_________ test_non_string_claim_id_echoed_as_original_json[-0.0--0.0] __________
+
+files = <function files.<locals>.make at 0x10667c0d0>, raw = '-0.0'
+shown = '-0.0'
+
+    @pytest.mark.parametrize("raw,shown", [("1.5", "1.5"), ("1e5", "1e5"), ("-0.0", "-0.0"), ("[2.0]", "[2.0]"),
+                                           ('{"a":1.5}', '{"a":1.5}'), ("12", "12")])
+    def test_non_string_claim_id_echoed_as_original_json(files, raw, shown):
+        """驗收問題 1：claim_id 原值存在但不是字串時照填原 JSON 值（浮點數不得讓程式失敗）。"""
+        line = json.dumps(claim(), ensure_ascii=False).replace('"claim_id": "C0001"', '"claim_id": ' + raw)
+        p = validate(*files([line]))
+>       assert p.returncode == 3, p.stderr.decode()
+E       AssertionError: ERROR INTERNAL: Object of type Decimal is not JSON serializable
+E         
+E       assert 1 == 3
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...oe2/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: Object of type Decimal is not JSON serializable\n').returncode
+
+tests/test_validate.py:419: AssertionError
+________ test_non_string_claim_id_echoed_as_original_json[[2.0]-[2.0]] _________
+
+files = <function files.<locals>.make at 0x10667c160>, raw = '[2.0]'
+shown = '[2.0]'
+
+    @pytest.mark.parametrize("raw,shown", [("1.5", "1.5"), ("1e5", "1e5"), ("-0.0", "-0.0"), ("[2.0]", "[2.0]"),
+                                           ('{"a":1.5}', '{"a":1.5}'), ("12", "12")])
+    def test_non_string_claim_id_echoed_as_original_json(files, raw, shown):
+        """驗收問題 1：claim_id 原值存在但不是字串時照填原 JSON 值（浮點數不得讓程式失敗）。"""
+        line = json.dumps(claim(), ensure_ascii=False).replace('"claim_id": "C0001"', '"claim_id": ' + raw)
+        p = validate(*files([line]))
+>       assert p.returncode == 3, p.stderr.decode()
+E       AssertionError: ERROR INTERNAL: Object of type Decimal is not JSON serializable
+E         
+E       assert 1 == 3
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...oe3/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: Object of type Decimal is not JSON serializable\n').returncode
+
+tests/test_validate.py:419: AssertionError
+____ test_non_string_claim_id_echoed_as_original_json[{"a":1.5}-{"a":1.5}] _____
+
+files = <function files.<locals>.make at 0x10667c280>, raw = '{"a":1.5}'
+shown = '{"a":1.5}'
+
+    @pytest.mark.parametrize("raw,shown", [("1.5", "1.5"), ("1e5", "1e5"), ("-0.0", "-0.0"), ("[2.0]", "[2.0]"),
+                                           ('{"a":1.5}', '{"a":1.5}'), ("12", "12")])
+    def test_non_string_claim_id_echoed_as_original_json(files, raw, shown):
+        """驗收問題 1：claim_id 原值存在但不是字串時照填原 JSON 值（浮點數不得讓程式失敗）。"""
+        line = json.dumps(claim(), ensure_ascii=False).replace('"claim_id": "C0001"', '"claim_id": ' + raw)
+        p = validate(*files([line]))
+>       assert p.returncode == 3, p.stderr.decode()
+E       AssertionError: ERROR INTERNAL: Object of type Decimal is not JSON serializable
+E         
+E       assert 1 == 3
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...oe4/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: Object of type Decimal is not JSON serializable\n').returncode
+
+tests/test_validate.py:419: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_bonus.py::test_cache_second_run_hits - assert 16 == 6
+FAILED tests/test_bonus.py::test_cache_hit_does_not_use_mock - assert (5 == 0)
+FAILED tests/test_bonus.py::test_cache_normalized_claim_id_hits - assert 1 == 0
+FAILED tests/test_bonus.py::test_cache_with_workers_identical - assert (b'{"c...
+FAILED tests/test_bonus.py::test_cache_dir_created_and_corrupt_entries_ignored
+FAILED tests/test_common.py::test_usage_errors_exit_2[args13] - AssertionErro...
+FAILED tests/test_validate.py::test_non_string_claim_id_echoed_as_original_json[1.5-1.5]
+FAILED tests/test_validate.py::test_non_string_claim_id_echoed_as_original_json[1e5-1e5]
+FAILED tests/test_validate.py::test_non_string_claim_id_echoed_as_original_json[-0.0--0.0]
+FAILED tests/test_validate.py::test_non_string_claim_id_echoed_as_original_json[[2.0]-[2.0]]
+FAILED tests/test_validate.py::test_non_string_claim_id_echoed_as_original_json[{"a":1.5}-{"a":1.5}]
+11 failed, 292 passed, 1 deselected in 20.38s
+
+apply patch
+patch: completed
+/Users/tateru/Desktop/光寶/expense/args.py
+/Users/tateru/Desktop/光寶/expense/jsonout.py
+/Users/tateru/Desktop/光寶/expense/jsonparse.py
+/Users/tateru/Desktop/光寶/expense/server.py
+diff --git a/expense/args.py b/expense/args.py
+index 5ea0188f2043a3bdb65cfb5c8f69ce7a2bc864f1..6478882d9ee3227880c2eb17c4510a3c0469f93c
+--- a/expense/args.py
++++ b/expense/args.py
+@@ -3,6 +3,7 @@
+ import re
+ 
+ from expense.errors import ExpenseError
++from expense.text import is_blank
+ 
+ 
+ _REQUIRED = {
+@@ -52,4 +53,6 @@
+             options[key] = int(digits)
+     if command == "serve":
+         options.setdefault("host", "127.0.0.1")
++        if is_blank(options["host"]):
++            _usage("invalid --host")
+     return command, options
+diff --git a/expense/jsonout.py b/expense/jsonout.py
+index a1b077653b35a3ce375cd49f5ff1456d27927920..263a91f7ba5eab37480adbb0fcfd1205ddb19e92
+--- a/expense/jsonout.py
++++ b/expense/jsonout.py
+@@ -2,7 +2,16 @@
+ 
+ import json
+ 
++from expense.jsonparse import JSONNumber
++
+ 
+ def dumps(obj) -> str:
+     """回傳不含結尾換行的 JSON 字串。"""
++    if isinstance(obj, JSONNumber):
++        return obj.token
++    if isinstance(obj, dict):
++        return "{" + ",".join(json.dumps(key, ensure_ascii=False) + ":" + dumps(value)
++                              for key, value in obj.items()) + "}"
++    if isinstance(obj, (list, tuple)):
++        return "[" + ",".join(dumps(value) for value in obj) + "]"
+     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+diff --git a/expense/jsonparse.py b/expense/jsonparse.py
+index ada66f0a49ee669a1d857be4076845efacebd960..f483b7a97d7cb7ddf63e708a78167db0f64e3514
+--- a/expense/jsonparse.py
++++ b/expense/jsonparse.py
+@@ -8,6 +8,15 @@
+     pass
+ 
+ 
++class JSONNumber(Decimal):
++    """A decimal JSON number retaining its original spelling for output."""
++
++    def __new__(cls, token):
++        value = super().__new__(cls, token)
++        value.token = token
++        return value
++
++
+ def _object(pairs):
+     result = {}
+     for key, value in pairs:
+@@ -23,11 +32,11 @@
+ 
+ def parse_strict(data):
+     """data 是 bytes 或 str。語法錯、非 UTF-8、NaN/Infinity、重複鍵都丟 JSONParseError。
+-    整數為 int，帶小數點或指數的數字為 decimal.Decimal。不檢查頂層型別。"""
++    整數為 int，帶小數點或指數的數字為 JSONNumber（Decimal 子類）。不檢查頂層型別。"""
+     try:
+         if isinstance(data, bytes):
+             data = data.decode("utf-8", errors="strict")
+         return json.loads(data, object_pairs_hook=_object, parse_constant=_constant,
+-                          parse_float=Decimal)
++                          parse_float=JSONNumber)
+     except (ValueError, UnicodeError, RecursionError) as exc:
+         raise JSONParseError(str(exc)) from exc
+diff --git a/expense/server.py b/expense/server.py
+index 6371cfc4eed64adb2b8af94e4ce51cb9480a1eb2..fd68e4a9d258ddb391a76ba6c8a11391e53ab478
+--- a/expense/server.py
++++ b/expense/server.py
+@@ -3,6 +3,7 @@
+ import os
+ import re
+ import signal
++import socketserver
+ import sys
+ import threading
+ from dataclasses import dataclass, field
+@@ -183,10 +184,31 @@
+             return self._dispatch
+         raise AttributeError(name)
+ 
++    def send_error(self, code, message=None, explain=None):
++        status, headers, body = _error(400 if code >= 500 else code, "BAD_REQUEST",
++                                       headers=[("Connection", "close")])
++        self.close_connection = True
++        # Malformed request lines may leave the HTTP/0.9 default in place,
++        # which otherwise suppresses the status line and all headers.
++        if self.request_version == "HTTP/0.9":
++            self.request_version = self.protocol_version
++        try:
++            self.send_response(status)
++            for name, value in headers:
++                self.send_header(name, value)
++            self.send_header("Content-Length", str(len(body)))
++            self.end_headers()
++            if self.command != "HEAD":
++                self.wfile.write(body)
++        except (BrokenPipeError, ConnectionResetError):
++            pass
++
+     def _dispatch(self):
+         self.connection.settimeout(10)
++        parts = self.requestline.split(" ")
++        path = parts[1] if len(parts) > 1 else self.path
+         status, headers, body = self.server.app.handle(
+-            self.command, self.path, self.headers, self.rfile.read)
++            self.command, path, self.headers, self.rfile.read)
+         try:
+             self.send_response(status)
+             for name, value in headers:
+@@ -200,9 +222,15 @@
+ 
+ class ExpenseHTTPServer(ThreadingHTTPServer):
+     daemon_threads = True
+-    allow_reuse_address = False
++    allow_reuse_address = True
+     request_queue_size = 128
+ 
++    def server_bind(self):
++        socketserver.TCPServer.server_bind(self)
++        host, port = self.server_address[:2]
++        self.server_name = host
++        self.server_port = port
++
+ 
+ def _terminate(signum, frame):
+     raise KeyboardInterrupt
+
+exec
+/bin/zsh -lc ".venv/bin/python - <<'PY'
+import ast
+import contextlib
+import io
+import json
+from decimal import Decimal
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from expense.args import parse_args
+from expense.errors import ExpenseError
+from expense.jsonout import dumps
+from expense.jsonparse import JSONNumber, parse_strict
+from expense.server import App, ExpenseHTTPServer, RequestHandler
+
+for raw in ('1e5', '-0.0', '1.2300E+04', '1e9999', '[2.0,{\"a\":-0.0}]', '{\"a\":[1.5,true,null]}'):
+    assert dumps(parse_strict(raw)) == raw
+assert isinstance(parse_strict('1.0'), (JSONNumber, Decimal))
+assert type(parse_strict('1')) is int
+assert dumps({'a': [True, False, None], 'b': '中文'}) == json.dumps(
+    {'a': [True, False, None], 'b': '中文'}, ensure_ascii=False, separators=(',', ':'))
+
+for host in ('', ' ', '\\t\\r\\n', '\\u3000\\u00a0'):
+    try:
+        parse_args(['serve', '--port', '18080', '--employees', 'employees.csv', '--rates', 'rates.csv', '--host', host])
+    except ExpenseError as exc:
+        assert exc.code == 'USAGE'
+    else:
+        raise AssertionError(repr(host))
+
+class MemoryConnection:
+    def __init__(self, request):
+        self.input = io.BytesIO(request)
+        self.output = io.BytesIO()
+    def makefile(self, *args):
+        return self.input
+    def sendall(self, data):
+        self.output.write(data)
+    def settimeout(self, timeout):
+        pass
+
+def exchange(request):
+    conn = MemoryConnection(request)
+    with contextlib.redirect_stderr(io.StringIO()):
+        RequestHandler(conn, ('127.0.0.1', 12345), SimpleNamespace(app=App(None, None, None)))
+    head, body = conn.output.getvalue().split(b'\\r\\n\\r\\n', 1)
+    lines = head.split(b'\\r\\n')
+    status = int(lines[0].split()[1])
+    headers = dict(line.lower().split(b': ', 1) for line in lines[1:])
+    assert headers[b'content-type'] == b'application/json; charset=utf-8'
+    assert int(headers[b'content-length']) == len(body)
+    return status, headers, body
+
+for method, path, status in [('GET', '/health', 200), ('GET', '/health?x=1', 200),
+                             ('GET', '//health', 404), ('POST', '//v1/categorize', 404),
+                             ('GET', '///health?x=1', 404)]:
+    result, headers, body = exchange(('{} {} HTTP/1.1\\r\\nHost: localhost\\r\\n\\r\\n'.format(method, path)).encode())
+    assert result == status, (method, path, result)
+for raw in (b'GARBAGE\\r\\n', b'GET / HTTP/2.0\\r\\n\\r\\n', b'GET / INVALID\\r\\n\\r\\n'):
+    status, headers, body = exchange(raw)
+    assert status == 400
+    assert headers[b'connection'] == b'close'
+    assert body == b'{\"error\":\"BAD_REQUEST\",\"details\":[]}'
+
+server = ExpenseHTTPServer.__new__(ExpenseHTTPServer)
+server.server_address = ('0.0.0.0', 18080)
+with patch('socketserver.TCPServer.server_bind') as bind, patch('socket.getfqdn', side_effect=AssertionError('reverse DNS')):
+    server.server_bind()
+    bind.assert_called_once_with(server)
+assert (server.server_name, server.server_port) == ('0.0.0.0', 18080)
+assert server.allow_reuse_address is True
+for file in Path('expense').glob('*.py'):
+    ast.parse(file.read_text(), filename=str(file), feature_version=(3, 9))
+print('Socket-free checks passed: number tokens, blank hosts, raw routes, JSON errors, bind override, Python 3.9 syntax.')
+PY
+
+git diff --check; git diff --stat; git diff -- expense/jsonparse.py expense/jsonout.py expense/args.py expense/server.py" in /Users/tateru/Desktop/光寶
+exec
+/bin/zsh -lc '.venv/bin/python -m pytest -q --ignore=tests/test_serve.py --ignore=tests/test_web.py' in /Users/tateru/Desktop/光寶
+ succeeded in 70ms:
+Socket-free checks passed: number tokens, blank hosts, raw routes, JSON errors, bind override, Python 3.9 syntax.
+ expense/args.py      |  3 +++
+ expense/jsonout.py   |  9 +++++++++
+ expense/jsonparse.py | 13 +++++++++++--
+ expense/server.py    | 32 ++++++++++++++++++++++++++++++--
+ 4 files changed, 53 insertions(+), 4 deletions(-)
+diff --git a/expense/args.py b/expense/args.py
+index 5ea0188..6478882 100644
+--- a/expense/args.py
++++ b/expense/args.py
+@@ -3,6 +3,7 @@
+ import re
+ 
+ from expense.errors import ExpenseError
++from expense.text import is_blank
+ 
+ 
+ _REQUIRED = {
+@@ -52,4 +53,6 @@ def parse_args(argv):
+             options[key] = int(digits)
+     if command == "serve":
+         options.setdefault("host", "127.0.0.1")
++        if is_blank(options["host"]):
++            _usage("invalid --host")
+     return command, options
+diff --git a/expense/jsonout.py b/expense/jsonout.py
+index a1b0776..263a91f 100644
+--- a/expense/jsonout.py
++++ b/expense/jsonout.py
+@@ -2,7 +2,16 @@
+ 
+ import json
+ 
++from expense.jsonparse import JSONNumber
++
+ 
+ def dumps(obj) -> str:
+     """回傳不含結尾換行的 JSON 字串。"""
++    if isinstance(obj, JSONNumber):
++        return obj.token
++    if isinstance(obj, dict):
++        return "{" + ",".join(json.dumps(key, ensure_ascii=False) + ":" + dumps(value)
++                              for key, value in obj.items()) + "}"
++    if isinstance(obj, (list, tuple)):
++        return "[" + ",".join(dumps(value) for value in obj) + "]"
+     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+diff --git a/expense/jsonparse.py b/expense/jsonparse.py
+index ada66f0..f483b7a 100644
+--- a/expense/jsonparse.py
++++ b/expense/jsonparse.py
+@@ -8,6 +8,15 @@ class JSONParseError(ValueError):
+     pass
+ 
+ 
++class JSONNumber(Decimal):
++    """A decimal JSON number retaining its original spelling for output."""
++
++    def __new__(cls, token):
++        value = super().__new__(cls, token)
++        value.token = token
++        return value
++
++
+ def _object(pairs):
+     result = {}
+     for key, value in pairs:
+@@ -23,11 +32,11 @@ def _constant(value):
+ 
+ def parse_strict(data):
+     """data 是 bytes 或 str。語法錯、非 UTF-8、NaN/Infinity、重複鍵都丟 JSONParseError。
+-    整數為 int，帶小數點或指數的數字為 decimal.Decimal。不檢查頂層型別。"""
++    整數為 int，帶小數點或指數的數字為 JSONNumber（Decimal 子類）。不檢查頂層型別。"""
+     try:
+         if isinstance(data, bytes):
+             data = data.decode("utf-8", errors="strict")
+         return json.loads(data, object_pairs_hook=_object, parse_constant=_constant,
+-                          parse_float=Decimal)
++                          parse_float=JSONNumber)
+     except (ValueError, UnicodeError, RecursionError) as exc:
+         raise JSONParseError(str(exc)) from exc
+diff --git a/expense/server.py b/expense/server.py
+index 6371cfc..fd68e4a 100644
+--- a/expense/server.py
++++ b/expense/server.py
+@@ -3,6 +3,7 @@
+ import os
+ import re
+ import signal
++import socketserver
+ import sys
+ import threading
+ from dataclasses import dataclass, field
+@@ -183,10 +184,31 @@ class RequestHandler(BaseHTTPRequestHandler):
+             return self._dispatch
+         raise AttributeError(name)
+ 
++    def send_error(self, code, message=None, explain=None):
++        status, headers, body = _error(400 if code >= 500 else code, "BAD_REQUEST",
++                                       headers=[("Connection", "close")])
++        self.close_connection = True
++        # Malformed request lines may leave the HTTP/0.9 default in place,
++        # which otherwise suppresses the status line and all headers.
++        if self.request_version == "HTTP/0.9":
++            self.request_version = self.protocol_version
++        try:
++            self.send_response(status)
++            for name, value in headers:
++                self.send_header(name, value)
++            self.send_header("Content-Length", str(len(body)))
++            self.end_headers()
++            if self.command != "HEAD":
++                self.wfile.write(body)
++        except (BrokenPipeError, ConnectionResetError):
++            pass
++
+     def _dispatch(self):
+         self.connection.settimeout(10)
++        parts = self.requestline.split(" ")
++        path = parts[1] if len(parts) > 1 else self.path
+         status, headers, body = self.server.app.handle(
+-            self.command, self.path, self.headers, self.rfile.read)
++            self.command, path, self.headers, self.rfile.read)
+         try:
+             self.send_response(status)
+             for name, value in headers:
+@@ -200,9 +222,15 @@ class RequestHandler(BaseHTTPRequestHandler):
+ 
+ class ExpenseHTTPServer(ThreadingHTTPServer):
+     daemon_threads = True
+-    allow_reuse_address = False
++    allow_reuse_address = True
+     request_queue_size = 128
+ 
++    def server_bind(self):
++        socketserver.TCPServer.server_bind(self)
++        host, port = self.server_address[:2]
++        self.server_name = host
++        self.server_port = port
++
+ 
+ def _terminate(signum, frame):
+     raise KeyboardInterrupt
+
+exec
+/bin/zsh -lc 'git status --short; git diff --check' in /Users/tateru/Desktop/光寶
+ succeeded in 0ms:
+ M expense/args.py
+ M expense/jsonout.py
+ M expense/jsonparse.py
+ M expense/server.py
+?? logs/codex-01-stream.txt
+?? logs/codex-02-stream.txt
+?? logs/codex-03-stream.txt
+?? logs/codex-04-fix-stream.txt
+?? logs/codex-04-stream.txt
+?? logs/codex-07-stream.txt
+?? logs/codex-07.md
+
+codex
+六項修改已完成。無須綁埠的驗證已通過，涵蓋數字原始文字、空白 host、`//` 路由、非法請求的 JSON 400，以及不觸發反向 DNS 的綁定流程。修改前的基準是 11 項失敗，其中 5 項為本次排除的快取加分題；正在確認完整回歸結果。
+
+ exited 1 in 21027ms:
+........................................................FF.....FFF...... [ 23%]
+........................................................................ [ 47%]
+........................................................................ [ 71%]
+........................................................................ [ 95%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+__________________________ test_cache_second_run_hits __________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-105/test_cache_second_run_hits0')
+
+    def test_cache_second_run_hits(tmp_path):
+        cache = tmp_path / "cache"
+        out1, out2 = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+        p1 = categorize(EXPENSES, out1, extra=["--cache-dir", cache])
+        p2 = categorize(EXPENSES, out2, extra=["--cache-dir", cache])
+        o1, o2 = out_json(p1), out_json(p2)
+        assert p1.returncode == p2.returncode == 5
+        assert o1["llm_calls"] == 16
+        # 8 筆 llm 結果命中快取；C0010、C0015 是 fallback 不得快取，各再呼叫 3 次
+>       assert o2["llm_calls"] == 6
+E       assert 16 == 6
+
+tests/test_bonus.py:66: AssertionError
+_______________________ test_cache_hit_does_not_use_mock _______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-105/test_cache_hit_does_not_use_mo0')
+
+    def test_cache_hit_does_not_use_mock(tmp_path):
+        cache = tmp_path / "cache"
+        exp = write(tmp_path / "e.jsonl", jsonl([claim()]))
+        m1 = write(tmp_path / "m1.json", json.dumps({"C0001": ['{"category":"meal","merchant":"x","confidence":80}']}))
+        m2 = write(tmp_path / "m2.json", json.dumps({}))
+        out = tmp_path / "o.jsonl"
+        assert categorize(exp, out, m1, extra=["--cache-dir", cache]).returncode == 0
+        first = out.read_bytes()
+        p = categorize(exp, out, m2, extra=["--cache-dir", cache])
+>       assert p.returncode == 0 and out_json(p)["llm_calls"] == 0
+E       assert (5 == 0)
+E        +  where 5 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...returncode=5, stdout=b'{"effective":1,"rejected":0,"llm":0,"fallback":1,"needs_review":1,"llm_calls":3}\n', stderr=b'').returncode
+
+tests/test_bonus.py:86: AssertionError
+_____________________ test_cache_normalized_claim_id_hits ______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-105/test_cache_normalized_claim_id0')
+
+    def test_cache_normalized_claim_id_hits(tmp_path):
+        cache = tmp_path / "cache"
+        m1 = write(tmp_path / "m1.json", json.dumps({"C0001": ['{"category":"meal","merchant":"x","confidence":80}']}))
+        out = tmp_path / "o.jsonl"
+        categorize(write(tmp_path / "e.jsonl", jsonl([claim()])), out, m1, extra=["--cache-dir", cache])
+        p = categorize(write(tmp_path / "e2.jsonl", jsonl([claim(claim_id=" ｃ0001", description=" 午餐 ")])), out,
+                       m1, extra=["--cache-dir", cache])
+>       assert out_json(p)["llm_calls"] == 0
+E       assert 1 == 0
+
+tests/test_bonus.py:124: AssertionError
+______________________ test_cache_with_workers_identical _______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-105/test_cache_with_workers_identi0')
+
+    def test_cache_with_workers_identical(tmp_path):
+        cache = tmp_path / "cache"
+        a, b = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+        categorize(EXPENSES, a, extra=["--cache-dir", cache, "--workers", "8"])
+        p = categorize(EXPENSES, b, extra=["--cache-dir", cache, "--workers", "8"])
+>       assert a.read_bytes() == b.read_bytes() and out_json(p)["llm_calls"] == 6
+E       assert (b'{"claim_id"...LM_ERROR"]}\n' == b'{"claim_id"...LM_ERROR"]}\n'
+E         
+E         Use -v to get more diff and 16 == 6)
+
+tests/test_bonus.py:132: AssertionError
+______________ test_cache_dir_created_and_corrupt_entries_ignored ______________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-105/test_cache_dir_created_and_cor0')
+
+    def test_cache_dir_created_and_corrupt_entries_ignored(tmp_path):
+        cache = tmp_path / "new" / "cache"
+        out = tmp_path / "o.jsonl"
+        assert categorize(EXPENSES, out, extra=["--cache-dir", cache]).returncode == 5
+>       assert cache.is_dir()
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-105/test_cache_dir_created_and_cor0/new/cache').is_dir
+
+tests/test_bonus.py:139: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_bonus.py::test_cache_second_run_hits - assert 16 == 6
+FAILED tests/test_bonus.py::test_cache_hit_does_not_use_mock - assert (5 == 0)
+FAILED tests/test_bonus.py::test_cache_normalized_claim_id_hits - assert 1 == 0
+FAILED tests/test_bonus.py::test_cache_with_workers_identical - assert (b'{"c...
+FAILED tests/test_bonus.py::test_cache_dir_created_and_corrupt_entries_ignored
+5 failed, 298 passed, 1 deselected in 20.82s
+
+codex
+已完成六項修正，僅修改：
+
+- [expense/jsonparse.py](/Users/tateru/Desktop/光寶/expense/jsonparse.py)：新增 `JSONNumber`，保留數字原始 token。
+- [expense/jsonout.py](/Users/tateru/Desktop/光寶/expense/jsonout.py)：遞迴序列化，支援巢狀原始數字。
+- [expense/args.py](/Users/tateru/Desktop/光寶/expense/args.py)：空字串或純空白 host 回 USAGE。
+- [expense/server.py](/Users/tateru/Desktop/光寶/expense/server.py)：啟用地址重用、略過反向 DNS、使用原始路徑、統一 JSON 錯誤回應。
+
+指定測試命令輸出：
+
+```text
+5 failed, 298 passed, 1 deselected in 20.82s
+```
+
+剩餘 5 項全部是修改前已失敗的 `test_bonus.py` 快取測試；本次指定的非綁埠測試全數轉綠，沒有新增失敗。
+
+另已通過無綁埠驗證與 Python 3.9 語法檢查。實際綁埠測試依指示留給 Claude 在外部執行。未 commit。
+tokens used
+41,053
+已完成六項修正，僅修改：
+
+- [expense/jsonparse.py](/Users/tateru/Desktop/光寶/expense/jsonparse.py)：新增 `JSONNumber`，保留數字原始 token。
+- [expense/jsonout.py](/Users/tateru/Desktop/光寶/expense/jsonout.py)：遞迴序列化，支援巢狀原始數字。
+- [expense/args.py](/Users/tateru/Desktop/光寶/expense/args.py)：空字串或純空白 host 回 USAGE。
+- [expense/server.py](/Users/tateru/Desktop/光寶/expense/server.py)：啟用地址重用、略過反向 DNS、使用原始路徑、統一 JSON 錯誤回應。
+
+指定測試命令輸出：
+
+```text
+5 failed, 298 passed, 1 deselected in 20.82s
+```
+
+剩餘 5 項全部是修改前已失敗的 `test_bonus.py` 快取測試；本次指定的非綁埠測試全數轉綠，沒有新增失敗。
+
+另已通過無綁埠驗證與 Python 3.9 語法檢查。實際綁埠測試依指示留給 Claude 在外部執行。未 commit。

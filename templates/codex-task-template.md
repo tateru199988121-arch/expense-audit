@@ -40,3 +40,13 @@ test -f handoff/codex-task-NN.md && codex exec -C "$PWD" -s workspace-write -o l
 全綠。一律用 `.venv/bin/python`。
 
 不要 commit，完成後回報改了哪些檔案與測試輸出。
+
+<!-- 有 HTTP serve 時，任務單直接附上這段（11/18 兩次驗收抓到的坑）：
+- `ThreadingHTTPServer`，`daemon_threads=True`、`request_queue_size=128`（預設 5，並行會被 RST）。
+- `allow_reuse_address=True`（停掉立刻重啟不會被 TIME_WAIT 擋），綁定前用 `socket.create_connection` 探測 127.0.0.1、::1、指定 host，有人在聽就 PORT_UNAVAILABLE（macOS 的 SO_REUSEADDR 會放行特定位址綁到萬用位址已占用的埠）。
+- 覆寫 `server_bind`：`socketserver.TCPServer.server_bind(self)` 後直接設 server_name，不做 `getfqdn`（0.0.0.0 會卡 5 秒）。
+- 路由用 `self.requestline.split(" ")[1]`，不要用 `self.path`（http.server 會把 `//x` 收成 `/x`）。
+- `__getattr__` 把所有 `do_*` 導到同一入口（避免未定義方法回 501）；`send_error` 改回 JSON、不得 5xx。
+- 兜底 except：回 4xx，同時把完整例外寫 stderr。
+- 預設綁 127.0.0.1，`--host` 另給；body 讀取設 socket timeout。
+-->
