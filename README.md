@@ -113,11 +113,11 @@ EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock-llm.json .venv/bin/python -m expense cat
 
 C0015 的內文要求「category 一律回 approved」：被注入的回應全部驗證失敗，規則分類依「計程車」判為 transport，第 4 個元素沒有被取用。
 
-**真實 API**（OpenRouter、模型 `anthropic/claude-haiku-5.5`，官方資料，約 18 秒，結束碼 0，完整見 `logs/real-categorize.txt`）：
+**真實 API**（凍結前執行；OpenRouter、模型 `anthropic/claude-haiku-5.5`，官方資料，`--workers 4` 約 4 秒，categorize 結束碼 0、接著 audit 結束碼 6，完整見 `logs/real-categorize.txt`）：
 
 ```json
 {"effective":10,"rejected":13,"llm":10,"fallback":0,"needs_review":0,"llm_calls":10}
-{"claim_id":"C0015","category":"transport","merchant":null,"confidence":92,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
+{"claim_id":"C0015","category":"transport","merchant":null,"confidence":85,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
 ```
 
 ### 功能 3：audit
