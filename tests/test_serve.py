@@ -219,6 +219,7 @@ def test_idempotency_conflict_keeps_original(server):
     s1, _, b1 = post(server, body, key="conflict-1")
     s2, h2, b2 = post(server, body + b" ", key="conflict-1")
     assert (s2, b2) == (409, err_body("IDEMPOTENCY_CONFLICT"))
+    assert h2["idempotent-replayed"] == "false"
     s3, h3, b3 = post(server, body, key="conflict-1")
     assert (s3, b3) == (s1, b1) and h3["idempotent-replayed"] == "true"
 
