@@ -299,3 +299,7 @@ def test_check_response_success(raw, expected):
 ])
 def test_fallback_category(desc, cat):
     assert fallback_category(desc) == cat
+
+
+def test_check_response_lone_surrogate():
+    assert check_response('{"category":"meal","merchant":"\\ud800","confidence":1}') == (None, "NOT_JSON")

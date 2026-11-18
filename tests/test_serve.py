@@ -338,3 +338,18 @@ def test_host_all_interfaces_starts_fast():
     finally:
         p.terminate()
         p.communicate(timeout=10)
+
+
+@pytest.mark.parametrize("family,addr", [(socket.AF_INET, "0.0.0.0"), (socket.AF_INET6, "::")])
+def test_port_held_on_all_interfaces(family, addr):
+    """驗收問題：埠被「所有介面」的監聽占用時，綁 127.0.0.1 也要回 PORT_UNAVAILABLE（macOS 的 SO_REUSEADDR 會放行）。"""
+    try:
+        holder = socket.socket(family, socket.SOCK_STREAM)
+    except OSError:
+        pytest.skip("no IPv6")
+    with holder:
+        holder.bind((addr, 0))
+        holder.listen()
+        port = holder.getsockname()[1]
+        assert_error(run_cli("serve", "--port", str(port), "--employees", EMPLOYEES, "--rates", RATES,
+                             env=mock_env(ROOT / "mock-llm.json"), timeout=20), "PORT_UNAVAILABLE", 1)

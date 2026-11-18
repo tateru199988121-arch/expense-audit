@@ -418,3 +418,16 @@ def test_non_string_claim_id_echoed_as_original_json(files, raw, shown):
     p = validate(*files([line]))
     assert p.returncode == 3, p.stderr.decode()
     assert ('"rejected":[{"line":1,"claim_id":' + shown + ',"errors":["TYPE_ERROR:claim_id"]}]').encode() in p.stdout
+
+
+def test_lone_surrogate_is_invalid_json(files):
+    """單獨的 surrogate 轉義無法輸出成 UTF-8：整行判為 INVALID_JSON（不得崩潰）。"""
+    p = validate(*files(['{"claim_id":"\\ud800","rev":1}', json.dumps(claim(description="a😀"))]))
+    o = out_json(p)
+    assert o["expenses"]["rejected"] == [{"line": 1, "claim_id": None, "errors": ["INVALID_JSON"]}]
+    assert o["expenses"]["effective"] == 1  # 成對的 surrogate（emoji）是合法字元
+
+
+def test_csv_nul_and_lone_cr_are_data(files):
+    r = emp_result(files, ["E001,A\x00,D,Asia/Taipei,true", "E002,A\rB,D,UTC,true"])
+    assert r == {"rows": 2, "usable": 2, "rejected": []}

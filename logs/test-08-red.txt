@@ -1,0 +1,68 @@
+........................................................................ [ 39%]
+..................................FF.................................... [ 79%]
+.....................................F                                   [100%]
+=================================== FAILURES ===================================
+_____________________ test_lone_surrogate_is_invalid_json ______________________
+
+files = <function files.<locals>.make at 0x10ab06c10>
+
+    def test_lone_surrogate_is_invalid_json(files):
+        """單獨的 surrogate 轉義無法輸出成 UTF-8：整行判為 INVALID_JSON（不得崩潰）。"""
+        p = validate(*files(['{"claim_id":"\\ud800","rev":1}', json.dumps(claim(description="a😀"))]))
+>       o = out_json(p)
+
+tests/test_validate.py:426: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...b'', stderr=b"ERROR INTERNAL: 'utf-8' codec can't encode character '\\ud800' in position 22: surrogates not allowed\n")
+
+    def out_json(proc):
+        """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
+        raw = proc.stdout
+>       assert raw.endswith(b"\n") and raw.count(b"\n") == 1, raw
+E       AssertionError: b''
+E       assert (False)
+E        +  where False = <built-in method endswith of bytes object at 0x104c18d20>(b'\n')
+E        +    where <built-in method endswith of bytes object at 0x104c18d20> = b''.endswith
+
+tests/conftest.py:46: AssertionError
+______________________ test_csv_nul_and_lone_cr_are_data _______________________
+
+files = <function files.<locals>.make at 0x10ac031f0>
+
+    def test_csv_nul_and_lone_cr_are_data(files):
+>       r = emp_result(files, ["E001,A\x00,D,Asia/Taipei,true", "E002,A\rB,D,UTC,true"])
+
+tests/test_validate.py:432: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_validate.py:319: in emp_result
+    return out_json(validate(*files([], emp_rows=emp_rows)))["employees"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...0/test_csv_nul_and_lone_cr_are_d0/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: line contains NUL\n')
+
+    def out_json(proc):
+        """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
+        raw = proc.stdout
+>       assert raw.endswith(b"\n") and raw.count(b"\n") == 1, raw
+E       AssertionError: b''
+E       assert (False)
+E        +  where False = <built-in method endswith of bytes object at 0x104c18d20>(b'\n')
+E        +    where <built-in method endswith of bytes object at 0x104c18d20> = b''.endswith
+
+tests/conftest.py:46: AssertionError
+______________________ test_check_response_lone_surrogate ______________________
+
+    def test_check_response_lone_surrogate():
+>       assert check_response('{"category":"meal","merchant":"\\ud800","confidence":1}') == (None, "NOT_JSON")
+E       AssertionError: assert ({'category':...ud800'}, None) == (None, 'NOT_JSON')
+E         
+E         At index 0 diff: {'category': 'meal', 'merchant': '\ud800', 'confidence': 1} != None
+E         Use -v to get more diff
+
+tests/test_categorize.py:305: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_validate.py::test_lone_surrogate_is_invalid_json - Assertio...
+FAILED tests/test_validate.py::test_csv_nul_and_lone_cr_are_data - AssertionE...
+FAILED tests/test_categorize.py::test_check_response_lone_surrogate - Asserti...
+3 failed, 179 passed, 1 deselected in 11.28s
