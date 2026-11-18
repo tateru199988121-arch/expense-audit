@@ -203,4 +203,4 @@ EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock/extra-mock.json .venv/bin/python -m expe
 | 01 | 通用規則＋validate | 143 失敗 | 143 通過 | — |
 | 02 | categorize | 73 失敗 | 217 通過 | `LLM_PROVIDER` 空字串會讓真實呼叫全失敗；輸出檔權限變 0600（在任務 03 修正） |
 | 03 | audit | 45 失敗 | 276 通過 | 年份 9999 換時區／加 30 天溢位崩潰（先補測試再修） |
-| 04 | serve | 60 失敗 | （待填） | 409 衝突也要帶 `Idempotent-Replayed: false`（派工前補進測試） |
+| 04 | serve | 60 失敗 | 336 通過 | 409 衝突也要帶 `Idempotent-Replayed: false`（派工前補進測試）；listen backlog 預設 5，並行 20 連線被 RST（退回修正為 128） |

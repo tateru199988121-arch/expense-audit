@@ -154,7 +154,8 @@ def test_accepted_media_types(server, ct):
 
 @pytest.mark.parametrize("key", ["", "has space", "a" * 65, "中文", "a.b", "a/b"])
 def test_invalid_idempotency_key(server, key):
-    s, h, b = post(server, "not json", key=key)
+    # http.client 只能送 latin-1 標頭字串；非 ASCII 鍵用 UTF-8 位元組送出
+    s, h, b = post(server, "not json", key=key.encode("utf-8") if not key.isascii() else key)
     assert (s, b) == (400, err_body("INVALID_IDEMPOTENCY_KEY"))
     assert "idempotent-replayed" not in h
 

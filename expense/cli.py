@@ -8,6 +8,7 @@ from expense.categorize_cmd import run_categorize
 from expense.commands import load_all
 from expense.errors import ExpenseError
 from expense.jsonout import dumps
+from expense.server import run_serve
 
 
 def _report_error(code, message):
@@ -19,7 +20,9 @@ def _report_error(code, message):
 def main(argv):
     try:
         command, options = parse_args(argv)
-        if command == "categorize":
+        if command == "serve":
+            return run_serve(options)
+        elif command == "categorize":
             summary, exit_code = run_categorize(options)
         elif command == "audit":
             summary, exit_code = run_audit(options)
