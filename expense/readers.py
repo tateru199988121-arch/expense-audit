@@ -1,6 +1,5 @@
 """Read-only file access and the exact physical-line rules from G6/G7."""
 
-import csv
 from contextlib import contextmanager
 
 from expense.errors import ExpenseError
@@ -34,6 +33,34 @@ def binary_lines(stream):
         yield number, line
 
 
+def _csv_fields(line):
+    """Parse one CSV line, treating NUL and CR as ordinary field data."""
+    fields = []
+    index = 0
+    while True:
+        field = []
+        if index < len(line) and line[index] == '"':
+            index += 1
+            while index < len(line):
+                char = line[index]
+                index += 1
+                if char == '"':
+                    if index < len(line) and line[index] == '"':
+                        field.append('"')
+                        index += 1
+                    else:
+                        break
+                else:
+                    field.append(char)
+        while index < len(line) and line[index] != ',':
+            field.append(line[index])
+            index += 1
+        fields.append("".join(field))
+        if index == len(line):
+            return fields
+        index += 1
+
+
 def read_csv(path, header):
     """Check UTF-8 for the entire CSV before checking its literal header."""
     with open_input(path) as stream:
@@ -49,5 +76,5 @@ def read_csv(path, header):
     lines = [line[:-1] if line.endswith("\r") else line for line in lines]
     if not lines or lines[0] != header:
         raise ExpenseError("BAD_HEADER", 1, "invalid CSV header: {}".format(path))
-    return [(number, next(csv.reader([line])))
+    return [(number, _csv_fields(line))
             for number, line in enumerate(lines[1:], 2) if not is_blank(line)]

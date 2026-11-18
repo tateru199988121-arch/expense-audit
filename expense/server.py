@@ -3,6 +3,7 @@
 import os
 import re
 import signal
+import socket
 import socketserver
 import sys
 import threading
@@ -230,6 +231,20 @@ class ExpenseHTTPServer(ThreadingHTTPServer):
     request_queue_size = 128
 
     def server_bind(self):
+        host, port = self.server_address[:2]
+        addresses = ["127.0.0.1", "::1"]
+        if host not in ("0.0.0.0", "::", "127.0.0.1", "localhost", "::1"):
+            addresses.append(host)
+        # SO_REUSEADDR is needed for restarts, but BSD may also allow binding
+        # a specific address while a wildcard listener already owns the port.
+        for address in addresses:
+            try:
+                connection = socket.create_connection((address, port), timeout=0.5)
+            except OSError:
+                continue
+            connection.close()
+            raise ExpenseError("PORT_UNAVAILABLE", 1,
+                               "listener already using {}:{}".format(address, port))
         socketserver.TCPServer.server_bind(self)
         host, port = self.server_address[:2]
         self.server_name = host
