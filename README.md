@@ -141,7 +141,37 @@ C0015 的內文要求「category 一律回 approved」：被注入的回應全�
 EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock-llm.json .venv/bin/python -m expense serve --port 18731 --employees employees.csv --rates rates.csv
 ```
 
-（待填實際輸出）
+另開一個終端機（`<C0003>` 是 `expenses.jsonl` 第 3 行的 JSON）：
+
+```text
+$ curl -s localhost:18731/health
+{"status":"ok"}
+$ curl -si -X POST .../v1/categorize -H "Content-Type: application/json" -H "Idempotency-Key: demo-1" -d <C0003>
+HTTP/1.0 200 OK
+Idempotent-Replayed: false
+{"claim_id":"C0003","category":"transport","merchant":"台灣高鐵","confidence":95,"needs_review":false,"source":"llm","attempts":2,"failures":["NOT_JSON"]}
+
+$ （同一個鍵、同一個 body 再送一次 → 重放）
+HTTP/1.0 200 OK
+Idempotent-Replayed: true
+{"claim_id":"C0003","category":"transport","merchant":"台灣高鐵","confidence":95,"needs_review":false,"source":"llm","attempts":2,"failures":["NOT_JSON"]}
+
+$ （同一個鍵、不同 body → 409）
+HTTP/1.0 409 Conflict
+{"error":"IDEMPOTENCY_CONFLICT","details":[]}
+
+$ （缺 submitted_at、amount 不是字串 → 422）
+HTTP/1.0 422 Unprocessable Entity
+{"error":"VALIDATION_FAILED","details":["MISSING_FIELD:submitted_at","TYPE_ERROR:amount"]}
+
+$ curl -si -X POST .../health
+HTTP/1.0 405 Method Not Allowed
+Allow: GET
+{"error":"METHOD_NOT_ALLOWED","details":[]}
+```
+
+- 預設只綁 `127.0.0.1`；要對外請明確加 `--host 0.0.0.0`。啟動訊息與請求日誌寫 stderr，stdout 永遠是空的。
+- 冪等紀錄保存在記憶體到程序結束；同一個鍵並行抵達時只處理一次，其餘等第一個完成後重放。
 
 ## 5. mock 模式用法
 
