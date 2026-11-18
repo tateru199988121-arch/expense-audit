@@ -1,0 +1,10 @@
+employee_id,name,department,tz,active
+E001,陳怡安,業務部,Asia/Taipei,true
+E002,林柏翰,研發部,Asia/Taipei,true
+E003,Sarah Kim,業務部,America/Los_Angeles,true
+E004,黃詩涵,行政部,Europe/London,true
+E005,吳俊宏,研發部,UTC+8,true
+E006,張雅婷,行政部,Asia/Taipei,false
+E007,周品妤,業務部,Asia/Tokyo,true
+Ｅ００７,周品妤,業務部,Asia/Tokyo,true
+E008,"Lee, Daniel",研發部,Asia/Singapore,yes

@@ -1,0 +1,4 @@
+time: 2026-11-18T18:48:02
+provider: openai | model: anthropic/claude-haiku-5.5 | base_url: set
+ok: True | latency_s: 1.9
+reply: {"ok": true, "model": "Claude"}

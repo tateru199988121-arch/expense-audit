@@ -44,12 +44,12 @@
 
 架構：Pipeline（讀檔→驗證→去重→LLM 分類→換匯稽核→輸出）＋ serve 用 MVC（路由只判定狀態碼，邏輯在核心）。Python 3.9 標準庫（http.server、decimal、zoneinfo）＋ 固定版本 tzdata；LLMClient 介面（real／mock）由建構子注入。
 `.env` 位置：專案根目錄 `.env`（程式不自動載入；README 用 `set -a; . ./.env; set +a`）
-真實 API：待填 Key
+真實 API：OpenRouter（openai 相容），`logs/real-api-00.txt` 18:48 通過；`.env` 從 ~/Documents/ai工程師/exam-workspace/.env 複製
 
 | # | 需求（照抄題目） | 測試檔 | 紅燈 | 綠燈 | commit |
 |---|---|---|---|---|---|
-| 0 | G1–G11 通用（參數 exit 2、stdout/stderr、G4 JSON、G5 正規化、G6/G7 讀檔、G9 錯誤碼） | tests/test_common.py | [ ] | [ ] | [ ] |
-| 1 | 功能 1：`validate --expenses --employees --rates`（共用規則 A/B/C、去重） | tests/test_validate.py | [ ] | [ ] | [ ] |
+| 0 | G1–G11 通用（參數 exit 2、stdout/stderr、G4 JSON、G5 正規化、G6/G7 讀檔、G9 錯誤碼） | tests/test_common.py | [x] | [ ] | [ ] |
+| 1 | 功能 1：`validate --expenses --employees --rates`（共用規則 A/B/C、去重） | tests/test_validate.py | [x] | [ ] | [ ] |
 | 2 | 功能 2：`categorize ... --out`（LLM 驗證、重試 3 次、規則降級、mock） | tests/test_categorize.py | [ ] | [ ] | [ ] |
 | 3 | 功能 3：`audit ... --categories`（換匯四捨五入、三種違規、排序） | tests/test_audit.py | [ ] | [ ] | [ ] |
 | 4 | 功能 4：`serve --port --employees --rates [--host]`（狀態碼順序、冪等） | tests/test_serve.py | [ ] | [ ] | [ ] |

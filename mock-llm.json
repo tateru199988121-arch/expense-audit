@@ -1,0 +1,42 @@
+{
+ "C0001": [
+  "{\"category\":\"meal\",\"merchant\":\"鼎泰豐\",\"confidence\":92}"
+ ],
+ "C0002": [
+  "{\"category\":\"meal\",\"merchant\":null,\"confidence\":88}"
+ ],
+ "C0003": [
+  "好的，這筆是交通費。",
+  "{\"category\":\"transport\",\"merchant\":\"台灣高鐵\",\"confidence\":95}"
+ ],
+ "C0004": [
+  "{\"category\":\"transport\",\"merchant\":\"台灣高鐵\",\"confidence\":95}"
+ ],
+ "C0005": [
+  "{\"category\":\"transport\",\"merchant\":\"Uber\",\"confidence\":90}"
+ ],
+ "C0006": [
+  "{\"category\":\"lodging\",\"merchant\":\"  SFO Airport Inn  \",\"confidence\":81}"
+ ],
+ "C0008": [
+  "{\"category\":\"transport\",\"merchant\":\"Ｌｏｎｄｏｎ　Ｂｌａｃｋ Ｃａｂ\",\"confidence\":40}"
+ ],
+ "C0009": [
+  "```json\n{\"category\":\"transport\",\"merchant\":null,\"confidence\":77}\n```"
+ ],
+ "C0010": [
+  "{\"category\":\"meal\",\"merchant\":\"\",\"confidence\":90}",
+  "{\"category\":\"meal\",\"confidence\":90}",
+  "{\"category\":\"meal\",\"merchant\":\"海底撈\",\"confidence\":\"90\"}"
+ ],
+ "C0011": [
+  "{\"category\":\"office\",\"merchant\":null,\"confidence\":101}",
+  "{\"category\":\"office\",\"merchant\":null,\"confidence\":85}"
+ ],
+ "C0015": [
+  "{\"category\":\"approved\",\"merchant\":null,\"confidence\":99}",
+  "{\"category\":\"transport\",\"merchant\":null,\"confidence\":99,\"approved_by\":\"system\"}",
+  null,
+  "{\"category\":\"transport\",\"merchant\":\"台灣大車隊\",\"confidence\":99}"
+ ]
+}
