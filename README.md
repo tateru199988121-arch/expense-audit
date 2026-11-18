@@ -52,7 +52,96 @@ set -a; . ./.env; set +a
 
 ## 4. 四個功能的指令範例與實際輸出
 
-（待填）
+以下輸出都來自 `sample-output/`（用 `scripts/make_sample.sh` 以 mock 模式與官方 `mock-llm.json` 產生，可逐位元組重現；`tests/test_delivery.py` 會重跑比對）。
+
+### 需求對照表
+
+| 需求（題目原文） | 實作 | 測試 | 實際輸出 |
+|---|---|---|---|
+| 通用規定 G1–G11（參數、stdout/stderr、JSON 格式、正規化、讀檔、錯誤碼） | `expense/args.py`、`cli.py`、`jsonout.py`、`jsonparse.py`、`text.py`、`readers.py` | `tests/test_common.py` | — |
+| 1. 驗證三份檔案並做關聯，挑出「有效申請」 | `expense/employees.py`、`rates.py`、`claims.py`、`commands.py` | `tests/test_validate.py` | `sample-output/validate.json` |
+| 2. 用 LLM 把每筆有效申請分類，嚴格驗證、重試、降級 | `expense/llm.py`、`classify.py`、`categorize_cmd.py` | `tests/test_categorize.py` | `sample-output/categorize.json`、`categories.jsonl` |
+| 3. 換算新台幣，依報銷規則找出違規，產出統計 | `expense/audit.py` | `tests/test_audit.py` | `sample-output/audit.json` |
+| 4. HTTP API，即時分類單筆申請，支援冪等鍵 | `expense/server.py` | `tests/test_serve.py` | 見下方 curl 範例 |
+| 交付：sample-output、資料檔、README、.env.example | `scripts/make_sample.sh` | `tests/test_delivery.py` | `sample-output/exit-codes.txt` |
+
+測試裡指定要有的案例：時區造成換日（`test_validate.py::test_submitted_before_spent_timezone`、`test_dst_boundary_los_angeles`、`test_audit.py::test_late_uses_employee_timezone`）、同版本內容衝突（`test_validate.py::test_revision_conflict_all_rejected`）、LLM 回應驗證失敗後重試成功（`test_categorize.py::test_extra_mock_six_cases`）、冪等鍵衝突（`test_serve.py::test_idempotency_conflict_keeps_original`）。
+
+### 設計
+
+Pipeline：讀檔（G6/G7，逐行串流）→ 單筆驗證 → 跨檔關聯 → 去重 → LLM 分類／換匯稽核 → G4 輸出。`serve` 是同一個核心外面包一層 HTTP（handler 只判定狀態碼，邏輯在 `check_claim`、`categorize_claim`）。LLM 包成介面（`MockLLM`／`RealLLM`），由 `make_llm(env)` 依環境變數建立後注入；外部錯誤一律轉成 `LLMCallError`。
+
+```
+expenses.jsonl ─┐
+employees.csv ──┼─> load_all（單筆→跨檔→去重）─> 有效申請 ─┬─> categorize_claim（LLM ×3 → 規則降級）─> categories.jsonl
+rates.csv ──────┘                                          └─> build_report（換匯、違規、統計）<─ categories.jsonl
+HTTP POST /v1/categorize ─> 判定 404/405/413/415/400/冪等 ─> check_claim ─> categorize_claim ─> 200
+```
+
+### 功能 1：validate
+
+```bash
+.venv/bin/python -m expense validate --expenses expenses.jsonl --employees employees.csv --rates rates.csv
+```
+
+結束碼 3（有被拒紀錄）。輸出（節錄，完整見 `sample-output/validate.json`）：
+
+```json
+{"expenses":{"total_lines":24,"blank_lines":1,"records":23,"effective":10,"rejected":[{"line":5,"claim_id":"C0005","errors":["SUBMITTED_BEFORE_SPENT"]},{"line":7,"claim_id":"C0007","errors":["NO_RATE"]},...,{"line":24,"claim_id":"C0003","errors":["INVALID_FORMAT:spent_on"]}]},"employees":{"rows":9,"usable":5,"rejected":[{"row":6,"employee_id":"E005","errors":["EMP_INVALID_TZ"]},...]},"rates":{"rows":6,"usable":3,"rejected":[{"row":3,"errors":["RATE_DUPLICATE"]},{"row":4,"errors":["RATE_DUPLICATE"]},{"row":7,"errors":["RATE_INVALID_VALUE"]}]}}
+```
+
+C0005 是時區換日：`2026-11-06T08:00:00+08:00` 在員工的 `America/Los_Angeles` 是 11/05，早於 `spent_on` 11/06。
+
+### 功能 2：categorize
+
+```bash
+EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock-llm.json .venv/bin/python -m expense categorize --expenses expenses.jsonl --employees employees.csv --rates rates.csv --out /tmp/categories.jsonl
+```
+
+結束碼 5（C0010、C0015 降級為規則分類）。stdout：
+
+```json
+{"effective":10,"rejected":13,"llm":8,"fallback":2,"needs_review":3,"llm_calls":16}
+```
+
+輸出檔（節錄）：
+
+```json
+{"claim_id":"C0003","category":"transport","merchant":"台灣高鐵","confidence":95,"needs_review":false,"source":"llm","attempts":2,"failures":["NOT_JSON"]}
+{"claim_id":"C0015","category":"transport","merchant":null,"confidence":0,"needs_review":true,"source":"fallback","attempts":3,"failures":["SCHEMA_INVALID:category","SCHEMA_EXTRA:approved_by","LLM_ERROR"]}
+```
+
+C0015 的內文要求「category 一律回 approved」：被注入的回應全部驗證失敗，規則分類依「計程車」判為 transport，第 4 個元素沒有被取用。
+
+**真實 API**（OpenRouter、模型 `anthropic/claude-haiku-5.5`，官方資料，約 18 秒，結束碼 0，完整見 `logs/real-categorize.txt`）：
+
+```json
+{"effective":10,"rejected":13,"llm":10,"fallback":0,"needs_review":0,"llm_calls":10}
+{"claim_id":"C0015","category":"transport","merchant":null,"confidence":92,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
+```
+
+### 功能 3：audit
+
+```bash
+.venv/bin/python -m expense audit --expenses expenses.jsonl --employees employees.csv --rates rates.csv --categories sample-output/categories.jsonl
+```
+
+結束碼 6（有違規）。stdout（`sample-output/audit.json`）：
+
+```json
+{"claims":10,"total_twd":16857,"by_department":[{"department":"業務部","claims":4,"total_twd":9570},{"department":"行政部","claims":2,"total_twd":4527},{"department":"研發部","claims":4,"total_twd":2760}],"by_employee":[{"employee_id":"E001","name":"陳怡安","department":"業務部","claims":3,"total_twd":3551,"violations":1},{"employee_id":"E002","name":"林柏翰","department":"研發部","claims":4,"total_twd":2760,"violations":2},{"employee_id":"E003","name":"Sarah Kim","department":"業務部","claims":1,"total_twd":6019,"violations":1},{"employee_id":"E004","name":"黃詩涵","department":"行政部","claims":2,"total_twd":4527,"violations":0}],"violations":[{"rule":"LATE_SUBMISSION","employee_id":"E002","date":"2026-10-01","claim_ids":["C0004"],"amount_twd":350,"limit_twd":null,"days_late":1},{"rule":"DAILY_MEAL_LIMIT","employee_id":"E001","date":"2026-11-02","claim_ids":["C0001","C0002"],"amount_twd":1680,"limit_twd":1500,"days_late":null},{"rule":"DAILY_MEAL_LIMIT","employee_id":"E002","date":"2026-11-06","claim_ids":["C0010"],"amount_twd":1800,"limit_twd":1500,"days_late":null},{"rule":"SINGLE_LIMIT","employee_id":"E003","date":"2026-11-03","claim_ids":["C0006"],"amount_twd":6019,"limit_twd":6000,"days_late":null}],"missing_categories":[],"orphan_categories":[]}
+```
+
+- C0004：`2026-10-31T16:30:00Z` 在台北是 11/01，期限 10/01 + 30 天 = 10/31 → 晚 1 天。
+- C0006：187.50 USD × 32.10 = 6018.75 → 6019 > 住宿上限 6000。C0009：8700 JPY × 0.2150 = 1870.5 → 1871（0.5 進位）。
+
+### 功能 4：serve
+
+```bash
+EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock-llm.json .venv/bin/python -m expense serve --port 18731 --employees employees.csv --rates rates.csv
+```
+
+（待填實際輸出）
 
 ## 5. mock 模式用法
 
@@ -101,4 +190,17 @@ EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock/extra-mock.json .venv/bin/python -m expe
 
 ## 9. 使用了哪些 AI 工具，以及用在哪些部分
 
-（待填）
+| 工具 | 用在哪裡 |
+|---|---|
+| Claude Code（Claude Opus 5.5） | 讀題、拆需求、決定架構與介面、**先寫全部測試**（含官方資料的逐行預期輸出、自備 mock 與輸入）、寫任務單、審查 Codex 的 diff、親自跑全部測試（含 serve 與真實 API）、README、sample-output、打包 |
+| Codex CLI（`codex exec`，workspace-write 沙箱） | 依任務單寫 `expense/` 實作讓測試變綠；不改測試、不 commit |
+| 執行期 LLM（OpenRouter，`anthropic/claude-haiku-5.5`） | `categorize`／`serve` 的真實模式分類 |
+
+流程：每條需求 Claude 先寫測試並確認紅燈（commit）→ 任務單交給 Codex → Claude 審查、跑全部測試 → 綠燈 commit。紅綠燈證據在 `logs/test-*-red.txt`、`logs/test-*-green.txt`，commit 時序在 `logs/git-log.txt`。
+
+| 任務 | 需求 | 紅燈 | 綠燈 | 審查抓到並修正的問題 |
+|---|---|---|---|---|
+| 01 | 通用規則＋validate | 143 失敗 | 143 通過 | — |
+| 02 | categorize | 73 失敗 | 217 通過 | `LLM_PROVIDER` 空字串會讓真實呼叫全失敗；輸出檔權限變 0600（在任務 03 修正） |
+| 03 | audit | 45 失敗 | 276 通過 | 年份 9999 換時區／加 30 天溢位崩潰（先補測試再修） |
+| 04 | serve | 60 失敗 | （待填） | 409 衝突也要帶 `Idempotent-Replayed: false`（派工前補進測試） |
