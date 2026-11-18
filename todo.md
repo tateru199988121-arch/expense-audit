@@ -53,27 +53,27 @@
 | 2 | 功能 2：`categorize ... --out`（LLM 驗證、重試 3 次、規則降級、mock） | tests/test_categorize.py | [x] | [x] | [x] |
 | 3 | 功能 3：`audit ... --categories`（換匯四捨五入、三種違規、排序） | tests/test_audit.py | [x] | [x] | [x] |
 | 4 | 功能 4：`serve --port --employees --rates [--host]`（狀態碼順序、冪等） | tests/test_serve.py | [x] | [x] | [x] |
-| 5 | 交付：README 9 節、`.env.example`、資料檔、`mock/extra-mock.json`＋輸入、`sample-output/` 5 檔 | tests/test_sample_output.py | [ ] | [ ] | [ ] |
+| 5 | 交付：README 9 節、`.env.example`、資料檔、`mock/extra-mock.json`＋輸入、`sample-output/` 5 檔 | tests/test_delivery.py | [x] | [x] | [x] |
 
 ## 加分項（必做全綠後才開始）
 
 | # | 加分項 | 分數 | 預估時間 | 測試 | 完成 |
 |---|---|---|---|---|---|
-| B1 | 網頁介面 `GET /` | 5 | 20 分 | tests/test_web.py | [ ] |
-| B3 | `--workers N` | 3 | 15 分 | tests/test_bonus.py | [ ] |
-| B2 | `--cache-dir` | 3 | 20 分 | tests/test_bonus.py | [ ] |
-| B4 | 大檔串流 validate | 3 | 20 分 | scripts/bench_big.py | [ ] |
-| B5 | Dockerfile | 2 | 10 分 | 手動 build/run | [ ] |
+| B1 | 網頁介面 `GET /` | 5 | 20 分 | tests/test_web.py | [x] |
+| B3 | `--workers N` | 3 | 15 分 | tests/test_bonus.py | [x] |
+| B2 | `--cache-dir` | 3 | 20 分 | tests/test_bonus.py | [x] |
+| B4 | 大檔串流 validate | 3 | 20 分 | scripts/bench_big.py | [x] |
+| B5 | Dockerfile | 2 | 10 分 | 手動 build/run | [ ] 已附，本機無 Docker 未實測 |
 
 ## 交件前檢查（沒做到不准交）
 
-- [ ] 開始鐘點有記
-- [ ] 開考時真實 API 呼叫有存檔；凍結前真實主流程輸出已貼進 README
-- [ ] 每個子指令跑過 `--help`；README 每個指令原樣執行過
-- [ ] 全部測試一行跑完全綠，輸出存 `logs/`
-- [ ] 沒有 Key、沒有網路也能跑（fake 模式）
+- [x] 開始鐘點有記
+- [x] 開考時真實 API 呼叫有存檔；凍結前真實主流程輸出已貼進 README
+- [x] 每個子指令跑過 `--help`；README 每個指令原樣執行過
+- [x] 全部測試一行跑完全綠，輸出存 `logs/`
+- [x] 沒有 Key、沒有網路也能跑（fake 模式）
 - [ ] README：需求對照表、設計 5 行 + 流程圖、加分項一節、AI 協作紀錄、未完成項老實寫
-- [ ] README 從零建 venv 的指令可用
+- [x] README 從零建 venv 的指令可用
 - [ ] 交付包只用 `package.sh` 產生；不含 `.venv/`、`.env`、CLAUDE.md、todo.md、`handoff/`
 - [ ] `git status` 乾淨，todo.md 已勾到最新
 - [ ] 最後 8 分鐘沒有改程式
