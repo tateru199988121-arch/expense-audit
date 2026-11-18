@@ -34,7 +34,10 @@
 7. stdout 鍵序：`claims, total_twd, by_department, by_employee, violations, missing_categories, orphan_categories`。by_department 元素 `department, claims, total_twd`；by_employee 元素 `employee_id, name, department, claims, total_twd, violations`。
 8. 結束碼：有任何違規 → 6，否則 0。被拒的紀錄不影響結束碼。
 9. 極端日期不得崩潰：`spent_on + 30 天` 溢位（OverflowError）時視為不晚交；換到員工時區溢位時，當地日期視為不早於 spent_on。`tests/test_validate.py::test_extreme_dates_do_not_crash` 和 `tests/test_audit.py::test_extreme_dates_do_not_crash` 都要綠（validate 那條要改 `claims.py` 的 SUBMITTED_BEFORE_SPENT）。
-10. 實作不准依特定 claim_id 或員工編號寫死分支。
+10. 順手修兩個任務 02 審查抓到的問題（沒有既有測試，請照做）：
+    - `expense/llm.py` 的 `RealLLM`：`LLM_PROVIDER` 是空字串時要當成預設 `openai`（用 `env.get("LLM_PROVIDER") or "openai"`），`LLM_BASE_URL` 空字串當作沒設。
+    - `expense/categorize_cmd.py`：`mkstemp` 建的暫存檔權限是 0600，`os.replace` 後輸出檔也變 0600。改成：若目標檔已存在，沿用它的權限；不存在則用 `0o666 & ~umask`（`os.umask` 讀取後立刻還原）。
+11. 實作不准依特定 claim_id 或員工編號寫死分支。
 
 ## 完成條件
 

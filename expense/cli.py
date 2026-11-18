@@ -3,6 +3,7 @@
 import sys
 
 from expense.args import parse_args
+from expense.categorize_cmd import run_categorize
 from expense.commands import load_all
 from expense.errors import ExpenseError
 from expense.jsonout import dumps
@@ -17,12 +18,16 @@ def _report_error(code, message):
 def main(argv):
     try:
         command, options = parse_args(argv)
-        if command != "validate":
+        if command == "categorize":
+            summary, exit_code = run_categorize(options)
+        elif command == "validate":
+            result = load_all(options["expenses"], options["employees"], options["rates"])
+            summary, exit_code = result.summary(), result.exit_code
+        else:
             raise ExpenseError("INTERNAL", 1, "not implemented")
-        result = load_all(options["expenses"], options["employees"], options["rates"])
-        output = (dumps(result.summary()) + "\n").encode("utf-8")
+        output = (dumps(summary) + "\n").encode("utf-8")
         sys.stdout.buffer.write(output)
-        return result.exit_code
+        return exit_code
     except ExpenseError as exc:
         _report_error(exc.code, exc.message)
         return exc.exit_code

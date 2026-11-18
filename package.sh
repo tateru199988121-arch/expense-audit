@@ -24,6 +24,7 @@ done
 for f in "${OPTIONAL[@]}"; do
   [ -e "$f" ] && cp -R "$f" "${STAGE}/"
 done
+mkdir -p "${STAGE}/scripts" && cp scripts/make_sample.sh "${STAGE}/scripts/"
 mkdir -p "${STAGE}/logs"
 git log --reverse --format="%h %ad %s" --date=format:"%m-%d %H:%M" > "${STAGE}/logs/git-log.txt" 2>/dev/null || true
 cp logs/test-*.txt logs/real-*.* "${STAGE}/logs/" 2>/dev/null || true

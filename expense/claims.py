@@ -115,7 +115,12 @@ def check_claim(obj, employees, rates):
     if rate is None:
         errors.append("NO_RATE")
     if employee is not None:
-        local_date = values["submitted_at"].astimezone(ZoneInfo(employee.tz)).date()
+        try:
+            local_date = values["submitted_at"].astimezone(ZoneInfo(employee.tz)).date()
+        except OverflowError:
+            # A zone offset can cross Python's year 1/9999 boundary. Clamping
+            # preserves the comparison against every representable spent_on.
+            local_date = date.min if values["submitted_at"].year == 1 else date.max
         if local_date < values["spent_on"]:
             errors.append("SUBMITTED_BEFORE_SPENT")
     if errors:
