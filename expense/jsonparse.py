@@ -8,6 +8,15 @@ class JSONParseError(ValueError):
     pass
 
 
+class JSONNumber(Decimal):
+    """A decimal JSON number retaining its original spelling for output."""
+
+    def __new__(cls, token):
+        value = super().__new__(cls, token)
+        value.token = token
+        return value
+
+
 def _object(pairs):
     result = {}
     for key, value in pairs:
@@ -23,11 +32,11 @@ def _constant(value):
 
 def parse_strict(data):
     """data 是 bytes 或 str。語法錯、非 UTF-8、NaN/Infinity、重複鍵都丟 JSONParseError。
-    整數為 int，帶小數點或指數的數字為 decimal.Decimal。不檢查頂層型別。"""
+    整數為 int，帶小數點或指數的數字為 JSONNumber（Decimal 子類）。不檢查頂層型別。"""
     try:
         if isinstance(data, bytes):
             data = data.decode("utf-8", errors="strict")
         return json.loads(data, object_pairs_hook=_object, parse_constant=_constant,
-                          parse_float=Decimal)
+                          parse_float=JSONNumber)
     except (ValueError, UnicodeError, RecursionError) as exc:
         raise JSONParseError(str(exc)) from exc

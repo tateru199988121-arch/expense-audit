@@ -3,6 +3,7 @@
 import re
 
 from expense.errors import ExpenseError
+from expense.text import is_blank
 
 
 _REQUIRED = {
@@ -52,4 +53,6 @@ def parse_args(argv):
             options[key] = int(digits)
     if command == "serve":
         options.setdefault("host", "127.0.0.1")
+        if is_blank(options["host"]):
+            _usage("invalid --host")
     return command, options

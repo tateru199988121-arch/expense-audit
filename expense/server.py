@@ -3,6 +3,7 @@
 import os
 import re
 import signal
+import socketserver
 import sys
 import threading
 from dataclasses import dataclass, field
@@ -183,10 +184,31 @@ class RequestHandler(BaseHTTPRequestHandler):
             return self._dispatch
         raise AttributeError(name)
 
+    def send_error(self, code, message=None, explain=None):
+        status, headers, body = _error(400 if code >= 500 else code, "BAD_REQUEST",
+                                       headers=[("Connection", "close")])
+        self.close_connection = True
+        # Malformed request lines may leave the HTTP/0.9 default in place,
+        # which otherwise suppresses the status line and all headers.
+        if self.request_version == "HTTP/0.9":
+            self.request_version = self.protocol_version
+        try:
+            self.send_response(status)
+            for name, value in headers:
+                self.send_header(name, value)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
     def _dispatch(self):
         self.connection.settimeout(10)
+        parts = self.requestline.split(" ")
+        path = parts[1] if len(parts) > 1 else self.path
         status, headers, body = self.server.app.handle(
-            self.command, self.path, self.headers, self.rfile.read)
+            self.command, path, self.headers, self.rfile.read)
         try:
             self.send_response(status)
             for name, value in headers:
@@ -200,8 +222,14 @@ class RequestHandler(BaseHTTPRequestHandler):
 
 class ExpenseHTTPServer(ThreadingHTTPServer):
     daemon_threads = True
-    allow_reuse_address = False
+    allow_reuse_address = True
     request_queue_size = 128
+
+    def server_bind(self):
+        socketserver.TCPServer.server_bind(self)
+        host, port = self.server_address[:2]
+        self.server_name = host
+        self.server_port = port
 
 
 def _terminate(signum, frame):
