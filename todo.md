@@ -26,7 +26,7 @@
 
 ## 考場時間表（以 120 分鐘計，實際時間不同就等比例縮放）
 
-開始鐘點：`__:__`
+開始鐘點：`18:44`（11/18 grok 模擬考第二回 `expense`，時限 4 小時 → 22:44 交；時間表分鐘 ×2）
 
 | 分鐘 | 動作 | 過關條件 | 完成 |
 |---|---|---|---|
@@ -42,19 +42,28 @@
 
 ## 需求表（開考後由 Claude 填）
 
-架構：
-`.env` 位置：
-真實 API：
+架構：Pipeline（讀檔→驗證→去重→LLM 分類→換匯稽核→輸出）＋ serve 用 MVC（路由只判定狀態碼，邏輯在核心）。Python 3.9 標準庫（http.server、decimal、zoneinfo）＋ 固定版本 tzdata；LLMClient 介面（real／mock）由建構子注入。
+`.env` 位置：專案根目錄 `.env`（程式不自動載入；README 用 `set -a; . ./.env; set +a`）
+真實 API：待填 Key
 
 | # | 需求（照抄題目） | 測試檔 | 紅燈 | 綠燈 | commit |
 |---|---|---|---|---|---|
-| 1 | | | [ ] | [ ] | [ ] |
+| 0 | G1–G11 通用（參數 exit 2、stdout/stderr、G4 JSON、G5 正規化、G6/G7 讀檔、G9 錯誤碼） | tests/test_common.py | [ ] | [ ] | [ ] |
+| 1 | 功能 1：`validate --expenses --employees --rates`（共用規則 A/B/C、去重） | tests/test_validate.py | [ ] | [ ] | [ ] |
+| 2 | 功能 2：`categorize ... --out`（LLM 驗證、重試 3 次、規則降級、mock） | tests/test_categorize.py | [ ] | [ ] | [ ] |
+| 3 | 功能 3：`audit ... --categories`（換匯四捨五入、三種違規、排序） | tests/test_audit.py | [ ] | [ ] | [ ] |
+| 4 | 功能 4：`serve --port --employees --rates [--host]`（狀態碼順序、冪等） | tests/test_serve.py | [ ] | [ ] | [ ] |
+| 5 | 交付：README 9 節、`.env.example`、資料檔、`mock/extra-mock.json`＋輸入、`sample-output/` 5 檔 | tests/test_sample_output.py | [ ] | [ ] | [ ] |
 
 ## 加分項（必做全綠後才開始）
 
 | # | 加分項 | 分數 | 預估時間 | 測試 | 完成 |
 |---|---|---|---|---|---|
-| 1 | | | | | [ ] |
+| B1 | 網頁介面 `GET /` | 5 | 20 分 | tests/test_web.py | [ ] |
+| B3 | `--workers N` | 3 | 15 分 | tests/test_bonus.py | [ ] |
+| B2 | `--cache-dir` | 3 | 20 分 | tests/test_bonus.py | [ ] |
+| B4 | 大檔串流 validate | 3 | 20 分 | scripts/bench_big.py | [ ] |
+| B5 | Dockerfile | 2 | 10 分 | 手動 build/run | [ ] |
 
 ## 交件前檢查（沒做到不准交）
 
