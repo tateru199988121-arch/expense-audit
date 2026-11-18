@@ -209,13 +209,15 @@ EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock/extra-mock.json .venv/bin/python -m expe
 
 ## 7. 完成的加分項
 
-（待填）
+目前無（進行中，完成後在此列出並附證據）。
 
 ## 8. 已知限制
 
 - 題目沒有定義 `rates.rejected[]` 元素的欄位，本實作只輸出 `{"row","errors"}`（`employees.rejected[]` 才有題目定義的 `employee_id`）。
 - `categorize --out` 與任一輸入檔（含 mock 檔）是同一個檔時，回 `OUTPUT_UNWRITABLE`，避免覆寫輸入檔（題目規定輸入檔不得被修改）。
 - 年份接近 9999 時，換算時區或加 30 天可能超出日期範圍：當地日期視為不早於 `spent_on`、期限視為不晚交，不會崩潰。
+- JSON 巢狀超過約 990 層時，Python 的 JSON 解析器達到遞迴上限，該行判為 `INVALID_JSON`（LLM 回應判為 `NOT_JSON`）。刻意不放寬遞迴上限：放寬後在 serve 的執行緒裡可能讓程序崩潰。
+- `EXPENSE_MOCK_FILE` 有設定但是空字串時，視為「mock 檔不存在」→ 結束碼 1 `MOCK_INVALID`（題目只把「未設定」列為 `LLM_CONFIG_MISSING`）。
 - HTTP：`Content-Type` 的參數段必須是 `charset=utf-8`；空段（例如結尾多一個 `;`）視為不支援（415）。body 讀不滿 `Content-Length` 時回 400 `INVALID_JSON`（不記冪等）。
 
 ## 9. 使用了哪些 AI 工具，以及用在哪些部分
