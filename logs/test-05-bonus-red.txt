@@ -1,0 +1,157 @@
+..........FF.....FFFFFFFF.                                               [100%]
+=================================== FAILURES ===================================
+__________________________ test_cache_second_run_hits __________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-99/test_cache_second_run_hits0')
+
+    def test_cache_second_run_hits(tmp_path):
+        cache = tmp_path / "cache"
+        out1, out2 = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+        p1 = categorize(EXPENSES, out1, extra=["--cache-dir", cache])
+        p2 = categorize(EXPENSES, out2, extra=["--cache-dir", cache])
+        o1, o2 = out_json(p1), out_json(p2)
+        assert p1.returncode == p2.returncode == 5
+        assert o1["llm_calls"] == 16
+        # 8 筆 llm 結果命中快取；C0010、C0015 是 fallback 不得快取，各再呼叫 3 次
+>       assert o2["llm_calls"] == 6
+E       assert 16 == 6
+
+tests/test_bonus.py:66: AssertionError
+_______________________ test_cache_hit_does_not_use_mock _______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-99/test_cache_hit_does_not_use_mo0')
+
+    def test_cache_hit_does_not_use_mock(tmp_path):
+        cache = tmp_path / "cache"
+        exp = write(tmp_path / "e.jsonl", jsonl([claim()]))
+        m1 = write(tmp_path / "m1.json", json.dumps({"C0001": ['{"category":"meal","merchant":"x","confidence":80}']}))
+        m2 = write(tmp_path / "m2.json", json.dumps({}))
+        out = tmp_path / "o.jsonl"
+        assert categorize(exp, out, m1, extra=["--cache-dir", cache]).returncode == 0
+        first = out.read_bytes()
+        p = categorize(exp, out, m2, extra=["--cache-dir", cache])
+>       assert p.returncode == 0 and out_json(p)["llm_calls"] == 0
+E       assert (5 == 0)
+E        +  where 5 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...returncode=5, stdout=b'{"effective":1,"rejected":0,"llm":0,"fallback":1,"needs_review":1,"llm_calls":3}\n', stderr=b'').returncode
+
+tests/test_bonus.py:86: AssertionError
+_____________________ test_cache_normalized_claim_id_hits ______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-99/test_cache_normalized_claim_id0')
+
+    def test_cache_normalized_claim_id_hits(tmp_path):
+        cache = tmp_path / "cache"
+        m1 = write(tmp_path / "m1.json", json.dumps({"C0001": ['{"category":"meal","merchant":"x","confidence":80}']}))
+        out = tmp_path / "o.jsonl"
+        categorize(write(tmp_path / "e.jsonl", jsonl([claim()])), out, m1, extra=["--cache-dir", cache])
+        p = categorize(write(tmp_path / "e2.jsonl", jsonl([claim(claim_id=" ｃ0001", description=" 午餐 ")])), out,
+                       m1, extra=["--cache-dir", cache])
+>       assert out_json(p)["llm_calls"] == 0
+E       assert 1 == 0
+
+tests/test_bonus.py:124: AssertionError
+______________________ test_cache_with_workers_identical _______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-99/test_cache_with_workers_identi0')
+
+    def test_cache_with_workers_identical(tmp_path):
+        cache = tmp_path / "cache"
+        a, b = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+        categorize(EXPENSES, a, extra=["--cache-dir", cache, "--workers", "8"])
+        p = categorize(EXPENSES, b, extra=["--cache-dir", cache, "--workers", "8"])
+>       assert a.read_bytes() == b.read_bytes() and out_json(p)["llm_calls"] == 6
+E       assert (b'{"claim_id"...LM_ERROR"]}\n' == b'{"claim_id"...LM_ERROR"]}\n'
+E         
+E         Use -v to get more diff and 16 == 6)
+
+tests/test_bonus.py:132: AssertionError
+______________ test_cache_dir_created_and_corrupt_entries_ignored ______________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-99/test_cache_dir_created_and_cor0')
+
+    def test_cache_dir_created_and_corrupt_entries_ignored(tmp_path):
+        cache = tmp_path / "new" / "cache"
+        out = tmp_path / "o.jsonl"
+        assert categorize(EXPENSES, out, extra=["--cache-dir", cache]).returncode == 5
+>       assert cache.is_dir()
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-99/test_cache_dir_created_and_cor0/new/cache').is_dir
+
+tests/test_bonus.py:139: AssertionError
+_______________________________ test_index_html ________________________________
+
+server = 50494
+
+    def test_index_html(server):
+        s, h, b = req(server, "GET", "/")
+>       assert s == 200
+E       assert 404 == 200
+
+tests/test_web.py:11: AssertionError
+_________________________ test_index_renders_text_only _________________________
+
+server = 50494
+
+    def test_index_renders_text_only(server):
+        html = req(server, "GET", "/")[2].decode("utf-8")
+        # 申請內容與 LLM 回傳一律以純文字顯示：不用 innerHTML／outerHTML／insertAdjacentHTML／document.write
+        assert not re.search(r"innerHTML|outerHTML|insertAdjacentHTML|document\.write", html)
+>       assert "textContent" in html
+E       assert 'textContent' in '{"error":"NOT_FOUND","details":[]}'
+
+tests/test_web.py:26: AssertionError
+__________________________ test_index_only_get[POST] ___________________________
+
+server = 50494, method = 'POST'
+
+    @pytest.mark.parametrize("method", ["POST", "PUT", "DELETE"])
+    def test_index_only_get(server, method):
+        s, h, b = req(server, method, "/", body=b"{}")
+>       assert (s, b) == (405, err_body("METHOD_NOT_ALLOWED"))
+E       assert (404, b'{"err...details":[]}') == (405, b'{"err...details":[]}')
+E         
+E         At index 0 diff: 404 != 405
+E         Use -v to get more diff
+
+tests/test_web.py:32: AssertionError
+___________________________ test_index_only_get[PUT] ___________________________
+
+server = 50494, method = 'PUT'
+
+    @pytest.mark.parametrize("method", ["POST", "PUT", "DELETE"])
+    def test_index_only_get(server, method):
+        s, h, b = req(server, method, "/", body=b"{}")
+>       assert (s, b) == (405, err_body("METHOD_NOT_ALLOWED"))
+E       assert (404, b'{"err...details":[]}') == (405, b'{"err...details":[]}')
+E         
+E         At index 0 diff: 404 != 405
+E         Use -v to get more diff
+
+tests/test_web.py:32: AssertionError
+_________________________ test_index_only_get[DELETE] __________________________
+
+server = 50494, method = 'DELETE'
+
+    @pytest.mark.parametrize("method", ["POST", "PUT", "DELETE"])
+    def test_index_only_get(server, method):
+        s, h, b = req(server, method, "/", body=b"{}")
+>       assert (s, b) == (405, err_body("METHOD_NOT_ALLOWED"))
+E       assert (404, b'{"err...details":[]}') == (405, b'{"err...details":[]}')
+E         
+E         At index 0 diff: 404 != 405
+E         Use -v to get more diff
+
+tests/test_web.py:32: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_bonus.py::test_cache_second_run_hits - assert 16 == 6
+FAILED tests/test_bonus.py::test_cache_hit_does_not_use_mock - assert (5 == 0)
+FAILED tests/test_bonus.py::test_cache_normalized_claim_id_hits - assert 1 == 0
+FAILED tests/test_bonus.py::test_cache_with_workers_identical - assert (b'{"c...
+FAILED tests/test_bonus.py::test_cache_dir_created_and_corrupt_entries_ignored
+FAILED tests/test_web.py::test_index_html - assert 404 == 200
+FAILED tests/test_web.py::test_index_renders_text_only - assert 'textContent'...
+FAILED tests/test_web.py::test_index_only_get[POST] - assert (404, b'{"err......
+FAILED tests/test_web.py::test_index_only_get[PUT] - assert (404, b'{"err...d...
+FAILED tests/test_web.py::test_index_only_get[DELETE] - assert (404, b'{"err....
+10 failed, 16 passed in 3.86s
