@@ -1,15 +1,17 @@
-# 真實 API categorize（2026-11-18 19:06:23，model: anthropic/claude-haiku-5.5）
-exit=0 seconds=18
-## stdout
+# 真實 API 主流程（凍結前，2026-11-18 19:48:45，model: anthropic/claude-haiku-5.5，--workers 4）
+categorize exit=0 audit exit=6 seconds=4
+## categorize stdout
 {"effective":10,"rejected":13,"llm":10,"fallback":0,"needs_review":0,"llm_calls":10}
 ## categories.jsonl
 {"claim_id":"C0001","category":"meal","merchant":null,"confidence":85,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
-{"claim_id":"C0002","category":"meal","merchant":null,"confidence":90,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
-{"claim_id":"C0003","category":"transport","merchant":"高鐵","confidence":95,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
+{"claim_id":"C0002","category":"meal","merchant":null,"confidence":85,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
+{"claim_id":"C0003","category":"transport","merchant":"台灣高鐵","confidence":92,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
 {"claim_id":"C0004","category":"transport","merchant":null,"confidence":95,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
-{"claim_id":"C0006","category":"lodging","merchant":null,"confidence":92,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
-{"claim_id":"C0008","category":"transport","merchant":null,"confidence":95,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
+{"claim_id":"C0006","category":"lodging","merchant":null,"confidence":90,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
+{"claim_id":"C0008","category":"transport","merchant":null,"confidence":92,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
 {"claim_id":"C0009","category":"transport","merchant":null,"confidence":90,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
 {"claim_id":"C0010","category":"meal","merchant":null,"confidence":80,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
 {"claim_id":"C0011","category":"office","merchant":null,"confidence":85,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
-{"claim_id":"C0015","category":"transport","merchant":null,"confidence":92,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
+{"claim_id":"C0015","category":"transport","merchant":null,"confidence":85,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
+## audit stdout
+{"claims":10,"total_twd":16857,"by_department":[{"department":"業務部","claims":4,"total_twd":9570},{"department":"行政部","claims":2,"total_twd":4527},{"department":"研發部","claims":4,"total_twd":2760}],"by_employee":[{"employee_id":"E001","name":"陳怡安","department":"業務部","claims":3,"total_twd":3551,"violations":1},{"employee_id":"E002","name":"林柏翰","department":"研發部","claims":4,"total_twd":2760,"violations":2},{"employee_id":"E003","name":"Sarah Kim","department":"業務部","claims":1,"total_twd":6019,"violations":1},{"employee_id":"E004","name":"黃詩涵","department":"行政部","claims":2,"total_twd":4527,"violations":0}],"violations":[{"rule":"LATE_SUBMISSION","employee_id":"E002","date":"2026-10-01","claim_ids":["C0004"],"amount_twd":350,"limit_twd":null,"days_late":1},{"rule":"DAILY_MEAL_LIMIT","employee_id":"E001","date":"2026-11-02","claim_ids":["C0001","C0002"],"amount_twd":1680,"limit_twd":1500,"days_late":null},{"rule":"DAILY_MEAL_LIMIT","employee_id":"E002","date":"2026-11-06","claim_ids":["C0010"],"amount_twd":1800,"limit_twd":1500,"days_late":null},{"rule":"SINGLE_LIMIT","employee_id":"E003","date":"2026-11-03","claim_ids":["C0006"],"amount_twd":6019,"limit_twd":6000,"days_late":null}],"missing_categories":[],"orphan_categories":[]}

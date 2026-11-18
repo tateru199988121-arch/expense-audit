@@ -30,12 +30,12 @@
 
 | 分鐘 | 動作 | 過關條件 | 完成 |
 |---|---|---|---|
-| 0–8 | 記開始鐘點；`.venv` 已備好（`.venv/bin/pip install -r requirements.txt` 確認）；讀信、資料存 `data/raw/`；`open -e .env` 填 Key → `scripts/check_env.sh` → `.venv/bin/python scripts/smoke_llm.py`（存 `logs/real-api-00.txt`）；讀題兩遍 | 真實呼叫成功，能不看題目講出每條必做項 | [ ] |
-| 8–12 | 題目全文貼給 Claude，核對需求表與架構選擇 | 需求表與題目逐條對上，架構已決定 | [ ] |
-| 12–40 | 逐條需求：Claude 寫測試（紅）→ commit → `codex exec` 派工 → Codex 實作（綠）→ Claude 審查 → 勾 todo → commit | L1：真實輸入跑出正確輸出 | [ ] |
-| 40–60 | 補齊必做與異常處理（同樣先測試），README 初版，跑 `package.sh` | L2：`package.sh` PASS | [ ] |
-| 60–65 | 第一次驗收（開新 Claude 對話，唯讀）；決定加分項順序（分高、省時先做） | 拿到問題清單 | [ ] |
-| 65–95 | 修阻斷問題，依序做加分項，每項先測試、通過就 commit | 每項有測試、README 有一列 | [ ] |
+| 0–8 | 記開始鐘點；`.venv` 已備好（`.venv/bin/pip install -r requirements.txt` 確認）；讀信、資料存 `data/raw/`；`open -e .env` 填 Key → `scripts/check_env.sh` → `.venv/bin/python scripts/smoke_llm.py`（存 `logs/real-api-00.txt`）；讀題兩遍 | 真實呼叫成功，能不看題目講出每條必做項 | [x] |
+| 8–12 | 題目全文貼給 Claude，核對需求表與架構選擇 | 需求表與題目逐條對上，架構已決定 | [x] |
+| 12–40 | 逐條需求：Claude 寫測試（紅）→ commit → `codex exec` 派工 → Codex 實作（綠）→ Claude 審查 → 勾 todo → commit | L1：真實輸入跑出正確輸出 | [x] |
+| 40–60 | 補齊必做與異常處理（同樣先測試），README 初版，跑 `package.sh` | L2：`package.sh` PASS | [x] |
+| 60–65 | 第一次驗收（開新 Claude 對話，唯讀）；決定加分項順序（分高、省時先做） | 拿到問題清單 | [x] |
+| 65–95 | 修阻斷問題，依序做加分項，每項先測試、通過就 commit | 每項有測試、README 有一列 | [x] |
 | 95–105 | 凍結：真實 API 跑主流程、`--help` 全跑、README 定稿、第二次驗收 | L3 | [ ] |
 | 105–112 | 只修會讓評審跑不起來的問題 | `package.sh` PASS | [ ] |
 | 112–120 | 提交，確認成功，截圖 | 看到成功畫面 | [ ] |
