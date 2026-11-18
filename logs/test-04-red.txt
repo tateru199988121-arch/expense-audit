@@ -1,0 +1,1745 @@
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEFFFE             [100%]
+==================================== ERRORS ====================================
+________________________ ERROR at setup of test_health _________________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+________________ ERROR at setup of test_not_found[GET-/health/] ________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_________________ ERROR at setup of test_not_found[GET-/nope] __________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_________________ ERROR at setup of test_not_found[POST-/nope] _________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+____________ ERROR at setup of test_not_found[GET-/v1/categorize/] _____________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_________________ ERROR at setup of test_not_found[DELETE-/x] __________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_________________ ERROR at setup of test_not_found[FOO-/nope] __________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+________________ ERROR at setup of test_not_found[GET-/HEALTH] _________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_________ ERROR at setup of test_method_not_allowed[POST-/health-GET] __________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+__________ ERROR at setup of test_method_not_allowed[PUT-/health-GET] __________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+________ ERROR at setup of test_method_not_allowed[DELETE-/health-GET] _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_________ ERROR at setup of test_method_not_allowed[PATCH-/health-GET] _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+__________ ERROR at setup of test_method_not_allowed[FOO-/health-GET] __________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+______ ERROR at setup of test_method_not_allowed[GET-/v1/categorize-POST] ______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+______ ERROR at setup of test_method_not_allowed[PUT-/v1/categorize-POST] ______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+____ ERROR at setup of test_method_not_allowed[DELETE-/v1/categorize-POST] _____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+____ ERROR at setup of test_method_not_allowed[GET-/v1/categorize?a=1-POST] ____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_________ ERROR at setup of test_payload_too_large_before_content_type _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+______________ ERROR at setup of test_body_exactly_65536_accepted ______________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_____________ ERROR at setup of test_unsupported_media_type[None] ______________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+__________ ERROR at setup of test_unsupported_media_type[text/plain] ___________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_______ ERROR at setup of test_unsupported_media_type[application/jsonx] _______
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_ ERROR at setup of test_unsupported_media_type[application/json; charset=latin-1] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+___ ERROR at setup of test_unsupported_media_type[application/json; foo=bar] ___
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_ ERROR at setup of test_unsupported_media_type[application/json; charset=utf-8; foo=bar] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_________ ERROR at setup of test_unsupported_media_type[application/*] _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+___________ ERROR at setup of test_unsupported_media_type[text/json] ___________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+________ ERROR at setup of test_accepted_media_types[application/json] _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+________ ERROR at setup of test_accepted_media_types[APPLICATION/JSON] _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_ ERROR at setup of test_accepted_media_types[application/json;charset=UTF-8] __
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_ ERROR at setup of test_accepted_media_types[Application/Json ; Charset = utf-8] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_______________ ERROR at setup of test_invalid_idempotency_key[] _______________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+__________ ERROR at setup of test_invalid_idempotency_key[has space] ___________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_ ERROR at setup of test_invalid_idempotency_key[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_________ ERROR at setup of test_invalid_idempotency_key[\u4e2d\u6587] _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_____________ ERROR at setup of test_invalid_idempotency_key[a.b] ______________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_____________ ERROR at setup of test_invalid_idempotency_key[a/b] ______________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+____________________ ERROR at setup of test_invalid_json[] _____________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+____________________ ERROR at setup of test_invalid_json[{] ____________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+________________ ERROR at setup of test_invalid_json[{"a":NaN}] ________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+______________ ERROR at setup of test_invalid_json[{"a":1,"a":2}] ______________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+______________ ERROR at setup of test_invalid_json[{"a":"\xff"}] _______________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+___________________ ERROR at setup of test_invalid_json[   ] ___________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+__________________ ERROR at setup of test_not_an_object[[1]] ___________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+__________________ ERROR at setup of test_not_an_object["x"] ___________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+__________________ ERROR at setup of test_not_an_object[null] __________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+___________________ ERROR at setup of test_not_an_object[3] ____________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_______________ ERROR at setup of test_validation_failed_details _______________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+________________ ERROR at setup of test_success_body_and_retry _________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+____________________ ERROR at setup of test_no_dedup_stage _____________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+________ ERROR at setup of test_idempotent_replay_does_not_advance_mock ________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+__________ ERROR at setup of test_idempotency_conflict_keeps_original __________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+_________ ERROR at setup of test_idempotency_records_4xx_after_step_7 __________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+________ ERROR at setup of test_idempotency_not_recorded_before_step_7 _________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+__________ ERROR at setup of test_concurrent_same_key_processed_once ___________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+__________ ERROR at setup of test_many_concurrent_requests_never_5xx ___________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+________________ ERROR at setup of test_serve_port_unavailable _________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1063ddca0>, _basetemp=PosixPath.../folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def server(tmp_path_factory):
+        d = tmp_path_factory.mktemp("srv")
+        mock = write(d / "mock.json", json.dumps(MOCK))
+        port = free_port()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "expense", "serve", "--port", str(port), "--employees", str(EMPLOYEES),
+             "--rates", str(RATES)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=base_env(mock_env(mock)), cwd=ROOT)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            try:
+                c = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                c.request("GET", "/health")
+                if c.getresponse().status == 200:
+                    break
+            except OSError:
+                time.sleep(0.1)
+        else:
+            proc.kill()
+>           raise RuntimeError("server did not start: " + proc.stderr.read().decode())
+E           RuntimeError: server did not start: ERROR INTERNAL: not implemented
+
+tests/test_serve.py:59: RuntimeError
+=================================== FAILURES ===================================
+________________________ test_serve_llm_config_missing _________________________
+
+    def test_serve_llm_config_missing():
+>       assert_error(run_cli("serve", "--port", str(free_port()), "--employees", EMPLOYEES, "--rates", RATES),
+                     "LLM_CONFIG_MISSING", 4)
+
+tests/test_serve.py:274: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '65401', '--em...--rates', '/Users/tateru/Desktop/光寶/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+code = 'LLM_CONFIG_MISSING', exit_code = 4
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+>       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+E       AssertionError: (1, 'ERROR INTERNAL: not implemented
+E         ')
+E       assert 1 == 4
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '65401', '--em...--rates', '/Users/tateru/Desktop/光寶/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
+
+tests/conftest.py:60: AssertionError
+______________________ test_serve_file_errors_before_llm _______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74/test_serve_file_errors_before_0')
+
+    def test_serve_file_errors_before_llm(tmp_path):
+>       assert_error(run_cli("serve", "--port", str(free_port()), "--employees", tmp_path / "x", "--rates", RATES),
+                     "FILE_NOT_FOUND", 1)
+
+tests/test_serve.py:279: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '65402', '--em...--rates', '/Users/tateru/Desktop/光寶/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+code = 'FILE_NOT_FOUND', exit_code = 1
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+        assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+        assert proc.stdout == b""
+        lines = [l for l in proc.stderr.decode("utf-8", "replace").splitlines() if l.strip()]
+        assert lines, "stderr 不得是空的"
+        last = lines[-1]
+        assert ERR_LINE.match(last), last
+>       assert last.startswith("ERROR {}: ".format(code)), last
+E       AssertionError: ERROR INTERNAL: not implemented
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x106320f80>('ERROR FILE_NOT_FOUND: ')
+E        +    where <built-in method startswith of str object at 0x106320f80> = 'ERROR INTERNAL: not implemented'.startswith
+E        +    and   'ERROR FILE_NOT_FOUND: ' = <built-in method format of str object at 0x1062951f0>('FILE_NOT_FOUND')
+E        +      where <built-in method format of str object at 0x1062951f0> = 'ERROR {}: '.format
+
+tests/conftest.py:66: AssertionError
+___________________________ test_serve_mock_invalid ____________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-74/test_serve_mock_invalid0')
+
+    def test_serve_mock_invalid(tmp_path):
+        bad = write(tmp_path / "m.json", "[]")
+>       assert_error(run_cli("serve", "--port", str(free_port()), "--employees", EMPLOYEES, "--rates", RATES,
+                             env=mock_env(bad)), "MOCK_INVALID", 1)
+
+tests/test_serve.py:285: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '65403', '--em...--rates', '/Users/tateru/Desktop/光寶/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+code = 'MOCK_INVALID', exit_code = 1
+
+    def assert_error(proc, code, exit_code):
+        """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
+        assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
+        assert proc.stdout == b""
+        lines = [l for l in proc.stderr.decode("utf-8", "replace").splitlines() if l.strip()]
+        assert lines, "stderr 不得是空的"
+        last = lines[-1]
+        assert ERR_LINE.match(last), last
+>       assert last.startswith("ERROR {}: ".format(code)), last
+E       AssertionError: ERROR INTERNAL: not implemented
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x1062b5300>('ERROR MOCK_INVALID: ')
+E        +    where <built-in method startswith of str object at 0x1062b5300> = 'ERROR INTERNAL: not implemented'.startswith
+E        +    and   'ERROR MOCK_INVALID: ' = <built-in method format of str object at 0x1062951f0>('MOCK_INVALID')
+E        +      where <built-in method format of str object at 0x1062951f0> = 'ERROR {}: '.format
+
+tests/conftest.py:66: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_serve.py::test_serve_llm_config_missing - AssertionError: (...
+FAILED tests/test_serve.py::test_serve_file_errors_before_llm - AssertionErro...
+FAILED tests/test_serve.py::test_serve_mock_invalid - AssertionError: ERROR I...
+ERROR tests/test_serve.py::test_health - RuntimeError: server did not start: ...
+ERROR tests/test_serve.py::test_not_found[GET-/health/] - RuntimeError: serve...
+ERROR tests/test_serve.py::test_not_found[GET-/nope] - RuntimeError: server d...
+ERROR tests/test_serve.py::test_not_found[POST-/nope] - RuntimeError: server ...
+ERROR tests/test_serve.py::test_not_found[GET-/v1/categorize/] - RuntimeError...
+ERROR tests/test_serve.py::test_not_found[DELETE-/x] - RuntimeError: server d...
+ERROR tests/test_serve.py::test_not_found[FOO-/nope] - RuntimeError: server d...
+ERROR tests/test_serve.py::test_not_found[GET-/HEALTH] - RuntimeError: server...
+ERROR tests/test_serve.py::test_method_not_allowed[POST-/health-GET] - Runtim...
+ERROR tests/test_serve.py::test_method_not_allowed[PUT-/health-GET] - Runtime...
+ERROR tests/test_serve.py::test_method_not_allowed[DELETE-/health-GET] - Runt...
+ERROR tests/test_serve.py::test_method_not_allowed[PATCH-/health-GET] - Runti...
+ERROR tests/test_serve.py::test_method_not_allowed[FOO-/health-GET] - Runtime...
+ERROR tests/test_serve.py::test_method_not_allowed[GET-/v1/categorize-POST]
+ERROR tests/test_serve.py::test_method_not_allowed[PUT-/v1/categorize-POST]
+ERROR tests/test_serve.py::test_method_not_allowed[DELETE-/v1/categorize-POST]
+ERROR tests/test_serve.py::test_method_not_allowed[GET-/v1/categorize?a=1-POST]
+ERROR tests/test_serve.py::test_payload_too_large_before_content_type - Runti...
+ERROR tests/test_serve.py::test_body_exactly_65536_accepted - RuntimeError: s...
+ERROR tests/test_serve.py::test_unsupported_media_type[None] - RuntimeError: ...
+ERROR tests/test_serve.py::test_unsupported_media_type[text/plain] - RuntimeE...
+ERROR tests/test_serve.py::test_unsupported_media_type[application/jsonx] - R...
+ERROR tests/test_serve.py::test_unsupported_media_type[application/json; charset=latin-1]
+ERROR tests/test_serve.py::test_unsupported_media_type[application/json; foo=bar]
+ERROR tests/test_serve.py::test_unsupported_media_type[application/json; charset=utf-8; foo=bar]
+ERROR tests/test_serve.py::test_unsupported_media_type[application/*] - Runti...
+ERROR tests/test_serve.py::test_unsupported_media_type[text/json] - RuntimeEr...
+ERROR tests/test_serve.py::test_accepted_media_types[application/json] - Runt...
+ERROR tests/test_serve.py::test_accepted_media_types[APPLICATION/JSON] - Runt...
+ERROR tests/test_serve.py::test_accepted_media_types[application/json;charset=UTF-8]
+ERROR tests/test_serve.py::test_accepted_media_types[Application/Json ; Charset = utf-8]
+ERROR tests/test_serve.py::test_invalid_idempotency_key[] - RuntimeError: ser...
+ERROR tests/test_serve.py::test_invalid_idempotency_key[has space] - RuntimeE...
+ERROR tests/test_serve.py::test_invalid_idempotency_key[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+ERROR tests/test_serve.py::test_invalid_idempotency_key[\u4e2d\u6587] - Runti...
+ERROR tests/test_serve.py::test_invalid_idempotency_key[a.b] - RuntimeError: ...
+ERROR tests/test_serve.py::test_invalid_idempotency_key[a/b] - RuntimeError: ...
+ERROR tests/test_serve.py::test_invalid_json[] - RuntimeError: server did not...
+ERROR tests/test_serve.py::test_invalid_json[{] - RuntimeError: server did no...
+ERROR tests/test_serve.py::test_invalid_json[{"a":NaN}] - RuntimeError: serve...
+ERROR tests/test_serve.py::test_invalid_json[{"a":1,"a":2}] - RuntimeError: s...
+ERROR tests/test_serve.py::test_invalid_json[{"a":"\xff"}] - RuntimeError: se...
+ERROR tests/test_serve.py::test_invalid_json[   ] - RuntimeError: server did ...
+ERROR tests/test_serve.py::test_not_an_object[[1]] - RuntimeError: server did...
+ERROR tests/test_serve.py::test_not_an_object["x"] - RuntimeError: server did...
+ERROR tests/test_serve.py::test_not_an_object[null] - RuntimeError: server di...
+ERROR tests/test_serve.py::test_not_an_object[3] - RuntimeError: server did n...
+ERROR tests/test_serve.py::test_validation_failed_details - RuntimeError: ser...
+ERROR tests/test_serve.py::test_success_body_and_retry - RuntimeError: server...
+ERROR tests/test_serve.py::test_no_dedup_stage - RuntimeError: server did not...
+ERROR tests/test_serve.py::test_idempotent_replay_does_not_advance_mock - Run...
+ERROR tests/test_serve.py::test_idempotency_conflict_keeps_original - Runtime...
+ERROR tests/test_serve.py::test_idempotency_records_4xx_after_step_7 - Runtim...
+ERROR tests/test_serve.py::test_idempotency_not_recorded_before_step_7 - Runt...
+ERROR tests/test_serve.py::test_concurrent_same_key_processed_once - RuntimeE...
+ERROR tests/test_serve.py::test_many_concurrent_requests_never_5xx - RuntimeE...
+ERROR tests/test_serve.py::test_serve_port_unavailable - RuntimeError: server...
+3 failed, 57 errors in 15.57s
