@@ -19,12 +19,13 @@ from expense.jsonparse import JSONParseError, parse_strict
 from expense.llm import make_llm
 from expense.rates import HEADER as RATE_HEADER, validate_rates
 from expense.readers import read_csv
+from expense.web import HTML
 
 
 JSON_TYPE = "application/json; charset=utf-8"
 MAX_BODY = 65536
 _KEY = re.compile(r"[A-Za-z0-9_-]{1,64}", re.ASCII)
-_ROUTES = {"/health": "GET", "/v1/categorize": "POST"}
+_ROUTES = {"/": "GET", "/health": "GET", "/v1/categorize": "POST"}
 
 
 def _response(status, obj, headers=()):
@@ -99,12 +100,15 @@ class App:
             return _unexpected(exc)
 
     def _handle(self, method, path, headers, read_body):
-        allowed = _ROUTES.get(path.split("?", 1)[0])
+        route = path.split("?", 1)[0]
+        allowed = _ROUTES.get(route)
         if allowed is None:
             return _error(404, "NOT_FOUND")
         if method != allowed:
             return _error(405, "METHOD_NOT_ALLOWED", headers=[("Allow", allowed)])
         if method == "GET":
+            if route == "/":
+                return 200, [("Content-Type", "text/html; charset=utf-8")], HTML.encode("utf-8")
             return _response(200, {"status": "ok"})
 
         headers = {name.lower(): value for name, value in headers.items()}

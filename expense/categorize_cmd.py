@@ -3,7 +3,9 @@
 import os
 import stat
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
+from expense.cache import ResultCache, cache_key
 from expense.classify import categorize_claim
 from expense.commands import load_all
 from expense.errors import ExpenseError
@@ -44,8 +46,26 @@ def run_categorize(options):
     target = options["out"]
     temporary, mode = _prepare_output(target, paths)
     try:
-        rows = [categorize_claim(claim, llm)
-                for claim in sorted(validation.effective, key=lambda claim: claim.claim_id)]
+        cache = ResultCache(options.get("cache-dir"))
+
+        def process(claim):
+            key = cache_key(llm.model_name, claim)
+            cached = cache.get(key, claim.claim_id)
+            if cached is not None:
+                return cached, 0
+            row = categorize_claim(claim, llm)
+            cache.put(key, row)
+            return row, row["attempts"]
+
+        claims = sorted(validation.effective, key=lambda claim: claim.claim_id)
+        workers = options.get("workers", 1)
+        if workers == 1:
+            results = [process(claim) for claim in claims]
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as executor:
+                results = list(executor.map(process, claims))
+        rows = [row for row, calls in results]
+        llm_calls = sum(calls for row, calls in results)
         try:
             with open(temporary, "w", encoding="utf-8", newline="\n") as stream:
                 for row in rows:
@@ -66,5 +86,5 @@ def run_categorize(options):
         "llm": len(rows) - fallback,
         "fallback": fallback,
         "needs_review": sum(row["needs_review"] for row in rows),
-        "llm_calls": sum(row["attempts"] for row in rows),
+        "llm_calls": llm_calls,
     }, 5 if fallback else 0

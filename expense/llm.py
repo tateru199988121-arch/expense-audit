@@ -53,9 +53,10 @@ class RealLLM:
         self._key = env["LLM_API_KEY"]
         self._base_url = env.get("LLM_BASE_URL") or None
         self._client = None
+        self._client_lock = threading.Lock()
 
-    def complete(self, claim_id, system, user) -> str:
-        try:
+    def _get_client(self):
+        with self._client_lock:
             if self._client is None:
                 options = {"api_key": self._key, "timeout": 30, "max_retries": 0}
                 if self._base_url:
@@ -68,14 +69,19 @@ class RealLLM:
                     self._client = Anthropic(**options)
                 else:
                     raise LLMCallError("unsupported LLM_PROVIDER")
+            return self._client
+
+    def complete(self, claim_id, system, user) -> str:
+        try:
+            client = self._get_client()
             if self._provider == "openai":
-                response = self._client.chat.completions.create(
+                response = client.chat.completions.create(
                     model=self.model_name, temperature=0,
                     messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
                 )
                 raw = response.choices[0].message.content
             else:
-                response = self._client.messages.create(
+                response = client.messages.create(
                     model=self.model_name, temperature=0, max_tokens=1024,
                     system=system, messages=[{"role": "user", "content": user}],
                 )
