@@ -1,0 +1,15 @@
+# 真實 API categorize（2026-11-18 19:06:23，model: anthropic/claude-haiku-5.5）
+exit=0 seconds=18
+## stdout
+{"effective":10,"rejected":13,"llm":10,"fallback":0,"needs_review":0,"llm_calls":10}
+## categories.jsonl
+{"claim_id":"C0001","category":"meal","merchant":null,"confidence":85,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
+{"claim_id":"C0002","category":"meal","merchant":null,"confidence":90,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
+{"claim_id":"C0003","category":"transport","merchant":"高鐵","confidence":95,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
+{"claim_id":"C0004","category":"transport","merchant":null,"confidence":95,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
+{"claim_id":"C0006","category":"lodging","merchant":null,"confidence":92,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
+{"claim_id":"C0008","category":"transport","merchant":null,"confidence":95,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
+{"claim_id":"C0009","category":"transport","merchant":null,"confidence":90,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
+{"claim_id":"C0010","category":"meal","merchant":null,"confidence":80,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
+{"claim_id":"C0011","category":"office","merchant":null,"confidence":85,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
+{"claim_id":"C0015","category":"transport","merchant":null,"confidence":92,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
