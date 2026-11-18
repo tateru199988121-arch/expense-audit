@@ -209,7 +209,34 @@ EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock/extra-mock.json .venv/bin/python -m expe
 
 ## 7. 完成的加分項
 
-目前無（進行中，完成後在此列出並附證據）。
+| 編號 | 內容 | 狀態 | 證據 |
+|---|---|---|---|
+| B1 | 網頁介面 `GET /` | 完成 | `tests/test_web.py`；瀏覽器實測：成功表格、400／422 顯示狀態碼與 `error`／`details`、`<img onerror>` 與 `<script>` 只以純文字顯示 |
+| B2 | `categorize --cache-dir <目錄>` | 完成 | `tests/test_bonus.py`（`test_cache_*`）；見下方實測 |
+| B3 | `categorize --workers <N>`（1–16） | 完成 | `tests/test_bonus.py`（`test_workers_*`）；`--workers 16` 輸出與 `sample-output/` 逐位元組相同 |
+| B4 | 大檔串流 | （待填） | `scripts/bench_big.py` |
+| B5 | 容器化 | 已附 Dockerfile，**本機沒有 Docker，未實際 build／run** | 以 Dockerfile 會複製的檔案在空目錄模擬容器指令，`GET /health` 回 200 |
+
+**B1**：`serve` 啟動後用瀏覽器開 `http://127.0.0.1:<port>/`。貼上申請 JSON、選填 Idempotency-Key、送出。所有文字都用 `textContent` 建 DOM，不用 `innerHTML`。
+
+**B2**：快取鍵 = SHA-256（模型名稱〔mock 為 `mock`〕、正規化後的 `claim_id`、`rev`、`description`、`amount`、`currency`），每筆一個 `<鍵>.json`。只快取 `source` 為 `llm` 的結果；快取檔損壞時當作沒命中。
+
+```bash
+EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock-llm.json .venv/bin/python -m expense categorize --expenses expenses.jsonl --employees employees.csv --rates rates.csv --out /tmp/a.jsonl --cache-dir /tmp/expense-cache
+```
+
+第一次 `"llm_calls":16`，第二次 `"llm_calls":6`（8 筆 llm 結果命中；C0010、C0015 是 fallback 不快取，各再呼叫 3 次），兩次輸出檔逐位元組相同，stdout 只差 `llm_calls`。
+
+**B3**：`ThreadPoolExecutor` 平行處理，結果依 claim_id 順序收集後才寫檔；mock 每個 claim_id 各自計位置並有鎖，所以任何 N 的結果都和 N=1 相同。
+
+**B5**：
+
+```bash
+docker build -t expense .
+docker run --rm -p 18080:18080 expense
+```
+
+容器以 `--host 0.0.0.0 --port 18080` 明確啟動，預設 mock 模式（官方 `mock-llm.json`）；真實模式加 `-e EXPENSE_LLM= -e LLM_API_KEY=... -e LLM_MODEL=...`。主機上 `curl http://127.0.0.1:18080/health`。
 
 ## 8. 已知限制
 
