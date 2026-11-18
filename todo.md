@@ -48,8 +48,8 @@
 
 | # | 需求（照抄題目） | 測試檔 | 紅燈 | 綠燈 | commit |
 |---|---|---|---|---|---|
-| 0 | G1–G11 通用（參數 exit 2、stdout/stderr、G4 JSON、G5 正規化、G6/G7 讀檔、G9 錯誤碼） | tests/test_common.py | [x] | [ ] | [ ] |
-| 1 | 功能 1：`validate --expenses --employees --rates`（共用規則 A/B/C、去重） | tests/test_validate.py | [x] | [ ] | [ ] |
+| 0 | G1–G11 通用（參數 exit 2、stdout/stderr、G4 JSON、G5 正規化、G6/G7 讀檔、G9 錯誤碼） | tests/test_common.py | [x] | [x] | [x] |
+| 1 | 功能 1：`validate --expenses --employees --rates`（共用規則 A/B/C、去重） | tests/test_validate.py | [x] | [x] | [x] |
 | 2 | 功能 2：`categorize ... --out`（LLM 驗證、重試 3 次、規則降級、mock） | tests/test_categorize.py | [x] | [ ] | [ ] |
 | 3 | 功能 3：`audit ... --categories`（換匯四捨五入、三種違規、排序） | tests/test_audit.py | [x] | [ ] | [ ] |
 | 4 | 功能 4：`serve --port --employees --rates [--host]`（狀態碼順序、冪等） | tests/test_serve.py | [ ] | [ ] | [ ] |
