@@ -1,6 +1,7 @@
 """Categorize validated claims and atomically publish the JSONL output."""
 
 import os
+import stat
 import tempfile
 
 from expense.classify import categorize_claim
@@ -22,9 +23,14 @@ def _prepare_output(path, inputs):
             for source in inputs:
                 if os.path.samefile(path, source):
                     raise OSError("output is also an input file")
+            mode = stat.S_IMODE(os.stat(path).st_mode)
+        else:
+            mask = os.umask(0)
+            os.umask(mask)
+            mode = 0o666 & ~mask
         descriptor, temporary = tempfile.mkstemp(dir=parent)
         os.close(descriptor)
-        return temporary
+        return temporary, mode
     except (OSError, ValueError) as exc:
         raise ExpenseError("OUTPUT_UNWRITABLE", 1, "cannot write output: {}".format(path)) from exc
 
@@ -36,7 +42,7 @@ def run_categorize(options):
     if os.environ.get("EXPENSE_LLM") == "mock":
         paths.append(os.environ["EXPENSE_MOCK_FILE"])
     target = options["out"]
-    temporary = _prepare_output(target, paths)
+    temporary, mode = _prepare_output(target, paths)
     try:
         rows = [categorize_claim(claim, llm)
                 for claim in sorted(validation.effective, key=lambda claim: claim.claim_id)]
@@ -44,6 +50,7 @@ def run_categorize(options):
             with open(temporary, "w", encoding="utf-8", newline="\n") as stream:
                 for row in rows:
                     stream.write(dumps(row) + "\n")
+            os.chmod(temporary, mode)
             os.replace(temporary, target)
         except (OSError, ValueError) as exc:
             raise ExpenseError("OUTPUT_UNWRITABLE", 1, "cannot write output: {}".format(target)) from exc

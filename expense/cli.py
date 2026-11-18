@@ -3,6 +3,7 @@
 import sys
 
 from expense.args import parse_args
+from expense.audit import run_audit
 from expense.categorize_cmd import run_categorize
 from expense.commands import load_all
 from expense.errors import ExpenseError
@@ -20,6 +21,8 @@ def main(argv):
         command, options = parse_args(argv)
         if command == "categorize":
             summary, exit_code = run_categorize(options)
+        elif command == "audit":
+            summary, exit_code = run_audit(options)
         elif command == "validate":
             result = load_all(options["expenses"], options["employees"], options["rates"])
             summary, exit_code = result.summary(), result.exit_code

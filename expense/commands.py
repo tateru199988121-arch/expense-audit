@@ -38,15 +38,19 @@ class ValidationResult:
         }
 
 
-def load_all(expenses_path, employees_path, rates_path):
+def load_all(expenses_path, employees_path, rates_path, *, preflight=None):
     """Preflight input files in spec order, then run all validation stages.
 
     Keep expenses open while checking both CSVs so no expense content needs to
     be buffered or reparsed. Each expense line is independently decoded.
+    An optional preflight checks command-specific inputs after the CSVs and
+    before any record validation.
     """
     with open_input(expenses_path) as stream:
         employee_rows = read_csv(employees_path, EMPLOYEE_HEADER)
         rate_rows = read_csv(rates_path, RATE_HEADER)
+        if preflight is not None:
+            preflight()
         employees = validate_employees(employee_rows)
         rates = validate_rates(rate_rows)
         candidates = []

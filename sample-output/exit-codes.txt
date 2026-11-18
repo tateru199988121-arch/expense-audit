@@ -1,0 +1,3 @@
+validate 3
+categorize 5
+audit 6

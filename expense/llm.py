@@ -49,9 +49,9 @@ class MockLLM:
 class RealLLM:
     def __init__(self, env: Mapping):
         self.model_name = env["LLM_MODEL"]
-        self._provider = env.get("LLM_PROVIDER", "openai")
+        self._provider = env.get("LLM_PROVIDER") or "openai"
         self._key = env["LLM_API_KEY"]
-        self._base_url = env.get("LLM_BASE_URL")
+        self._base_url = env.get("LLM_BASE_URL") or None
         self._client = None
 
     def complete(self, claim_id, system, user) -> str:
