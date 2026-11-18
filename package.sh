@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
-# 產生交付包 dist/actions-<NAME>.zip（白名單打包），並可選擇從零驗證。
+# 產生交付包 dist/expense-<NAME>.zip（白名單打包），並可選擇從零驗證。
 # 用法：NAME=你的名字 ./package.sh [--verify]
 set -euo pipefail
 cd "$(dirname "$0")"
 
 NAME="${NAME:-tateru}"
-PKG="${PKG_PREFIX:-submission}-${NAME}"   # 依題目檔名規定改 PKG_PREFIX
+PKG="expense-${NAME}"
 DIST="dist"
 STAGE="${DIST}/${PKG}"
 ZIP="${DIST}/${PKG}.zip"
 
 # 開考後依題目「交付要求」改這兩行（必附檔案、題目資料檔、程式套件資料夾、mock 檔、sample-output 等）
-INCLUDE=(README.md requirements.txt pytest.ini .env.example tests)
+INCLUDE=(README.md requirements.txt pytest.ini .env.example .gitignore expense tests mock sample-output
+         expenses.jsonl employees.csv rates.csv mock-llm.json)
 OPTIONAL=(Dockerfile .dockerignore docs)
 
 rm -rf "${STAGE}" "${ZIP}"
@@ -28,7 +29,7 @@ git log --reverse --format="%h %ad %s" --date=format:"%m-%d %H:%M" > "${STAGE}/l
 cp logs/test-*.txt logs/real-*.* "${STAGE}/logs/" 2>/dev/null || true
 
 # 清掉快取與建置產物
-find "${STAGE}" \( -name '__pycache__' -o -name '.pytest_cache' -o -name '.actions-cache' \) -prune -exec rm -rf {} +
+find "${STAGE}" \( -name '__pycache__' -o -name '.pytest_cache' -o -name '.expense-cache' \) -prune -exec rm -rf {} +
 find "${STAGE}" \( -name '*.pyc' -o -name '.DS_Store' \) -delete
 
 (cd "${DIST}" && zip -qr "${PKG}.zip" "${PKG}")

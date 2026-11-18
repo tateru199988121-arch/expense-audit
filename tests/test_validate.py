@@ -402,3 +402,9 @@ def test_rejected_sorted_by_line(files):
     rows = [claim(claim_id="C0002", rev=2), "{", claim(claim_id="C0002", rev=1), claim(employee_id="E999")]
     o = out_json(validate(*files(rows)))
     assert [r["line"] for r in o["expenses"]["rejected"]] == [2, 3, 4]
+
+
+def test_extreme_dates_do_not_crash(files):
+    # 9999-12-31 23:00Z 在台北是 10000 年，超出 datetime 範圍：不得崩潰，當地日期必然不早於 spent_on
+    assert errs(files, claim(spent_on="9999-12-31", submitted_at="9999-12-31T23:00:00Z")) == []
+    assert errs(files, claim(spent_on="0001-01-01", submitted_at="0001-01-01T00:00:00Z")) == []

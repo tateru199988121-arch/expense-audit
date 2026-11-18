@@ -283,3 +283,10 @@ def test_empty_categories_file(tmp_path):
     cats = write(tmp_path / "c.jsonl", "")
     o = out_json(audit(EXPENSES, EMPLOYEES, RATES, cats))
     assert o["missing_categories"] == sorted(OFFICIAL_CATS)
+
+
+def test_extreme_dates_do_not_crash(files, tmp_path):
+    # spent_on + 30 天超出 datetime 範圍：期限視為無限遠，不違規
+    p, o = run_case(files, tmp_path, [claim(spent_on="9999-12-31", submitted_at="9999-12-31T23:00:00Z")],
+                    {"C0001": "meal"})
+    assert p.returncode == 0 and o["violations"] == []

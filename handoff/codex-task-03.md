@@ -33,7 +33,8 @@
 6. 統計：`claims`、`total_twd` 只算有效申請。`by_department`：`total_twd` 遞減、同值 `department` 碼位遞增。`by_employee`：只列有有效申請的員工，`employee_id` 遞增，`violations` = 涉及該員工的違規項數。`name`、`department` 用 T-正規化後的值。
 7. stdout 鍵序：`claims, total_twd, by_department, by_employee, violations, missing_categories, orphan_categories`。by_department 元素 `department, claims, total_twd`；by_employee 元素 `employee_id, name, department, claims, total_twd, violations`。
 8. 結束碼：有任何違規 → 6，否則 0。被拒的紀錄不影響結束碼。
-9. 實作不准依特定 claim_id 或員工編號寫死分支。
+9. 極端日期不得崩潰：`spent_on + 30 天` 溢位（OverflowError）時視為不晚交；換到員工時區溢位時，當地日期視為不早於 spent_on。`tests/test_validate.py::test_extreme_dates_do_not_crash` 和 `tests/test_audit.py::test_extreme_dates_do_not_crash` 都要綠（validate 那條要改 `claims.py` 的 SUBMITTED_BEFORE_SPENT）。
+10. 實作不准依特定 claim_id 或員工編號寫死分支。
 
 ## 完成條件
 
