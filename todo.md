@@ -11,11 +11,11 @@
 - [ ] Claude Code、Codex 用自己帳號登入，確認可用
 - [x] 確認 `python3 --version`、`node -v`、`npm -v` 都有版本號（11/17：Python 3.9.6、node 26.13.0、npm 11.20.0）
 - [x] 練一次：`python3 -m venv .venv` → `.venv/bin/pip install openai anthropic google-genai python-dotenv pytest`
-- [ ] 骨架備好：`LLMClient` 介面（真實版 + fake 版）、`tests/`、`package.sh`、README 範本
+- [x] 骨架備好：空白 `.env`（權限 600）、`data/raw/`、`logs/`、`handoff/`、`tests/`、`package.sh`、`templates/README-template.md`、`templates/codex-task-template.md`、`scripts/check_env.sh`、`scripts/smoke_llm.py`（11/18 用舊 Key 試跑成功）。`LLMClient` 介面看題目再寫（參考 tag `mock-actions-2026-11-17` 的 `actions/llm.py`）
 - [x] 練一次接力（11/17 模擬考 `actions`，99／100，見 `檢討-2026-11-17-模擬考.md`）：Claude 寫測試（紅）→ 任務單 → Claude 用 `codex exec` 派工 → Codex 實作（綠）→ Claude 審查 → 勾 todo → commit
 - [ ] 筆電 email 登入，確認能收信、下載附件（資料與 API Key 現場寄送）
 - [x] 開考前封存模擬考產物（11/17 已封存到 git tag `mock-actions-2026-11-17`）（`actions/`、`tests/`、`README.md`、`mock/`、`sample-output/` 等），資料夾只留 CLAUDE.md、todo.md、檢討檔、package.sh；todo.md 的時間表、需求表、加分表重置成空白
-- [ ] 確認 `.env` 放哪裡（模擬考時在 `~/Documents/ai工程師/exam-workspace/.env`），當天 Key 寫進專案根目錄的 `.env` 或記下路徑
+- [x] `.env` 位置定案：專案根目錄 `.env`（已建空白範本，當天 `open -e .env` 直接填）
 - [ ] 考前兩天不重度演練
 
 ## 考試當天早上
@@ -30,7 +30,7 @@
 
 | 分鐘 | 動作 | 過關條件 | 完成 |
 |---|---|---|---|
-| 0–8 | 記開始鐘點；建 `.venv` 並裝依賴；讀信、資料存 `data/raw/`、Key 寫進 `.env`；依 Key 格式判斷廠商，做最小真實呼叫並存檔；讀題兩遍 | 真實呼叫成功，能不看題目講出每條必做項 | [ ] |
+| 0–8 | 記開始鐘點；`.venv` 已備好（`.venv/bin/pip install -r requirements.txt` 確認）；讀信、資料存 `data/raw/`；`open -e .env` 填 Key → `scripts/check_env.sh` → `.venv/bin/python scripts/smoke_llm.py`（存 `logs/real-api-00.txt`）；讀題兩遍 | 真實呼叫成功，能不看題目講出每條必做項 | [ ] |
 | 8–12 | 題目全文貼給 Claude，核對需求表與架構選擇 | 需求表與題目逐條對上，架構已決定 | [ ] |
 | 12–40 | 逐條需求：Claude 寫測試（紅）→ commit → `codex exec` 派工 → Codex 實作（綠）→ Claude 審查 → 勾 todo → commit | L1：真實輸入跑出正確輸出 | [ ] |
 | 40–60 | 補齊必做與異常處理（同樣先測試），README 初版，跑 `package.sh` | L2：`package.sh` PASS | [ ] |
