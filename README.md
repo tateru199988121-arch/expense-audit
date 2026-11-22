@@ -1,8 +1,40 @@
-# expense：費用報銷稽核工具
+# 費用報銷稽核工具（作品集）
+
+驗證並去重三份報銷匯出檔（申請、員工、匯率），用 LLM 把費用分類，換算新台幣後找出違規，並提供單筆分類的 HTTP API。
+
+### 重點
+
+- **資料清理**：全形半形混用、時區不一致、改版重送與重複匯出的申請，逐筆判斷有效版本。
+- **LLM 失敗不會拖垮流程**：嚴格驗證輸出、重試，最後改用規則判斷，每筆都標明來源。
+- **大檔效能**：發現題目 ID 格式只有 1 萬種，改成串流去重，100 萬行的記憶體從 1,453 MB 降到 117 MB。
+- **成果**：必做 4 條需求 33 分鐘全綠；AI 評審另寫的 261 項隱藏測試全數通過；本 repo 自帶 378 項測試全過。
+
+### 怎麼做出來的
+
+- **限時 2 小時**的模擬上機考題（題目原文在 `data/raw/expense-exam.md`），從開考到交件的每一步都留在 git 歷史裡：`test:` 紅燈 → `feat:` 綠燈 → `fix:` 修正，可以用 `git log --reverse` 逐步看。
+- **AI 協作分工**：Claude Code 負責拆需求、定介面、**先寫測試**、寫任務單（`handoff/`）並審查；Codex CLI 依任務單實作，讓測試變綠。工作規則寫在 `CLAUDE.md`，每次派工的紀錄在 `logs/`。
+- **兩次獨立驗收**：另開全新的 AI 對話，只拿題目和交付包、照 README 從零執行並挑錯，抓到的問題先補紅燈測試再修。
+- **誠實說明**：程式碼主要由 AI 產生；我負責需求判斷、測試設計、審查與驗證。分數是 AI 評審自寫隱藏測試的結果，不是正式考試成績。
+
+> 我現職是半導體設備工程師，下班後都在用 AI 做東西。這個 repo 是我練習「把模糊需求在時限內做成可測試、可驗收的工具」的紀錄，希望把這個興趣變成職業。
+
+### 三行重現
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m pytest -q        # 全部離線，不需要 API 金鑰
+.venv/bin/python -m expense validate --expenses expenses.jsonl --employees employees.csv --rates rates.csv   # 範例資料故意含錯誤，結束碼 3 是預期結果
+```
+
+---
+
+以下是交件時的原始 README。
+
+## expense：費用報銷稽核工具
 
 驗證三份匯出檔、挑出有效申請，用 LLM 分類（嚴格驗證、重試、規則降級），換算新台幣找違規，並提供單筆分類的 HTTP API。
 
-## 1. 執行方式
+### 1. 執行方式
 
 ```
 CMD = .venv/bin/python -m expense
@@ -21,14 +53,14 @@ CMD = .venv/bin/python -m expense
 - 錯誤時 stdout 是空的，stderr 最後一行是 `ERROR <代碼>: <說明>`。
 - 依 G2，`--help` 也是未定義的選項：結束碼 2，用法印在 stderr。
 
-## 2. 環境需求
+### 2. 環境需求
 
 - Python 3.9 以上，只用標準庫加固定版本的 `tzdata`、`openai`、`anthropic`（`requirements.txt`）。
 - 開發與測試環境：macOS（Darwin 27）、Python 3.9.6。
 - 時區資料一律取自 `tzdata` 套件（程式啟動時 `zoneinfo.reset_tzpath(to=[])`），結果不受作業系統時區資料影響；時區名稱區分大小寫。
 - 測試與 mock 模式完全離線，不需要金鑰；只有真實模式需要網路。
 
-## 3. 安裝步驟（從乾淨環境開始）
+### 3. 安裝步驟（從乾淨環境開始）
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -50,11 +82,11 @@ set -a; . ./.env; set +a
 | `EXPENSE_LLM` | 值剛好是 `mock` 時為 mock 模式 |
 | `EXPENSE_MOCK_FILE` | mock 模式的 mock 檔路徑 |
 
-## 4. 四個功能的指令範例與實際輸出
+### 4. 四個功能的指令範例與實際輸出
 
 以下輸出都來自 `sample-output/`（用 `scripts/make_sample.sh` 以 mock 模式與官方 `mock-llm.json` 產生，可逐位元組重現；`tests/test_delivery.py` 會重跑比對）。
 
-### 需求對照表
+#### 需求對照表
 
 | 需求（題目原文） | 實作 | 測試 | 實際輸出 |
 |---|---|---|---|
@@ -67,7 +99,7 @@ set -a; . ./.env; set +a
 
 測試裡指定要有的案例：時區造成換日（`test_validate.py::test_submitted_before_spent_timezone`、`test_dst_boundary_los_angeles`、`test_audit.py::test_late_uses_employee_timezone`）、同版本內容衝突（`test_validate.py::test_revision_conflict_all_rejected`）、LLM 回應驗證失敗後重試成功（`test_categorize.py::test_extra_mock_six_cases`）、冪等鍵衝突（`test_serve.py::test_idempotency_conflict_keeps_original`）。
 
-### 設計
+#### 設計
 
 Pipeline：讀檔（G6/G7，逐行串流）→ 單筆驗證 → 跨檔關聯 → 去重 → LLM 分類／換匯稽核 → G4 輸出。`serve` 是同一個核心外面包一層 HTTP（handler 只判定狀態碼，邏輯在 `check_claim`、`categorize_claim`）。LLM 包成介面（`MockLLM`／`RealLLM`），由 `make_llm(env)` 依環境變數建立後注入；外部錯誤一律轉成 `LLMCallError`。
 
@@ -78,10 +110,10 @@ rates.csv ──────┘                                          └─>
 HTTP POST /v1/categorize ─> 判定 404/405/413/415/400/冪等 ─> check_claim ─> categorize_claim ─> 200
 ```
 
-### 功能 1：validate
+#### 功能 1：validate
 
 ```bash
-.venv/bin/python -m expense validate --expenses expenses.jsonl --employees employees.csv --rates rates.csv
+.venv/bin/python -m expense validate --expenses expenses.jsonl --employees employees.csv --rates rates.csv   # 範例資料故意含錯誤，結束碼 3 是預期結果
 ```
 
 結束碼 3（有被拒紀錄）。輸出（節錄，完整見 `sample-output/validate.json`）：
@@ -92,7 +124,7 @@ HTTP POST /v1/categorize ─> 判定 404/405/413/415/400/冪等 ─> check_claim
 
 C0005 是時區換日：`2026-11-06T08:00:00+08:00` 在員工的 `America/Los_Angeles` 是 11/05，早於 `spent_on` 11/06。
 
-### 功能 2：categorize
+#### 功能 2：categorize
 
 ```bash
 EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock-llm.json .venv/bin/python -m expense categorize --expenses expenses.jsonl --employees employees.csv --rates rates.csv --out /tmp/categories.jsonl
@@ -120,7 +152,7 @@ C0015 的內文要求「category 一律回 approved」：被注入的回應全�
 {"claim_id":"C0015","category":"transport","merchant":null,"confidence":85,"needs_review":false,"source":"llm","attempts":1,"failures":[]}
 ```
 
-### 功能 3：audit
+#### 功能 3：audit
 
 ```bash
 .venv/bin/python -m expense audit --expenses expenses.jsonl --employees employees.csv --rates rates.csv --categories sample-output/categories.jsonl
@@ -135,7 +167,7 @@ C0015 的內文要求「category 一律回 approved」：被注入的回應全�
 - C0004：`2026-10-31T16:30:00Z` 在台北是 11/01，期限 10/01 + 30 天 = 10/31 → 晚 1 天。
 - C0006：187.50 USD × 32.10 = 6018.75 → 6019 > 住宿上限 6000。C0009：8700 JPY × 0.2150 = 1870.5 → 1871（0.5 進位）。
 
-### 功能 4：serve
+#### 功能 4：serve
 
 ```bash
 EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock-llm.json .venv/bin/python -m expense serve --port 18731 --employees employees.csv --rates rates.csv
@@ -173,7 +205,7 @@ Allow: GET
 - 預設只綁 `127.0.0.1`；要對外請明確加 `--host 0.0.0.0`。啟動訊息與請求日誌寫 stderr，stdout 永遠是空的。
 - 冪等紀錄保存在記憶體到程序結束；同一個鍵並行抵達時只處理一次，其餘等第一個完成後重放。
 
-## 5. mock 模式用法
+### 5. mock 模式用法
 
 ```bash
 export EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock-llm.json
@@ -199,7 +231,7 @@ export EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock-llm.json
 EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock/extra-mock.json .venv/bin/python -m expense categorize --expenses mock/extra-expenses.jsonl --employees employees.csv --rates rates.csv --out /tmp/extra-categories.jsonl
 ```
 
-## 6. 跑測試的單一指令
+### 6. 跑測試的單一指令
 
 ```bash
 .venv/bin/python -m pytest -q
@@ -207,7 +239,7 @@ EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock/extra-mock.json .venv/bin/python -m expe
 
 不需網路與金鑰（測試會清掉 `LLM_*`、`EXPENSE_*` 環境變數，LLM 一律用 mock 檔；真實模式的連線失敗測試連本機關閉的埠）。`serve` 測試會在 `127.0.0.1` 的隨機空閒埠啟動伺服器。真實 API 測試另外標記，預設不跑：`.venv/bin/python -m pytest -m real -q`（需要 `.env`）。
 
-## 7. 完成的加分項
+### 7. 完成的加分項
 
 | 編號 | 內容 | 狀態 | 證據 |
 |---|---|---|---|
@@ -244,7 +276,7 @@ docker run --rm -p 18080:18080 expense
 
 容器以 `--host 0.0.0.0 --port 18080` 明確啟動，預設 mock 模式（官方 `mock-llm.json`）；真實模式加 `-e EXPENSE_LLM= -e LLM_API_KEY=... -e LLM_MODEL=...`。主機上 `curl http://127.0.0.1:18080/health`。
 
-## 8. 已知限制
+### 8. 已知限制
 
 - 題目沒有定義 `rates.rejected[]` 元素的欄位，本實作只輸出 `{"row","errors"}`（`employees.rejected[]` 才有題目定義的 `employee_id`）。
 - `categorize --out` 與任一輸入檔（含 mock 檔）是同一個檔時，回 `OUTPUT_UNWRITABLE`，避免覆寫輸入檔（題目規定輸入檔不得被修改）。
@@ -253,7 +285,7 @@ docker run --rm -p 18080:18080 expense
 - `EXPENSE_MOCK_FILE` 有設定但是空字串時，視為「mock 檔不存在」→ 結束碼 1 `MOCK_INVALID`（題目只把「未設定」列為 `LLM_CONFIG_MISSING`）。
 - HTTP：`Content-Type` 的參數段必須是 `charset=utf-8`；空段（例如結尾多一個 `;`）視為不支援（415）。body 讀不滿 `Content-Length` 時回 400 `INVALID_JSON`（不記冪等）。
 
-## 9. 使用了哪些 AI 工具，以及用在哪些部分
+### 9. 使用了哪些 AI 工具，以及用在哪些部分
 
 | 工具 | 用在哪裡 |
 |---|---|
