@@ -11,7 +11,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 E       AssertionError: ERROR INTERNAL: not implemented
 E         
 E       assert 1 == 6
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/Users/ta...eru/pytest-69/test_official_exact0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '~/pytest-69/test_official_exact0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
 
 tests/test_audit.py:58: AssertionError
 _____________________ test_official_with_categorize_output _____________________
@@ -27,7 +27,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = audit(EXPENSES, EMPLOYEES, RATES, out)
 >       assert p.returncode == 6 and out_json(p) == OFFICIAL_AUDIT
 E       AssertionError: assert (1 == 6)
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/Users/ta...st-69/test_official_with_categorize_0/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '~/test_official_with_categorize_0/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
 
 tests/test_audit.py:70: AssertionError
 ___________________________ test_no_violation_exit_0 ___________________________
@@ -44,7 +44,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...ytest-69/test_no_violation_exit_00/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...ytest-69/test_no_violation_exit_00/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -70,7 +70,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...eru/pytest-69/test_zero_effective0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...eru/pytest-69/test_zero_effective0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -102,7 +102,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_1_2_5_3_0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_1_2_5_3_0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -134,7 +134,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_1_4_2_5_0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_1_4_2_5_0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -166,7 +166,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_1_39_2_50/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_1_39_2_50/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -198,7 +198,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_0_01_0_50/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_0_01_0_50/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -230,7 +230,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_0_01_50_0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_0_01_50_0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -262,7 +262,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_8700_0_20/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_8700_0_20/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -294,7 +294,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_61_30_340/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_61_30_340/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -326,7 +326,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_3_0_16660/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_3_0_16660/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -358,7 +358,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_1_0_5_1_0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rounding_half_up_1_0_5_1_0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -386,7 +386,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rate_picks_latest_effecti0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_rate_picks_latest_effecti0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -420,7 +420,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_late_submission_boundarie0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_late_submission_boundarie0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -454,7 +454,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_late_submission_boundarie1/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_late_submission_boundarie1/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -488,7 +488,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_late_submission_boundarie2/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_late_submission_boundarie2/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -522,7 +522,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_late_submission_boundarie3/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_late_submission_boundarie3/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -556,7 +556,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_late_submission_boundarie4/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_late_submission_boundarie4/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -585,7 +585,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_late_submission_leap_year0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_late_submission_leap_year0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -613,7 +613,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_late_uses_employee_timezo0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_late_uses_employee_timezo0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -647,7 +647,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...st-69/test_daily_meal_limit_exact0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...st-69/test_daily_meal_limit_exact0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -678,7 +678,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_single_limit_boundaries_l0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_single_limit_boundaries_l0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -709,7 +709,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_single_limit_boundaries_t0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_single_limit_boundaries_t0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -740,7 +740,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_single_limit_boundaries_s0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_single_limit_boundaries_s0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -771,7 +771,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_single_limit_boundaries_o0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_single_limit_boundaries_o0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -802,7 +802,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_single_limit_boundaries_o1/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_single_limit_boundaries_o1/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -828,7 +828,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_meal_has_no_single_limit_0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_meal_has_no_single_limit_0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -857,7 +857,7 @@ tests/test_audit.py:76: in run_case
     return p, out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_missing_category_is_other0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_missing_category_is_other0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -882,7 +882,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_audit.py:197: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...st-69/test_categories_claim_id_norma0/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...st-69/test_categories_claim_id_norma0/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -918,7 +918,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_audit.py:215: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_sorting_departments_emplo0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_sorting_departments_emplo0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -945,7 +945,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_audit.py:238: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_department_tie_by_code_po0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/private/...69/test_department_tie_by_code_po0/cats.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -982,7 +982,7 @@ lines = ['{"claim_id":"C0001","category":"meal"}', 'not json'], bad_line = 2
 tests/test_audit.py:259: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/Users/ta...st-69/test_categories_invalid_lines00/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '~/test_categories_invalid_lines00/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'CATEGORIES_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1027,7 +1027,7 @@ lines = ['{"claim_id":"C0001","category":"meal"}', '', '[1]'], bad_line = 3
 tests/test_audit.py:259: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/Users/ta...st-69/test_categories_invalid_lines10/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '~/test_categories_invalid_lines10/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'CATEGORIES_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1072,7 +1072,7 @@ lines = ['{"category":"meal"}'], bad_line = 1
 tests/test_audit.py:259: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/Users/ta...st-69/test_categories_invalid_lines20/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '~/test_categories_invalid_lines20/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'CATEGORIES_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1117,7 +1117,7 @@ lines = ['{"claim_id":1,"category":"meal"}'], bad_line = 1
 tests/test_audit.py:259: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/Users/ta...st-69/test_categories_invalid_lines30/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '~/test_categories_invalid_lines30/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'CATEGORIES_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1162,7 +1162,7 @@ lines = ['{"claim_id":"C01","category":"meal"}'], bad_line = 1
 tests/test_audit.py:259: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/Users/ta...st-69/test_categories_invalid_lines40/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '~/test_categories_invalid_lines40/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'CATEGORIES_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1207,7 +1207,7 @@ lines = ['{"claim_id":"C0001"}'], bad_line = 1
 tests/test_audit.py:259: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/Users/ta...st-69/test_categories_invalid_lines50/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '~/test_categories_invalid_lines50/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'CATEGORIES_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1252,7 +1252,7 @@ lines = ['{"claim_id":"C0001","category":"Meal"}'], bad_line = 1
 tests/test_audit.py:259: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/Users/ta...st-69/test_categories_invalid_lines60/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '~/test_categories_invalid_lines60/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'CATEGORIES_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1297,7 +1297,7 @@ lines = ['{"claim_id":"C0001","category":"approved"}'], bad_line = 1
 tests/test_audit.py:259: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/Users/ta...st-69/test_categories_invalid_lines70/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '~/test_categories_invalid_lines70/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'CATEGORIES_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1343,7 +1343,7 @@ bad_line = 1
 tests/test_audit.py:259: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/Users/ta...st-69/test_categories_invalid_lines80/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '~/test_categories_invalid_lines80/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'CATEGORIES_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1389,7 +1389,7 @@ bad_line = 3
 tests/test_audit.py:259: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/Users/ta...st-69/test_categories_invalid_lines90/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '~/test_categories_invalid_lines90/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'CATEGORIES_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1419,7 +1419,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_audit.py:265: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/Users/ta...st-69/test_categories_file_errors0/nope.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '~/test_categories_file_errors0/nope.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'FILE_NOT_FOUND', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1449,7 +1449,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = audit(EXPENSES, EMPLOYEES, RATES, cats)
 >       assert p.returncode == 6 and out_json(p) == OFFICIAL_AUDIT
 E       AssertionError: assert (1 == 6)
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/Users/ta...st-69/test_categories_bom_crlf_blank0/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '~/test_categories_bom_crlf_blank0/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
 
 tests/test_audit.py:279: AssertionError
 __________________________ test_empty_categories_file __________________________
@@ -1463,7 +1463,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_audit.py:284: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/Users/ta...pytest-69/test_empty_categories_file0/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '~/test_empty_categories_file0/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""

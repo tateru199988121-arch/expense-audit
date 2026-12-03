@@ -1606,7 +1606,7 @@ ________________________ test_serve_llm_config_missing _________________________
 tests/test_serve.py:274: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '65401', '--em...--rates', '/Users/tateru/Desktop/光寶/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '65401', '--em...--rates', '~/Desktop/光寶/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'LLM_CONFIG_MISSING', exit_code = 4
 
     def assert_error(proc, code, exit_code):
@@ -1615,7 +1615,7 @@ code = 'LLM_CONFIG_MISSING', exit_code = 4
 E       AssertionError: (1, 'ERROR INTERNAL: not implemented
 E         ')
 E       assert 1 == 4
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '65401', '--em...--rates', '/Users/tateru/Desktop/光寶/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '65401', '--em...--rates', '~/Desktop/光寶/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
 
 tests/conftest.py:60: AssertionError
 ______________________ test_serve_file_errors_before_llm _______________________
@@ -1629,7 +1629,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_serve.py:279: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '65402', '--em...--rates', '/Users/tateru/Desktop/光寶/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '65402', '--em...--rates', '~/Desktop/光寶/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'FILE_NOT_FOUND', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1661,7 +1661,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_serve.py:285: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '65403', '--em...--rates', '/Users/tateru/Desktop/光寶/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '65403', '--em...--rates', '~/Desktop/光寶/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'MOCK_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):

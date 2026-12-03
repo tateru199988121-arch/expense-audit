@@ -14,14 +14,14 @@ E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3
 E             return _run_code(code, main_globals, None,
 E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
 E             exec(code, run_globals)
-E           File "/Users/tateru/Desktop/光寶/expense/__main__.py", line 5, in <module>
+E           File "~/Desktop/光寶/expense/__main__.py", line 5, in <module>
 E             sys.exit(main(sys.argv[1:]))
-E           File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         
 E       assert 1 == 5
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/test_categorize.py:56: AssertionError
 __________________________ test_extra_mock_six_cases ___________________________
@@ -37,14 +37,14 @@ E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3
 E             return _run_code(code, main_globals, None,
 E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
 E             exec(code, run_globals)
-E           File "/Users/tateru/Desktop/光寶/expense/__main__.py", line 5, in <module>
+E           File "~/Desktop/光寶/expense/__main__.py", line 5, in <module>
 E             sys.exit(main(sys.argv[1:]))
-E           File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         
 E       assert 1 == 5
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/test_categorize.py:69: AssertionError
 ____________________ test_all_llm_success_exit_0_and_sorted ____________________
@@ -65,14 +65,14 @@ E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3
 E             return _run_code(code, main_globals, None,
 E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
 E             exec(code, run_globals)
-E           File "/Users/tateru/Desktop/光寶/expense/__main__.py", line 5, in <module>
+E           File "~/Desktop/光寶/expense/__main__.py", line 5, in <module>
 E             sys.exit(main(sys.argv[1:]))
-E           File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         
 E       assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/test_categorize.py:93: AssertionError
 __________________ test_mock_key_exact_match_and_reproducible __________________
@@ -114,7 +114,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = categorize(exp, out, env=mock_env())
 >       assert p.returncode == 0
 E       assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/test_categorize.py:118: AssertionError
 _____________________________ test_out_overwritten _____________________________
@@ -125,9 +125,9 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         out = write(tmp_path / "o.jsonl", "x" * 10000)
 >       assert categorize(EXPENSES, out, env=mock_env()).returncode == 5
 E       assert 1 == 5
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
-E        +    where CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n') = categorize(PosixPath('/Users/tateru/Desktop/光寶/expenses.jsonl'), PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_out_overwritten0/o.jsonl'), env={'EXPENSE_LLM': 'mock', 'EXPENSE_MOCK_FILE': '/Users/tateru/Desktop/光寶/mock-llm.json'})
-E        +      where {'EXPENSE_LLM': 'mock', 'EXPENSE_MOCK_FILE': '/Users/tateru/Desktop/光寶/mock-llm.json'} = mock_env()
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +    where CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n') = categorize(PosixPath('~/Desktop/光寶/expenses.jsonl'), PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-64/test_out_overwritten0/o.jsonl'), env={'EXPENSE_LLM': 'mock', 'EXPENSE_MOCK_FILE': '~/Desktop/光寶/mock-llm.json'})
+E        +      where {'EXPENSE_LLM': 'mock', 'EXPENSE_MOCK_FILE': '~/Desktop/光寶/mock-llm.json'} = mock_env()
 
 tests/test_categorize.py:126: AssertionError
 ________________________ test_llm_config_missing_exit_4 ________________________
@@ -141,19 +141,19 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_categorize.py:134: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'LLM_CONFIG_MISSING', exit_code = 4
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 4
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 _____________________________ test_mock_invalid[{] _____________________________
@@ -171,7 +171,7 @@ content = '{'
 tests/test_categorize.py:149: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'MOCK_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -203,7 +203,7 @@ content = '[]'
 tests/test_categorize.py:149: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'MOCK_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -235,7 +235,7 @@ content = '{"C0001":"x"}'
 tests/test_categorize.py:149: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'MOCK_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -267,7 +267,7 @@ content = '{"C0001":[1]}'
 tests/test_categorize.py:149: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'MOCK_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -299,7 +299,7 @@ content = '{"C0001":[["a"]]}'
 tests/test_categorize.py:149: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'MOCK_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -331,7 +331,7 @@ content = '{"C0001":[],"C0001":[]}'
 tests/test_categorize.py:149: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'MOCK_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -363,7 +363,7 @@ content = b'\xff'
 tests/test_categorize.py:149: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'MOCK_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -391,7 +391,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_categorize.py:155: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'MOCK_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -422,14 +422,14 @@ E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3
 E             return _run_code(code, main_globals, None,
 E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
 E             exec(code, run_globals)
-E           File "/Users/tateru/Desktop/光寶/expense/__main__.py", line 5, in <module>
+E           File "~/Desktop/光寶/expense/__main__.py", line 5, in <module>
 E             sys.exit(main(sys.argv[1:]))
-E           File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         
 E       assert 1 == 5
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/test_categorize.py:162: AssertionError
 _________________ test_check_order_input_then_llm_then_output __________________
@@ -444,7 +444,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_categorize.py:168: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'FILE_NOT_FOUND', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -471,7 +471,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_categorize.py:179: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'OUTPUT_UNWRITABLE', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -499,19 +499,19 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_categorize.py:184: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'LLM_CONFIG_MISSING', exit_code = 4
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 4
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 ______________________ test_out_must_not_overwrite_input _______________________
@@ -526,7 +526,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_categorize.py:193: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'OUTPUT_UNWRITABLE', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -560,14 +560,14 @@ E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3
 E             return _run_code(code, main_globals, None,
 E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
 E             exec(code, run_globals)
-E           File "/Users/tateru/Desktop/光寶/expense/__main__.py", line 5, in <module>
+E           File "~/Desktop/光寶/expense/__main__.py", line 5, in <module>
 E             sys.exit(main(sys.argv[1:]))
-E           File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         
 E       assert 1 == 5
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/test_categorize.py:204: AssertionError
 _________________ test_check_response_failures[hello-NOT_JSON] _________________

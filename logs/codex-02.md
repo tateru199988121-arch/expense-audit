@@ -1,10 +1,10 @@
 已完成功能 2，未 commit。本次修改：
 
-- [classify.py](/Users/tateru/Desktop/光寶/expense/classify.py)：嚴格驗證、三次重試、規則降級與 prompt。
-- [llm.py](/Users/tateru/Desktop/光寶/expense/llm.py)：mock、OpenAI／Anthropic、環境設定。
-- [categorize_cmd.py](/Users/tateru/Desktop/光寶/expense/categorize_cmd.py)：輸出檢查、排序、原子寫檔與統計。
-- [cli.py](/Users/tateru/Desktop/光寶/expense/cli.py)：指令接線。
-- [claims.py](/Users/tateru/Desktop/光寶/expense/claims.py)：修正極端日期時區轉換溢位。
+- [classify.py](~/Desktop/光寶/expense/classify.py)：嚴格驗證、三次重試、規則降級與 prompt。
+- [llm.py](~/Desktop/光寶/expense/llm.py)：mock、OpenAI／Anthropic、環境設定。
+- [categorize_cmd.py](~/Desktop/光寶/expense/categorize_cmd.py)：輸出檢查、排序、原子寫檔與統計。
+- [cli.py](~/Desktop/光寶/expense/cli.py)：指令接線。
+- [claims.py](~/Desktop/光寶/expense/claims.py)：修正極端日期時區轉換溢位。
 
 指定三組測試全綠：
 

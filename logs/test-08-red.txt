@@ -14,7 +14,7 @@ files = <function files.<locals>.make at 0x10ab06c10>
 tests/test_validate.py:426: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...b'', stderr=b"ERROR INTERNAL: 'utf-8' codec can't encode character '\\ud800' in position 22: surrogates not allowed\n")
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...b'', stderr=b"ERROR INTERNAL: 'utf-8' codec can't encode character '\\ud800' in position 22: surrogates not allowed\n")
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -39,7 +39,7 @@ tests/test_validate.py:319: in emp_result
     return out_json(validate(*files([], emp_rows=emp_rows)))["employees"]
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...0/test_csv_nul_and_lone_cr_are_d0/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: line contains NUL\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...0/test_csv_nul_and_lone_cr_are_d0/rates.csv'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: line contains NUL\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""

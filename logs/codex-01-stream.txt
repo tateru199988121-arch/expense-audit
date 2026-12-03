@@ -2,7 +2,7 @@
 2026-11-18T10:54:28.624533Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
 OpenAI Codex v0.169.0
 --------
-workdir: /Users/tateru/Desktop/光寶
+workdir: ~/Desktop/光寶
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -107,9 +107,9 @@ codex
 我會先完整讀題目指定章節、現有樁與測試，再實作共用驗證流程和 `validate`，最後用指定指令跑完測試。
 
 exec
-/bin/zsh -lc "pwd; rg --files -g 'AGENTS.md' -g 'expense/**' -g 'tests/**' -g 'data/raw/expense-exam.md'" in /Users/tateru/Desktop/光寶
+/bin/zsh -lc "pwd; rg --files -g 'AGENTS.md' -g 'expense/**' -g 'tests/**' -g 'data/raw/expense-exam.md'" in ~/Desktop/光寶
  succeeded in 0ms:
-/Users/tateru/Desktop/光寶
+~/Desktop/光寶
 data/raw/expense-exam.md
 tests/test_validate.py
 tests/.gitkeep
@@ -124,7 +124,7 @@ expense/jsonout.py
 
 2026-11-18T10:54:45.730347Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
 exec
-/bin/zsh -lc 'cat data/raw/expense-exam.md' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'cat data/raw/expense-exam.md' in ~/Desktop/光寶
  succeeded in 0ms:
 # AI 工程師上機實作考試・練習題（第二回）
 
@@ -789,10 +789,10 @@ GBP,2026-11-01,40.9O
 **不得包含：** 金鑰、`.env`、虛擬環境、`node_modules`、快取和建置產物。檔案大小上限 10 MB。
 
 exec
-/bin/zsh -lc "rg --files -g AGENTS.md -g '"'!data/**'"' -g '"'!tests/**'"' /Users/tateru/Desktop /Users/tateru/.codex 2>/dev/null" in /Users/tateru/Desktop/光寶
+/bin/zsh -lc "rg --files -g AGENTS.md -g '"'!data/**'"' -g '"'!tests/**'"' ~/Desktop ~/.codex 2>/dev/null" in ~/Desktop/光寶
  exited 1 in 0ms:
 exec
-/bin/zsh -lc 'for f in expense/*.py tests/conftest.py tests/test_common.py tests/test_validate.py; do echo "$f"; cat "$f"; done' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'for f in expense/*.py tests/conftest.py tests/test_common.py tests/test_validate.py; do echo "$f"; cat "$f"; done' in ~/Desktop/光寶
  succeeded in 0ms:
 expense/__init__.py
 """費用報銷稽核工具 expense。"""
@@ -1543,9 +1543,9 @@ def test_rejected_sorted_by_line(files):
 
 2026-11-18T10:54:52.622435Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
 exec
-/bin/zsh -lc 'cat expense/__main__.py expense/__init__.py expense/cli.py expense/text.py expense/jsonout.py expense/jsonparse.py tests/conftest.py tests/test_common.py' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'cat expense/__main__.py expense/__init__.py expense/cli.py expense/text.py expense/jsonout.py expense/jsonparse.py tests/conftest.py tests/test_common.py' in ~/Desktop/光寶
 exec
-/bin/zsh -lc "sed -n '1,300p' data/raw/expense-exam.md" in /Users/tateru/Desktop/光寶
+/bin/zsh -lc "sed -n '1,300p' data/raw/expense-exam.md" in ~/Desktop/光寶
  succeeded in 0ms:
 import sys
 
@@ -2184,7 +2184,7 @@ stdout 的 JSON 和所有輸出檔的每一行，都必須符合以下規則：
 | 2 | 去掉頭尾空白後，若以 ```` ``` ```` 開頭，整段必須符合：至少兩行；第一行去掉尾端空白後是 ```` ``` ```` 或 ```` ```json ````（`json` 不分大小寫）；最後一行去掉頭尾空白後是 ```` ``` ````。符合時取中間各行作為內容，不符合就是失敗 | `NOT_JSON` |
 
 exec
-/bin/zsh -lc 'ls -la; for p in /AGENTS.md /Users/AGENTS.md /Users/tateru/AGENTS.md /Users/tateru/Desktop/AGENTS.md; do if [ -f "$p" ]; then cat "$p"; fi; done; git status --short' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'ls -la; for p in /AGENTS.md ~ ~/AGENTS.md ~/Desktop/AGENTS.md; do if [ -f "$p" ]; then cat "$p"; fi; done; git status --short' in ~/Desktop/光寶
  succeeded in 0ms:
 total 144
 drwxr-xr-x@ 25 tateru  staff    800 Nov 18 18:53 .
@@ -2222,13 +2222,13 @@ codex
 
 apply patch
 patch: completed
-/Users/tateru/Desktop/光寶/expense/args.py
-/Users/tateru/Desktop/光寶/expense/errors.py
-/Users/tateru/Desktop/光寶/expense/formats.py
-/Users/tateru/Desktop/光寶/expense/jsonout.py
-/Users/tateru/Desktop/光寶/expense/jsonparse.py
-/Users/tateru/Desktop/光寶/expense/readers.py
-/Users/tateru/Desktop/光寶/expense/text.py
+~/Desktop/光寶/expense/args.py
+~/Desktop/光寶/expense/errors.py
+~/Desktop/光寶/expense/formats.py
+~/Desktop/光寶/expense/jsonout.py
+~/Desktop/光寶/expense/jsonparse.py
+~/Desktop/光寶/expense/readers.py
+~/Desktop/光寶/expense/text.py
 diff --git a/expense/args.py b/expense/args.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..5ea0188f2043a3bdb65cfb5c8f69ce7a2bc864f1
@@ -2500,9 +2500,9 @@ index a9e603393797bee58e422aeba2b1ef3f73c70ffd..f5a286c76aafec97619beaa04f46a4b4
 
 apply patch
 patch: completed
-/Users/tateru/Desktop/光寶/expense/claims.py
-/Users/tateru/Desktop/光寶/expense/employees.py
-/Users/tateru/Desktop/光寶/expense/rates.py
+~/Desktop/光寶/expense/claims.py
+~/Desktop/光寶/expense/employees.py
+~/Desktop/光寶/expense/rates.py
 diff --git a/expense/args.py b/expense/args.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..5ea0188f2043a3bdb65cfb5c8f69ce7a2bc864f1
@@ -3097,8 +3097,8 @@ codex
 
 apply patch
 patch: completed
-/Users/tateru/Desktop/光寶/expense/cli.py
-/Users/tateru/Desktop/光寶/expense/commands.py
+~/Desktop/光寶/expense/cli.py
+~/Desktop/光寶/expense/commands.py
 diff --git a/expense/args.py b/expense/args.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..5ea0188f2043a3bdb65cfb5c8f69ce7a2bc864f1
@@ -3810,7 +3810,7 @@ index a9e603393797bee58e422aeba2b1ef3f73c70ffd..f5a286c76aafec97619beaa04f46a4b4
 +    return t_norm(s).translate(_ASCII_UPPER)
 
 exec
-/bin/zsh -lc '.venv/bin/python -m pytest -q' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc '.venv/bin/python -m pytest -q' in ~/Desktop/光寶
  exited 1 in 9170ms:
 FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 33%]
 F....................................................................... [ 66%]
@@ -3827,7 +3827,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 E       AssertionError: ERROR INTERNAL: not implemented
 E         
 E       assert 1 == 5
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...65/test_official_mock_exact0/categories.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...65/test_official_mock_exact0/categories.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
 
 tests/test_categorize.py:56: AssertionError
 __________________________ test_extra_mock_six_cases ___________________________
@@ -3841,7 +3841,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 E       AssertionError: ERROR INTERNAL: not implemented
 E         
 E       assert 1 == 5
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use.../pytest-65/test_extra_mock_six_cases0/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use.../pytest-65/test_extra_mock_six_cases0/c.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
 
 tests/test_categorize.py:69: AssertionError
 ____________________ test_all_llm_success_exit_0_and_sorted ____________________
@@ -3860,7 +3860,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 E       AssertionError: ERROR INTERNAL: not implemented
 E         
 E       assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...st-65/test_all_llm_success_exit_0_an0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...st-65/test_all_llm_success_exit_0_an0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
 
 tests/test_categorize.py:93: AssertionError
 __________________ test_mock_key_exact_match_and_reproducible __________________
@@ -3902,7 +3902,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = categorize(exp, out, env=mock_env())
 >       assert p.returncode == 0
 E       AssertionError: assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...st-65/test_zero_effective_writes_emp0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...st-65/test_zero_effective_writes_emp0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
 
 tests/test_categorize.py:118: AssertionError
 _____________________________ test_out_overwritten _____________________________
@@ -3913,9 +3913,9 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         out = write(tmp_path / "o.jsonl", "x" * 10000)
 >       assert categorize(EXPENSES, out, env=mock_env()).returncode == 5
 E       AssertionError: assert 1 == 5
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...ateru/pytest-65/test_out_overwritten0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
-E        +    where CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...ateru/pytest-65/test_out_overwritten0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n') = categorize(PosixPath('/Users/tateru/Desktop/光寶/expenses.jsonl'), PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-65/test_out_overwritten0/o.jsonl'), env={'EXPENSE_LLM': 'mock', 'EXPENSE_MOCK_FILE': '/Users/tateru/Desktop/光寶/mock-llm.json'})
-E        +      where {'EXPENSE_LLM': 'mock', 'EXPENSE_MOCK_FILE': '/Users/tateru/Desktop/光寶/mock-llm.json'} = mock_env()
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...ateru/pytest-65/test_out_overwritten0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
+E        +    where CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...ateru/pytest-65/test_out_overwritten0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n') = categorize(PosixPath('~/Desktop/光寶/expenses.jsonl'), PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-65/test_out_overwritten0/o.jsonl'), env={'EXPENSE_LLM': 'mock', 'EXPENSE_MOCK_FILE': '~/Desktop/光寶/mock-llm.json'})
+E        +      where {'EXPENSE_LLM': 'mock', 'EXPENSE_MOCK_FILE': '~/Desktop/光寶/mock-llm.json'} = mock_env()
 
 tests/test_categorize.py:126: AssertionError
 ________________________ test_llm_config_missing_exit_4 ________________________
@@ -3929,7 +3929,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_categorize.py:134: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...st-65/test_llm_config_missing_exit_40/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...st-65/test_llm_config_missing_exit_40/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'LLM_CONFIG_MISSING', exit_code = 4
 
     def assert_error(proc, code, exit_code):
@@ -3938,7 +3938,7 @@ code = 'LLM_CONFIG_MISSING', exit_code = 4
 E       AssertionError: (1, 'ERROR INTERNAL: not implemented
 E         ')
 E       assert 1 == 4
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...st-65/test_llm_config_missing_exit_40/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...st-65/test_llm_config_missing_exit_40/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
 
 tests/conftest.py:60: AssertionError
 _____________________________ test_mock_invalid[{] _____________________________
@@ -3956,7 +3956,7 @@ content = '{'
 tests/test_categorize.py:149: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...ateru/pytest-65/test_mock_invalid___0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...ateru/pytest-65/test_mock_invalid___0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'MOCK_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -3991,7 +3991,7 @@ content = '[]'
 tests/test_categorize.py:149: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...teru/pytest-65/test_mock_invalid____0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...teru/pytest-65/test_mock_invalid____0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'MOCK_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -4026,7 +4026,7 @@ content = '{"C0001":"x"}'
 tests/test_categorize.py:149: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...st-65/test_mock_invalid___C0001___x_0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...st-65/test_mock_invalid___C0001___x_0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'MOCK_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -4061,7 +4061,7 @@ content = '{"C0001":[1]}'
 tests/test_categorize.py:149: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...st-65/test_mock_invalid___C0001___1_0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...st-65/test_mock_invalid___C0001___1_0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'MOCK_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -4096,7 +4096,7 @@ content = '{"C0001":[["a"]]}'
 tests/test_categorize.py:149: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...st-65/test_mock_invalid___C0001_____0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...st-65/test_mock_invalid___C0001_____0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'MOCK_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -4131,7 +4131,7 @@ content = '{"C0001":[],"C0001":[]}'
 tests/test_categorize.py:149: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...st-65/test_mock_invalid___C0001_____1/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...st-65/test_mock_invalid___C0001_____1/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'MOCK_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -4166,7 +4166,7 @@ content = b'\xff'
 tests/test_categorize.py:149: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...ru/pytest-65/test_mock_invalid__xff_0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...ru/pytest-65/test_mock_invalid__xff_0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'MOCK_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -4197,7 +4197,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_categorize.py:155: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...u/pytest-65/test_mock_file_not_found0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...u/pytest-65/test_mock_file_not_found0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'MOCK_INVALID', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -4229,7 +4229,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 E       AssertionError: ERROR INTERNAL: not implemented
 E         
 E       assert 1 == 5
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...eru/pytest-65/test_mock_valid_shapes0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...eru/pytest-65/test_mock_valid_shapes0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
 
 tests/test_categorize.py:162: AssertionError
 _________________ test_check_order_input_then_llm_then_output __________________
@@ -4244,7 +4244,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_categorize.py:168: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...65/test_check_order_input_then_ll0/no/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...65/test_check_order_input_then_ll0/no/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'FILE_NOT_FOUND', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -4274,7 +4274,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_categorize.py:179: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...of-tateru/pytest-65/test_output_is_directory0'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...of-tateru/pytest-65/test_output_is_directory0'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'OUTPUT_UNWRITABLE', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -4305,7 +4305,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_categorize.py:184: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...st-65/test_exit_4_does_not_touch_exi0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...st-65/test_exit_4_does_not_touch_exi0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'LLM_CONFIG_MISSING', exit_code = 4
 
     def assert_error(proc, code, exit_code):
@@ -4314,7 +4314,7 @@ code = 'LLM_CONFIG_MISSING', exit_code = 4
 E       AssertionError: (1, 'ERROR INTERNAL: not implemented
 E         ')
 E       assert 1 == 4
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...st-65/test_exit_4_does_not_touch_exi0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...st-65/test_exit_4_does_not_touch_exi0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
 
 tests/conftest.py:60: AssertionError
 ______________________ test_out_must_not_overwrite_input _______________________
@@ -4329,7 +4329,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_categorize.py:193: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...st-65/test_out_must_not_overwrite_in0/e.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...st-65/test_out_must_not_overwrite_in0/e.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n')
 code = 'OUTPUT_UNWRITABLE', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -4364,7 +4364,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 E       AssertionError: ERROR INTERNAL: not implemented
 E         
 E       assert 1 == 5
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...st-65/test_real_mode_connection_erro0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...st-65/test_real_mode_connection_erro0/o.jsonl'], returncode=1, stdout=b'', stderr=b'ERROR INTERNAL: not implemented\n').returncode
 
 tests/test_categorize.py:204: AssertionError
 _________________ test_check_response_failures[hello-NOT_JSON] _________________
@@ -6859,7 +6859,7 @@ codex
 這次執行中，指定的共用規則與 `validate` 共 143 個測試全部通過。完整指令另外收集到了 `tests/test_categorize.py`，其中 73 個測試因分類功能仍是樁而失敗；這超出本任務範圍，我會依照「不要動 categorize 功能」的限制保留，並在完成回報中列明。
 
 exec
-/bin/zsh -lc 'git status --short; git diff --check; git diff --stat; rg --files expense tests; cat pytest.ini' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'git status --short; git diff --check; git diff --stat; rg --files expense tests; cat pytest.ini' in ~/Desktop/光寶
  succeeded in 0ms:
  M expense/cli.py
  M expense/jsonout.py
@@ -6910,7 +6910,7 @@ markers =
 addopts = -m "not real"
 
 exec
-/bin/zsh -lc '.venv/bin/python -m pytest -q tests/test_common.py tests/test_validate.py' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc '.venv/bin/python -m pytest -q tests/test_common.py tests/test_validate.py' in ~/Desktop/光寶
  succeeded in 7576ms:
 ........................................................................ [ 50%]
 .......................................................................  [100%]
@@ -6937,7 +6937,7 @@ except JSONParseError:
 else:
     raise AssertionError('deep JSON must be rejected')
 print('Python 3.9 syntax, reusable structured result, and recursion handling: OK')
-PY" in /Users/tateru/Desktop/光寶
+PY" in ~/Desktop/光寶
  succeeded in 0ms:
 Python 3.9 syntax, reusable structured result, and recursion handling: OK
 

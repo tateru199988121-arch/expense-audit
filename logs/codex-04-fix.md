@@ -1,4 +1,4 @@
-已在 [expense/server.py](/Users/tateru/Desktop/光寶/expense/server.py:201) 的 `ExpenseHTTPServer` 加入 `request_queue_size = 128`，其他行為未改動。
+已在 [expense/server.py](~/Desktop/光寶/expense/server.py:201) 的 `ExpenseHTTPServer` 加入 `request_queue_size = 128`，其他行為未改動。
 
 執行：
 

@@ -1,8 +1,8 @@
 已完成，僅修改 `expense/`，未 commit。
 
-- [claims.py](/Users/tateru/Desktop/光寶/expense/claims.py)：串流去重、正規化內容雜湊、手動 `__slots__`。
-- [commands.py](/Users/tateru/Desktop/光寶/expense/commands.py)：拒絕紀錄暫存、依行號合併、串流輸出。
-- [cli.py](/Users/tateru/Desktop/光寶/expense/cli.py)、[categorize_cmd.py](/Users/tateru/Desktop/光寶/expense/categorize_cmd.py)、[audit.py](/Users/tateru/Desktop/光寶/expense/audit.py)：更新呼叫與暫存檔清理。
+- [claims.py](~/Desktop/光寶/expense/claims.py)：串流去重、正規化內容雜湊、手動 `__slots__`。
+- [commands.py](~/Desktop/光寶/expense/commands.py)：拒絕紀錄暫存、依行號合併、串流輸出。
+- [cli.py](~/Desktop/光寶/expense/cli.py)、[categorize_cmd.py](~/Desktop/光寶/expense/categorize_cmd.py)、[audit.py](~/Desktop/光寶/expense/audit.py)：更新呼叫與暫存檔清理。
 
 指定 pytest 結果：
 

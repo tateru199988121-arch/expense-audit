@@ -1,9 +1,9 @@
 已完成六項修正，僅修改：
 
-- [expense/jsonparse.py](/Users/tateru/Desktop/光寶/expense/jsonparse.py)：新增 `JSONNumber`，保留數字原始 token。
-- [expense/jsonout.py](/Users/tateru/Desktop/光寶/expense/jsonout.py)：遞迴序列化，支援巢狀原始數字。
-- [expense/args.py](/Users/tateru/Desktop/光寶/expense/args.py)：空字串或純空白 host 回 USAGE。
-- [expense/server.py](/Users/tateru/Desktop/光寶/expense/server.py)：啟用地址重用、略過反向 DNS、使用原始路徑、統一 JSON 錯誤回應。
+- [expense/jsonparse.py](~/Desktop/光寶/expense/jsonparse.py)：新增 `JSONNumber`，保留數字原始 token。
+- [expense/jsonout.py](~/Desktop/光寶/expense/jsonout.py)：遞迴序列化，支援巢狀原始數字。
+- [expense/args.py](~/Desktop/光寶/expense/args.py)：空字串或純空白 host 回 USAGE。
+- [expense/server.py](~/Desktop/光寶/expense/server.py)：啟用地址重用、略過反向 DNS、使用原始路徑、統一 JSON 錯誤回應。
 
 指定測試命令輸出：
 

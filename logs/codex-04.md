@@ -2,8 +2,8 @@
 
 修改檔案：
 
-- [expense/server.py](/Users/tateru/Desktop/光寶/expense/server.py)：新增 HTTP API、判定順序、冪等與並行處理、啟動錯誤及乾淨結束。
-- [expense/cli.py](/Users/tateru/Desktop/光寶/expense/cli.py)：新增 `serve` 接線。
+- [expense/server.py](~/Desktop/光寶/expense/server.py)：新增 HTTP API、判定順序、冪等與並行處理、啟動錯誤及乾淨結束。
+- [expense/cli.py](~/Desktop/光寶/expense/cli.py)：新增 `serve` 接線。
 
 測試指令：
 

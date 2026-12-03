@@ -32,7 +32,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = categorize(exp, out, m2, extra=["--cache-dir", cache])
 >       assert p.returncode == 0 and out_json(p)["llm_calls"] == 0
 E       assert (5 == 0)
-E        +  where 5 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...returncode=5, stdout=b'{"effective":1,"rejected":0,"llm":0,"fallback":1,"needs_review":1,"llm_calls":3}\n', stderr=b'').returncode
+E        +  where 5 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/pri...returncode=5, stdout=b'{"effective":1,"rejected":0,"llm":0,"fallback":1,"needs_review":1,"llm_calls":3}\n', stderr=b'').returncode
 
 tests/test_bonus.py:86: AssertionError
 _____________________ test_cache_normalized_claim_id_hits ______________________

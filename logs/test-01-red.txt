@@ -340,19 +340,19 @@ args = []
 tests/test_common.py:90: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense'], returncode=1, stdout=b'', stderr...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense'], returncode=1, stdout=b'', stderr...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'USAGE', exit_code = 2
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense'], returncode=1, stdout=b'', stderr...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense'], returncode=1, stdout=b'', stderr...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 _______________________ test_usage_errors_exit_2[args1] ________________________
@@ -382,19 +382,19 @@ args = ['nope']
 tests/test_common.py:90: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'nope'], returncode=1, stdout=b''...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'nope'], returncode=1, stdout=b''...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'USAGE', exit_code = 2
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'nope'], returncode=1, stdout=b''...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'nope'], returncode=1, stdout=b''...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 _______________________ test_usage_errors_exit_2[args2] ________________________
@@ -424,24 +424,24 @@ args = ['validate']
 tests/test_common.py:90: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate'], returncode=1, stdout...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate'], returncode=1, stdout...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'USAGE', exit_code = 2
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate'], returncode=1, stdout...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate'], returncode=1, stdout...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 _______________________ test_usage_errors_exit_2[args3] ________________________
 
-args = ['validate', '--expenses', PosixPath('/Users/tateru/Desktop/光寶/expenses.jsonl'), '--employees', PosixPath('/Users/tateru/Desktop/光寶/employees.csv')]
+args = ['validate', '--expenses', PosixPath('~/Desktop/光寶/expenses.jsonl'), '--employees', PosixPath('~/Desktop/光寶/employees.csv')]
 
     @pytest.mark.parametrize("args", [
         [],
@@ -466,24 +466,24 @@ args = ['validate', '--expenses', PosixPath('/Users/tateru/Desktop/光寶/expens
 tests/test_common.py:90: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'USAGE', exit_code = 2
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 _______________________ test_usage_errors_exit_2[args4] ________________________
 
-args = ['validate', '--expenses', PosixPath('/Users/tateru/Desktop/光寶/expenses.jsonl'), '--employees', PosixPath('/Users/tateru/Desktop/光寶/employees.csv'), '--rates', ...]
+args = ['validate', '--expenses', PosixPath('~/Desktop/光寶/expenses.jsonl'), '--employees', PosixPath('~/Desktop/光寶/employees.csv'), '--rates', ...]
 
     @pytest.mark.parametrize("args", [
         [],
@@ -508,24 +508,24 @@ args = ['validate', '--expenses', PosixPath('/Users/tateru/Desktop/光寶/expens
 tests/test_common.py:90: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'USAGE', exit_code = 2
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 _______________________ test_usage_errors_exit_2[args5] ________________________
 
-args = ['validate', '--expenses', PosixPath('/Users/tateru/Desktop/光寶/expenses.jsonl'), '--expenses', PosixPath('/Users/tateru/Desktop/光寶/expenses.jsonl'), '--employees', ...]
+args = ['validate', '--expenses', PosixPath('~/Desktop/光寶/expenses.jsonl'), '--expenses', PosixPath('~/Desktop/光寶/expenses.jsonl'), '--employees', ...]
 
     @pytest.mark.parametrize("args", [
         [],
@@ -550,24 +550,24 @@ args = ['validate', '--expenses', PosixPath('/Users/tateru/Desktop/光寶/expens
 tests/test_common.py:90: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'USAGE', exit_code = 2
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 _______________________ test_usage_errors_exit_2[args6] ________________________
 
-args = ['validate', '--expenses', PosixPath('/Users/tateru/Desktop/光寶/expenses.jsonl'), '--employees', PosixPath('/Users/tateru/Desktop/光寶/employees.csv'), '--rates']
+args = ['validate', '--expenses', PosixPath('~/Desktop/光寶/expenses.jsonl'), '--employees', PosixPath('~/Desktop/光寶/employees.csv'), '--rates']
 
     @pytest.mark.parametrize("args", [
         [],
@@ -592,24 +592,24 @@ args = ['validate', '--expenses', PosixPath('/Users/tateru/Desktop/光寶/expens
 tests/test_common.py:90: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'USAGE', exit_code = 2
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 _______________________ test_usage_errors_exit_2[args7] ________________________
 
-args = ['validate', '--expenses', PosixPath('/Users/tateru/Desktop/光寶/expenses.jsonl'), '--employees', PosixPath('/Users/tateru/Desktop/光寶/employees.csv'), '--rates', ...]
+args = ['validate', '--expenses', PosixPath('~/Desktop/光寶/expenses.jsonl'), '--employees', PosixPath('~/Desktop/光寶/employees.csv'), '--rates', ...]
 
     @pytest.mark.parametrize("args", [
         [],
@@ -634,19 +634,19 @@ args = ['validate', '--expenses', PosixPath('/Users/tateru/Desktop/光寶/expens
 tests/test_common.py:90: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'USAGE', exit_code = 2
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 _______________________ test_usage_errors_exit_2[args8] ________________________
@@ -676,24 +676,24 @@ args = ['validate', '--help']
 tests/test_common.py:90: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--help'], returncode...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--help'], returncode...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'USAGE', exit_code = 2
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--help'], returncode...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--help'], returncode...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 _______________________ test_usage_errors_exit_2[args9] ________________________
 
-args = ['serve', '--port', '0', '--employees', PosixPath('/Users/tateru/Desktop/光寶/employees.csv'), '--rates', ...]
+args = ['serve', '--port', '0', '--employees', PosixPath('~/Desktop/光寶/employees.csv'), '--rates', ...]
 
     @pytest.mark.parametrize("args", [
         [],
@@ -718,24 +718,24 @@ args = ['serve', '--port', '0', '--employees', PosixPath('/Users/tateru/Desktop/
 tests/test_common.py:90: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '0', '--employ...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '0', '--employ...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'USAGE', exit_code = 2
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '0', '--employ...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '0', '--employ...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 _______________________ test_usage_errors_exit_2[args10] _______________________
 
-args = ['serve', '--port', '65536', '--employees', PosixPath('/Users/tateru/Desktop/光寶/employees.csv'), '--rates', ...]
+args = ['serve', '--port', '65536', '--employees', PosixPath('~/Desktop/光寶/employees.csv'), '--rates', ...]
 
     @pytest.mark.parametrize("args", [
         [],
@@ -760,24 +760,24 @@ args = ['serve', '--port', '65536', '--employees', PosixPath('/Users/tateru/Desk
 tests/test_common.py:90: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '65536', '--em...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '65536', '--em...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'USAGE', exit_code = 2
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '65536', '--em...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '65536', '--em...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 _______________________ test_usage_errors_exit_2[args11] _______________________
 
-args = ['serve', '--port', 'abc', '--employees', PosixPath('/Users/tateru/Desktop/光寶/employees.csv'), '--rates', ...]
+args = ['serve', '--port', 'abc', '--employees', PosixPath('~/Desktop/光寶/employees.csv'), '--rates', ...]
 
     @pytest.mark.parametrize("args", [
         [],
@@ -802,24 +802,24 @@ args = ['serve', '--port', 'abc', '--employees', PosixPath('/Users/tateru/Deskto
 tests/test_common.py:90: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', 'abc', '--empl...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', 'abc', '--empl...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'USAGE', exit_code = 2
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', 'abc', '--empl...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', 'abc', '--empl...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 _______________________ test_usage_errors_exit_2[args12] _______________________
 
-args = ['serve', '--port', '８０８０', '--employees', PosixPath('/Users/tateru/Desktop/光寶/employees.csv'), '--rates', ...]
+args = ['serve', '--port', '８０８０', '--employees', PosixPath('~/Desktop/光寶/employees.csv'), '--rates', ...]
 
     @pytest.mark.parametrize("args", [
         [],
@@ -844,24 +844,24 @@ args = ['serve', '--port', '８０８０', '--employees', PosixPath('/Users/tate
 tests/test_common.py:90: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '８０８０', '--emp...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '８０８０', '--emp...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'USAGE', exit_code = 2
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '８０８０', '--emp...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'serve', '--port', '８０８０', '--emp...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 _______________________ test_usage_errors_exit_2[args13] _______________________
 
-args = ['audit', '--expenses', PosixPath('/Users/tateru/Desktop/光寶/expenses.jsonl'), '--employees', PosixPath('/Users/tateru/Desktop/光寶/employees.csv'), '--rates', ...]
+args = ['audit', '--expenses', PosixPath('~/Desktop/光寶/expenses.jsonl'), '--employees', PosixPath('~/Desktop/光寶/employees.csv'), '--rates', ...]
 
     @pytest.mark.parametrize("args", [
         [],
@@ -886,24 +886,24 @@ args = ['audit', '--expenses', PosixPath('/Users/tateru/Desktop/光寶/expenses.
 tests/test_common.py:90: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/Users/ta...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '~/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'USAGE', exit_code = 2
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '/Users/ta...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'audit', '--expenses', '~/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 _______________________ test_usage_errors_exit_2[args14] _______________________
 
-args = ['categorize', '--expenses', PosixPath('/Users/tateru/Desktop/光寶/expenses.jsonl'), '--employees', PosixPath('/Users/tateru/Desktop/光寶/employees.csv'), '--rates', ...]
+args = ['categorize', '--expenses', PosixPath('~/Desktop/光寶/expenses.jsonl'), '--employees', PosixPath('~/Desktop/光寶/employees.csv'), '--rates', ...]
 
     @pytest.mark.parametrize("args", [
         [],
@@ -928,19 +928,19 @@ args = ['categorize', '--expenses', PosixPath('/Users/tateru/Desktop/光寶/expe
 tests/test_common.py:90: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'USAGE', exit_code = 2
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'categorize', '--expenses', '/Use...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 _______________________ test_usage_checked_before_files ________________________
@@ -951,19 +951,19 @@ _______________________ test_usage_checked_before_files ________________________
 tests/test_common.py:94: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/no/su...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/no/su...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'USAGE', exit_code = 2
 
     def assert_error(proc, code, exit_code):
         """結束碼 1/2/4：stdout 空、stderr 最後一個非空行符合 ERROR <CODE>: ..."""
 >       assert proc.returncode == exit_code, (proc.returncode, proc.stderr.decode())
 E       AssertionError: (1, 'Traceback (most recent call last):
-E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framew...File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         ')
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/no/su...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/no/su...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/conftest.py:60: AssertionError
 _____________________________ test_file_not_found ______________________________
@@ -976,7 +976,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_common.py:100: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'FILE_NOT_FOUND', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1005,7 +1005,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_common.py:108: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'FILE_NOT_FOUND', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1032,7 +1032,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_common.py:113: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'FILE_UNREADABLE', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1063,7 +1063,7 @@ content = ''
 tests/test_common.py:120: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'BAD_HEADER', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1094,7 +1094,7 @@ content = '\n'
 tests/test_common.py:120: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'BAD_HEADER', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1125,7 +1125,7 @@ content = 'employee_id,name\n'
 tests/test_common.py:120: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'BAD_HEADER', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1156,7 +1156,7 @@ content = 'Employee_id,name,department,tz,active\n'
 tests/test_common.py:120: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'BAD_HEADER', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1187,7 +1187,7 @@ content = 'employee_id,name,department,tz,active \n'
 tests/test_common.py:120: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'BAD_HEADER', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1215,7 +1215,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_common.py:125: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'BAD_HEADER', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1243,7 +1243,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_common.py:130: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 code = 'FILE_UNREADABLE', exit_code = 1
 
     def assert_error(proc, code, exit_code):
@@ -1277,14 +1277,14 @@ E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3
 E             return _run_code(code, main_globals, None,
 E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
 E             exec(code, run_globals)
-E           File "/Users/tateru/Desktop/光寶/expense/__main__.py", line 5, in <module>
+E           File "~/Desktop/光寶/expense/__main__.py", line 5, in <module>
 E             sys.exit(main(sys.argv[1:]))
-E           File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         
 E       assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/test_common.py:144: AssertionError
 ______________________ test_empty_and_blank_only_expenses ______________________
@@ -1299,7 +1299,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_common.py:154: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1323,7 +1323,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 E       assert (b'' == b''
 E         
 E         Use -v to get more diff and 1 == 3)
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/test_common.py:165: AssertionError
 _______________________ test_official_data_exact_output ________________________
@@ -1336,14 +1336,14 @@ E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3
 E             return _run_code(code, main_globals, None,
 E           File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
 E             exec(code, run_globals)
-E           File "/Users/tateru/Desktop/光寶/expense/__main__.py", line 5, in <module>
+E           File "~/Desktop/光寶/expense/__main__.py", line 5, in <module>
 E             sys.exit(main(sys.argv[1:]))
-E           File "/Users/tateru/Desktop/光寶/expense/cli.py", line 5, in main
+E           File "~/Desktop/光寶/expense/cli.py", line 5, in main
 E             raise NotImplementedError
 E         NotImplementedError
 E         
 E       assert 1 == 3
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/Users...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/test_validate.py:52: AssertionError
 ____________________________ test_all_valid_exit_0 _____________________________
@@ -1354,7 +1354,7 @@ files = <function files.<locals>.make at 0x1065af790>
         p = validate(*files([claim()]))
 >       assert p.returncode == 0
 E       assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/test_validate.py:61: AssertionError
 _________________ test_invalid_json_lines[{"claim_id":"C0001"] _________________
@@ -1371,7 +1371,7 @@ line = '{"claim_id":"C0001"'
 tests/test_validate.py:82: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1396,7 +1396,7 @@ files = <function files.<locals>.make at 0x1065afe50>, line = '[1,2]'
 tests/test_validate.py:82: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1421,7 +1421,7 @@ files = <function files.<locals>.make at 0x1065af790>, line = '"str"'
 tests/test_validate.py:82: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1446,7 +1446,7 @@ files = <function files.<locals>.make at 0x1065274c0>, line = 'null'
 tests/test_validate.py:82: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1471,7 +1471,7 @@ files = <function files.<locals>.make at 0x10657f0d0>, line = '{"rev":NaN}'
 tests/test_validate.py:82: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1497,7 +1497,7 @@ line = '{"claim_id":"C0001","claim_id":"C0002"}'
 tests/test_validate.py:82: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1522,7 +1522,7 @@ files = <function files.<locals>.make at 0x10657fa60>, line = '1'
 tests/test_validate.py:82: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1547,7 +1547,7 @@ files = <function files.<locals>.make at 0x10657fe50>
 tests/test_validate.py:89: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1575,7 +1575,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1606,7 +1606,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1637,7 +1637,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1668,7 +1668,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1699,7 +1699,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1730,7 +1730,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1761,7 +1761,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1792,7 +1792,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1823,7 +1823,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1854,7 +1854,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1885,7 +1885,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1916,7 +1916,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1947,7 +1947,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1973,7 +1973,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -1997,7 +1997,7 @@ files = <function files.<locals>.make at 0x106954a60>
 tests/test_validate.py:118: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -2058,7 +2058,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -2119,7 +2119,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -2180,7 +2180,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -2241,7 +2241,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -2302,7 +2302,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -2363,7 +2363,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -2424,7 +2424,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -2485,7 +2485,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -2546,7 +2546,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -2607,7 +2607,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -2668,7 +2668,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -2729,7 +2729,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -2790,7 +2790,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -2851,7 +2851,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -2912,7 +2912,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -2973,7 +2973,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -3034,7 +3034,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -3095,7 +3095,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -3156,7 +3156,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -3217,7 +3217,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -3278,7 +3278,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -3339,7 +3339,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -3400,7 +3400,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -3461,7 +3461,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -3522,7 +3522,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -3583,7 +3583,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -3644,7 +3644,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -3705,7 +3705,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -3766,7 +3766,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -3827,7 +3827,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -3889,7 +3889,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -3950,7 +3950,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4012,7 +4012,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4046,7 +4046,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4080,7 +4080,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4114,7 +4114,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4148,7 +4148,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4182,7 +4182,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4216,7 +4216,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4250,7 +4250,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4284,7 +4284,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4318,7 +4318,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4352,7 +4352,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4386,7 +4386,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4420,7 +4420,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4454,7 +4454,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4488,7 +4488,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4522,7 +4522,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4547,7 +4547,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4575,7 +4575,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4600,7 +4600,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4625,7 +4625,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4650,7 +4650,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4677,7 +4677,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4703,7 +4703,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4735,7 +4735,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4767,7 +4767,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4799,7 +4799,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4831,7 +4831,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4858,7 +4858,7 @@ tests/test_validate.py:67: in errs
     o = out_json(p)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4883,7 +4883,7 @@ tests/test_validate.py:249: in lines_errors
     o = out_json(validate(*files(rows, **kw)))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4908,7 +4908,7 @@ tests/test_validate.py:249: in lines_errors
     o = out_json(validate(*files(rows, **kw)))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4938,7 +4938,7 @@ tests/test_validate.py:249: in lines_errors
     o = out_json(validate(*files(rows, **kw)))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4963,7 +4963,7 @@ tests/test_validate.py:249: in lines_errors
     o = out_json(validate(*files(rows, **kw)))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -4989,7 +4989,7 @@ tests/test_validate.py:249: in lines_errors
     o = out_json(validate(*files(rows, **kw)))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -5021,7 +5021,7 @@ tests/test_validate.py:249: in lines_errors
     o = out_json(validate(*files(rows, **kw)))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -5052,7 +5052,7 @@ tests/test_validate.py:249: in lines_errors
     o = out_json(validate(*files(rows, **kw)))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -5079,7 +5079,7 @@ tests/test_validate.py:249: in lines_errors
     o = out_json(validate(*files(rows, **kw)))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -5117,7 +5117,7 @@ tests/test_validate.py:319: in emp_result
     return out_json(validate(*files([], emp_rows=emp_rows)))["employees"]
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -5142,7 +5142,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
 tests/test_validate.py:357: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -5167,7 +5167,7 @@ tests/test_validate.py:319: in emp_result
     return out_json(validate(*files([], emp_rows=emp_rows)))["employees"]
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -5192,7 +5192,7 @@ tests/test_validate.py:319: in emp_result
     return out_json(validate(*files([], emp_rows=emp_rows)))["employees"]
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -5224,7 +5224,7 @@ files = <function files.<locals>.make at 0x10684af70>
 tests/test_validate.py:377: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
@@ -5247,7 +5247,7 @@ files = <function files.<locals>.make at 0x10683f3a0>
 tests/test_validate.py:403: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-proc = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
+proc = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'expense', 'validate', '--expenses', '/priva...sktop/\xe5\x85\x89\xe5\xaf\xb6/expense/cli.py", line 5, in main\n    raise NotImplementedError\nNotImplementedError\n')
 
     def out_json(proc):
         """stdout 必須剛好是一個 G4 JSON 物件加一個 LF。"""
