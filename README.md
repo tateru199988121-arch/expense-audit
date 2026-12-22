@@ -7,7 +7,7 @@
 - **資料清理**：全形半形混用、時區不一致、改版重送與重複匯出的申請，逐筆判斷有效版本。
 - **LLM 失敗不會拖垮流程**：嚴格驗證輸出、重試，最後改用規則判斷，每筆都標明來源。
 - **大檔效能**：發現題目 ID 格式只有 1 萬種，改成串流去重，100 萬行的記憶體從 1,453 MB 降到 117 MB。
-- **成果**：必做 4 條需求 33 分鐘全綠；AI 評審另寫的 261 項隱藏測試全數通過；本 repo 自帶 378 項測試全過。
+- **成果**：必做 4 條需求 33 分鐘全綠；AI 評審另寫的 261 項隱藏測試全數通過。本 repo 的預設測試共 378 項，另有 1 項真實 API 測試。
 
 ### 怎麼做出來的
 
@@ -18,13 +18,18 @@
 
 > 我現職是半導體設備工程師，下班後都在用 AI 做東西。這個 repo 是我練習「把模糊需求在時限內做成可測試、可驗收的工具」的紀錄，希望把這個興趣變成職業。
 
-### 三行重現
+### 離線重現
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q        # 全部離線，不需要 API 金鑰
-.venv/bin/python -m expense validate --expenses expenses.jsonl --employees employees.csv --rates rates.csv   # 範例資料故意含錯誤，結束碼 3 是預期結果
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+demo_dir="$(mktemp -d)"
+EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock-llm.json .venv/bin/python -m expense categorize --expenses expenses.jsonl --employees employees.csv --rates rates.csv --out "$demo_dir/categories.jsonl"
+.venv/bin/python -m expense audit --expenses expenses.jsonl --employees employees.csv --rates rates.csv --categories "$demo_dir/categories.jsonl"
+.venv/bin/python -m pytest -q
 ```
+
+範例中 10 筆有效申請會寫入分類檔，其中 2 筆降級為規則分類，所以 `categorize` 結束碼為 5。`audit` 輸出違規報告，範例有違規，結束碼為 6。
 
 ---
 
@@ -103,11 +108,23 @@ set -a; . ./.env; set +a
 
 Pipeline：讀檔（G6/G7，逐行串流）→ 單筆驗證 → 跨檔關聯 → 去重 → LLM 分類／換匯稽核 → G4 輸出。`serve` 是同一個核心外面包一層 HTTP（handler 只判定狀態碼，邏輯在 `check_claim`、`categorize_claim`）。LLM 包成介面（`MockLLM`／`RealLLM`），由 `make_llm(env)` 依環境變數建立後注入；外部錯誤一律轉成 `LLMCallError`。
 
-```
-expenses.jsonl ─┐
-employees.csv ──┼─> load_all（單筆→跨檔→去重）─> 有效申請 ─┬─> categorize_claim（LLM ×3 → 規則降級）─> categories.jsonl
-rates.csv ──────┘                                          └─> build_report（換匯、違規、統計）<─ categories.jsonl
-HTTP POST /v1/categorize ─> 判定 404/405/413/415/400/冪等 ─> check_claim ─> categorize_claim ─> 200
+```mermaid
+flowchart TD
+    A["expenses.jsonl、employees.csv、rates.csv"] --> B["程式：expense/commands.py 讀檔"]
+    B --> C["程式：expense/claims.py 驗證、關聯與批次去重"]
+    H["單筆 HTTP POST"] --> I["程式：expense/server.py 驗證請求與處理冪等"]
+    I -->|驗證單筆| C
+    C -->|有效申請| D["程式：expense/classify.py 組分類提示"]
+    D --> E["程式：expense/llm.py 呼叫客戶端"]
+    E --> F["LLM：產生費用分類候選"]
+    E --> M["Mock：mock-llm.json 提供固定回應"]
+    F --> P["程式：expense/classify.py 驗證回應、最多嘗試 3 次、規則降級"]
+    M --> P
+    P -->|批次| J["categories.jsonl"]
+    P -->|單筆| R["HTTP JSON"]
+    C -->|批次有效申請| K["程式：expense/audit.py 換匯、判定違規、彙總"]
+    J --> K
+    K --> L["稽核報告"]
 ```
 
 ### 功能 1：validate
@@ -238,6 +255,8 @@ EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock/extra-mock.json .venv/bin/python -m expe
 ```
 
 不需網路與金鑰（測試會清掉 `LLM_*`、`EXPENSE_*` 環境變數，LLM 一律用 mock 檔；真實模式的連線失敗測試連本機關閉的埠）。`serve` 測試會在 `127.0.0.1` 的隨機空閒埠啟動伺服器。真實 API 測試另外標記，預設不跑：`.venv/bin/python -m pytest -m real -q`（需要 `.env`）。
+
+交件紀錄為 378 項通過。2026-12-22 在限制本機埠綁定的沙箱重跑，結果為 `7 failed, 306 passed, 1 deselected, 65 errors`。
 
 ## 7. 完成的加分項
 
