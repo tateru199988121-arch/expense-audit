@@ -3,6 +3,7 @@
 import os
 import stat
 import tempfile
+import threading
 from concurrent.futures import ThreadPoolExecutor
 
 from expense.cache import ResultCache, cache_key
@@ -13,7 +14,10 @@ from expense.jsonout import dumps
 from expense.llm import make_llm
 
 
-def _prepare_output(path, inputs):
+DEFAULT_OUTPUT_MODE = 0o644
+
+
+def _prepare_output(path, inputs, default_mode=DEFAULT_OUTPUT_MODE):
     """Preflight without touching the target; reserve a sibling temporary file."""
     parent = os.path.dirname(os.path.abspath(path))
     try:
@@ -27,9 +31,7 @@ def _prepare_output(path, inputs):
                     raise OSError("output is also an input file")
             mode = stat.S_IMODE(os.stat(path).st_mode)
         else:
-            mask = os.umask(0)
-            os.umask(mask)
-            mode = 0o666 & ~mask
+            mode = default_mode
         descriptor, temporary = tempfile.mkstemp(dir=parent)
         os.close(descriptor)
         return temporary, mode
@@ -46,6 +48,14 @@ def run_categorize(options):
         paths.append(os.environ["EXPENSE_MOCK_FILE"])
     target = options["out"]
     temporary, mode = _prepare_output(target, paths)
+    log_path = options.get("log")
+    metrics_records = []
+    metrics_lock = threading.Lock()
+
+    def record_metric(entry):
+        with metrics_lock:
+            metrics_records.append(entry)
+
     try:
         cache = ResultCache(options.get("cache-dir"))
 
@@ -54,7 +64,11 @@ def run_categorize(options):
             cached = cache.get(key, claim.claim_id)
             if cached is not None:
                 return cached, 0
-            row = categorize_claim(claim, llm)
+            row = categorize_claim(
+                claim,
+                llm,
+                metrics_callback=record_metric if log_path else None,
+            )
             cache.put(key, row)
             return row, row["attempts"]
 
@@ -73,6 +87,10 @@ def run_categorize(options):
                     stream.write(dumps(row) + "\n")
             os.chmod(temporary, mode)
             os.replace(temporary, target)
+            if log_path:
+                with open(log_path, "w", encoding="utf-8", newline="\n") as log_stream:
+                    for entry in metrics_records:
+                        log_stream.write(dumps(entry) + "\n")
         except (OSError, ValueError) as exc:
             raise ExpenseError("OUTPUT_UNWRITABLE", 1, "cannot write output: {}".format(target)) from exc
     finally:

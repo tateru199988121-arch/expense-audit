@@ -11,7 +11,9 @@ class JSONParseError(ValueError):
 class JSONNumber(Decimal):
     """A decimal JSON number retaining its original spelling for output."""
 
-    def __new__(cls, token):
+    token: str
+
+    def __new__(cls, token: str):
         value = super().__new__(cls, token)
         value.token = token
         return value
