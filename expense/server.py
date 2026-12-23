@@ -419,7 +419,7 @@ class App:
             return _error(422, "VALIDATION_FAILED", errors)
         if self.cache is not None and self.cache.directory is not None:
             key = cache_key(self.llm.model_name, claim)
-            cached = self.cache.get(key, claim.claim_id)
+            cached = self.cache.get(key, claim.claim_id, claim.description)
             if cached is not None:
                 return _response(200, cached)
         if self._semaphore is not None and not self._semaphore.acquire(blocking=False):

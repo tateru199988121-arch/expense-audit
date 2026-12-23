@@ -61,7 +61,7 @@ def run_categorize(options):
 
         def process(claim):
             key = cache_key(llm.model_name, claim)
-            cached = cache.get(key, claim.claim_id)
+            cached = cache.get(key, claim.claim_id, claim.description)
             if cached is not None:
                 return cached, 0
             row = categorize_claim(

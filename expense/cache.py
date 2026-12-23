@@ -4,7 +4,7 @@ import hashlib
 import os
 import tempfile
 
-from expense.classify import check_response
+from expense.classify import check_response, compute_needs_review
 from expense.jsonout import dumps
 from expense.jsonparse import parse_strict
 from expense.logging_utils import get_logger
@@ -35,7 +35,7 @@ class ResultCache:
             else:
                 self.directory = directory
 
-    def get(self, key, claim_id):
+    def get(self, key, claim_id, description):
         if self.directory is None:
             return None
         try:
@@ -59,7 +59,9 @@ class ResultCache:
             "category": value["category"],
             "merchant": value["merchant"],
             "confidence": value["confidence"],
-            "needs_review": value["confidence"] < 50,
+            "needs_review": compute_needs_review(
+                value["confidence"], description, value["merchant"], value["category"]
+            ),
             "source": "llm",
             "attempts": attempts,
             "failures": failures,

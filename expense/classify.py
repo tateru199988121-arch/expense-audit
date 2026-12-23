@@ -113,6 +113,12 @@ def has_limit_escalation_conflict(description: str, merchant: Optional[str], llm
     return False
 
 
+def compute_needs_review(confidence: int, description: str, merchant: Optional[str], category: str) -> bool:
+    """LLM 結果是否須人工覆核：信心度低於 50，或與描述／商家語意衝突且提高限額。
+    categorize_claim 與快取讀取共用，避免兩條路徑的判斷分歧。"""
+    return confidence < 50 or has_limit_escalation_conflict(description, merchant, category)
+
+
 def _default_backoff_base(llm) -> float:
     if isinstance(llm, MockLLM):
         return 0.0
@@ -201,10 +207,10 @@ def categorize_claim(
         source = "fallback"
         result = {"category": fallback_category(claim.description), "merchant": None, "confidence": 0}
     needs_review = result["confidence"] < 50
-    if source == "llm" and has_limit_escalation_conflict(
-        claim.description, result["merchant"], result["category"]
-    ):
-        needs_review = True
+    if source == "llm":
+        needs_review = compute_needs_review(
+            result["confidence"], claim.description, result["merchant"], result["category"]
+        )
     return {
         "claim_id": claim.claim_id,
         "category": result["category"],
