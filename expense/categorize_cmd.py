@@ -17,6 +17,14 @@ from expense.llm import make_llm
 DEFAULT_OUTPUT_MODE = 0o644
 
 
+def _same_file(left, right):
+    """samefile 在任一邊不存在時會丟錯；此時退回比對解析後的絕對路徑。"""
+    try:
+        return os.path.samefile(left, right)
+    except OSError:
+        return os.path.realpath(left) == os.path.realpath(right)
+
+
 def _prepare_output(path, inputs, default_mode=DEFAULT_OUTPUT_MODE):
     """Preflight without touching the target; reserve a sibling temporary file."""
     parent = os.path.dirname(os.path.abspath(path))
@@ -26,12 +34,12 @@ def _prepare_output(path, inputs, default_mode=DEFAULT_OUTPUT_MODE):
         if os.path.exists(path):
             if not os.access(path, os.W_OK):
                 raise OSError("output is not writable")
-            for source in inputs:
-                if os.path.samefile(path, source):
-                    raise OSError("output is also an input file")
             mode = stat.S_IMODE(os.stat(path).st_mode)
         else:
             mode = default_mode
+        for source in inputs:
+            if _same_file(path, source):
+                raise OSError("output is also an input file")
         descriptor, temporary = tempfile.mkstemp(dir=parent)
         os.close(descriptor)
         return temporary, mode
@@ -49,6 +57,13 @@ def run_categorize(options):
     target = options["out"]
     temporary, mode = _prepare_output(target, paths)
     log_path = options.get("log")
+    log_temporary = None
+    if log_path:
+        try:
+            log_temporary, log_mode = _prepare_output(log_path, paths + [target])
+        except ExpenseError:
+            os.unlink(temporary)
+            raise ExpenseError("OUTPUT_UNWRITABLE", 1, "cannot write log: {}".format(log_path)) from None
     metrics_records = []
     metrics_lock = threading.Lock()
 
@@ -86,18 +101,26 @@ def run_categorize(options):
                 for row in rows:
                     stream.write(dumps(row) + "\n")
             os.chmod(temporary, mode)
-            os.replace(temporary, target)
             if log_path:
-                with open(log_path, "w", encoding="utf-8", newline="\n") as log_stream:
+                with open(log_temporary, "w", encoding="utf-8", newline="\n") as log_stream:
                     for entry in metrics_records:
                         log_stream.write(dumps(entry) + "\n")
+                os.chmod(log_temporary, log_mode)
         except (OSError, ValueError) as exc:
             raise ExpenseError("OUTPUT_UNWRITABLE", 1, "cannot write output: {}".format(target)) from exc
-    finally:
         try:
-            os.unlink(temporary)
-        except FileNotFoundError:
-            pass
+            os.replace(temporary, target)
+            if log_path:
+                os.replace(log_temporary, log_path)
+        except OSError as exc:
+            raise ExpenseError("OUTPUT_UNWRITABLE", 1, "cannot write output: {}".format(target)) from exc
+    finally:
+        for leftover in (temporary, log_temporary):
+            if leftover is not None:
+                try:
+                    os.unlink(leftover)
+                except FileNotFoundError:
+                    pass
     fallback = sum(row["source"] == "fallback" for row in rows)
     return {
         "effective": len(rows),
