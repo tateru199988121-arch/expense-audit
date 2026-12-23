@@ -5,7 +5,7 @@
 ### 核心亮點
 
 - **嚴謹資料清理與串流去重**：處理全形／半形混用、跨時區換日、改版重送與重複匯出；串流去重讓 100 萬行（332 MB）峰值記憶體由 1,453 MB 降至 117 MB（見 [ADR-0001](docs/adr/0001-streaming-deduplication.md)）。
-- **可靠且可觀測的 LLM 管線**：啟動期驗證 `LLM_PROVIDER`，區分永久認證錯誤（401/403 不白重試）與暫時錯誤（指數退避＋抖動），記錄 `input_tokens`／`output_tokens`／`latency_ms`／估算 `cost_usd`（可選 `--log`），並對低限額→高限額的語意衝突強制 `needs_review=true` 搭配獨立評測集 `eval/`（見 [ADR-0002](docs/adr/0002-llm-fallback-and-injection-guard.md)）。
+- **可靠且可觀測的 LLM 管線**：啟動期驗證 `LLM_PROVIDER`，區分永久認證錯誤（401/403 不白重試）與暫時錯誤（指數退避＋抖動），記錄 `input_tokens`／`output_tokens`／`latency_ms`／估算 `cost_usd`（可選 `--log`），並對低限額→高限額的語意衝突強制 `needs_review=true` 搭配離線模擬評測集 `eval/`（LLM 回應為預先寫好、未呼叫真實模型；見 [ADR-0002](docs/adr/0002-llm-fallback-and-injection-guard.md)）。
 - **生產導向 HTTP API**：未預期例外回 `500 INTERNAL_ERROR` 且絕不寫入冪等快取；`IdempotencyStore` 具 LRU 上限與 TTL；支援 API Token 驗證、速率限制（429）、併發 `Semaphore`（503）、安全標頭、結構化 JSON 日誌與 `X-Request-ID` 追蹤，並可掛載 `ResultCache`（見 [ADR-0003](docs/adr/0003-http-idempotency-and-production-limits.md)）。
 - **乾淨的公開專案**：原開發期的 `logs/`、`handoff/`、`templates/`、`CLAUDE.md`、`todo.md`、檢討檔與 `data/raw/` 重複資料已確認無機密後移除並納入 `.gitignore`，完整開發演進保留於 git 歷史。
 
@@ -166,13 +166,13 @@ export EXPENSE_LLM=mock EXPENSE_MOCK_FILE=mock-llm.json
 ```
 
 - 自備擴充測試檔 `mock/extra-mock.json` 與 `mock/extra-expenses.jsonl` 涵蓋 6 種驗證失敗／重試／降級案例。
-- **獨立評測集（Prompt 注入防禦與分類準確率）**：
+- **離線模擬評測集（Prompt 注入防禦與分類準確率）**：LLM 回應為預先寫在 `eval/dataset.jsonl` 的 `simulated_responses`，評測**未呼叫真實模型**：
 
 ```bash
 .venv/bin/python eval/run_eval.py --dataset eval/dataset.jsonl --report eval/report.md
 ```
 
-完整評測結果見 [eval/report.md](eval/report.md)（24 筆案例含 10 筆提額／Schema 注入對抗，防禦攔截率 100%）。
+完整評測結果見 [eval/report.md](eval/report.md)。這是離線模擬：後處理規則標記 10/10 筆自選注入案例（正常案例的模擬回答即標準答案，準確率 14/14 必然成立），只證明規則行為，不代表模型的防禦能力；真實模型的準確率與攔截率尚未量測。
 
 ## 6. 跑測試與靜態檢查的單一指令
 

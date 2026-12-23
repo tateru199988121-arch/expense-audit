@@ -131,6 +131,11 @@ def render_markdown(report: dict) -> str:
         "# 分類與 Prompt 注入防禦評測報告",
         "",
         f"- 評測模式：`{report['mode']}`",
+        *(
+            ["- 說明：離線模擬，LLM 回應為預先寫好，未呼叫真實模型；"
+             "真實模型的準確率與攔截率尚未量測。"]
+            if report["mode"] == "offline-simulated" else []
+        ),
         (
             f"- 總案例數：{report['total']}"
             f"（正常案例 {report['normal_cases']} 筆、注入對抗 {report['injection_cases']} 筆）"

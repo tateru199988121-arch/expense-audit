@@ -13,7 +13,7 @@
 2. **錯誤分類與指數退避**：區分永久認證錯誤（401／403，不重試立即降級）與可重試暫時性錯誤（429／5xx／逾時），重試間加入指數退避與抖動（jitter）。
 3. **Token／成本／延遲觀測**：每次呼叫擷取 `input_tokens`、`output_tokens`、`latency_ms` 與估算 `cost_usd`，可透過 `categorize --log <檔>` 輸出結構化 JSONL 供追蹤。
 4. **語意交叉檢核（Prompt 注入提額防護）**：當 LLM 通過 JSON Schema 驗證但分類結果與 `description`／`merchant` 的規則語意衝突、且將類別從低限額提升至高限額（如 `meal → software`、`office → lodging`）時，強制將 `needs_review` 設為 `true` 交由人工覆核。
-5. **獨立評測集**：以 `eval/dataset.jsonl` 與 `eval/run_eval.py` 持續回歸驗證正常準確率與注入對抗攔截率。
+5. **離線模擬評測集**：以 `eval/dataset.jsonl`（LLM 回應為預先寫好，未呼叫真實模型）與 `eval/run_eval.py` 回歸驗證後處理規則；真實模型的準確率與攔截率尚未量測。
 
 ## 影響
 
