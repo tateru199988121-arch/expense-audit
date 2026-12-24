@@ -12,8 +12,8 @@ _REQUIRED = {
     "audit": ("expenses", "employees", "rates", "categories"),
     "serve": ("port", "employees", "rates"),
 }
-_OPTIONAL = {"validate": (), "categorize": ("cache-dir", "workers"),
-             "audit": (), "serve": ("host",)}
+_OPTIONAL = {"validate": (), "categorize": ("cache-dir", "workers", "log"),
+             "audit": (), "serve": ("host", "cache-dir")}
 
 
 def _usage(message):

@@ -2,12 +2,14 @@
 
 import hashlib
 import os
-import sys
 import tempfile
 
-from expense.classify import check_response
+from expense.classify import check_response, compute_needs_review
 from expense.jsonout import dumps
 from expense.jsonparse import parse_strict
+from expense.logging_utils import get_logger
+
+_LOGGER = get_logger("expense.cache")
 
 
 _FIELDS = ("category", "merchant", "confidence", "attempts", "failures")
@@ -26,11 +28,14 @@ class ResultCache:
             try:
                 os.makedirs(directory, exist_ok=True)
             except (OSError, ValueError):
-                print("warning: cannot create cache directory; cache disabled", file=sys.stderr)
+                _LOGGER.warning(
+                    "cannot create cache directory; cache disabled",
+                    extra={"event": "cache_disabled", "directory": str(directory)},
+                )
             else:
                 self.directory = directory
 
-    def get(self, key, claim_id):
+    def get(self, key, claim_id, description):
         if self.directory is None:
             return None
         try:
@@ -54,7 +59,9 @@ class ResultCache:
             "category": value["category"],
             "merchant": value["merchant"],
             "confidence": value["confidence"],
-            "needs_review": value["confidence"] < 50,
+            "needs_review": compute_needs_review(
+                value["confidence"], description, value["merchant"], value["category"]
+            ),
             "source": "llm",
             "attempts": attempts,
             "failures": failures,
@@ -70,7 +77,10 @@ class ResultCache:
                 stream.write(dumps({name: row[name] for name in _FIELDS}))
             os.replace(temporary, os.path.join(self.directory, key + ".json"))
         except (OSError, ValueError):
-            print("warning: cannot write cache entry; continuing without it", file=sys.stderr)
+            _LOGGER.warning(
+                "cannot write cache entry; continuing without it",
+                extra={"event": "cache_write_failed"},
+            )
         finally:
             if temporary is not None:
                 try:
