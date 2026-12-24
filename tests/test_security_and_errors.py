@@ -95,10 +95,23 @@ def test_concurrent_waiters_wake_on_500_and_subsequent_retry_succeeds():
     app = App(emps, rates, llm)
     payload = _claim_bytes()
 
+    # 第二個請求確實成為等待者後才放行處理者，避免它晚到而自行重試（時序造成的間歇失敗）。
+    waiting = threading.Event()
+    reserve = app.idempotency.reserve
+
+    def _reserve(key, body):
+        entry, is_processor = reserve(key, body)
+        if not is_processor:
+            waiting.set()
+        return entry, is_processor
+
+    app.idempotency.reserve = _reserve
+
     with ThreadPoolExecutor(max_workers=2) as pool:
         f1 = pool.submit(_call, app, "POST", "/v1/categorize", payload, {"Idempotency-Key": "par-500"})
         assert started.wait(timeout=3)
         f2 = pool.submit(_call, app, "POST", "/v1/categorize", payload, {"Idempotency-Key": "par-500"})
+        assert waiting.wait(timeout=3)
         gate.set()
         r1 = f1.result(timeout=5)
         r2 = f2.result(timeout=5)
